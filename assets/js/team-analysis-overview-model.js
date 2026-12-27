@@ -45,7 +45,8 @@
   function create(catalogs){
     const rangerByCode=new Map((catalogs.rangers||[]).map(r=>[r.rangerCode,r]));
     const gearByCode=new Map((catalogs.equipment||[]).map(g=>[g.equipCode,g]));
-    const abilityNames=new Map((catalogs.abilities||[]).map(ability=>[ability.abilityCode,ability.nameKey]));
+    const abilityByCode=new Map((catalogs.abilities||[]).map(ability=>[ability.abilityCode,ability]));
+    const abilityName=code=>abilityByCode.get(code)?.nameKey||code;
     const effects=new Map((catalogs.effects||[]).map(e=>[String(e.attributeId),e.optionKey]));
     function item(u,slot){
       const actual=(u.equipMap||u.equipment||{})[slot];
@@ -143,15 +144,16 @@
       const labels=Array.from(new Set(present.map(m=>star(m.ranger))));
       const gearLabels=Array.from(new Set(equip.map(m=>String(m.definition?.starGrade??'unknown'))));
       const advKeys=['none','always',...ROLES,...ELEMENTS,'unknown'];
+      // The Ranger's own abilities and the chosen awakened one. Different codes can share a name.
+      const abilities=present.map(m=>[...(m.ranger.abilityCodes||[]),m.unit.awakeAbilityCode].filter(Boolean));
       const distribution={
         star:numericSort(present.map(m=>star(m.ranger)),labels),
         role:numericSort(present.map(m=>m.ranger.roleType),ROLES),
         element:numericSort(present.map(m=>m.ranger.elementType),ELEMENTS.concat(['NONE'])),
         attackSkill:owners(present.map(m=>skillEffects(m.ranger,true))),
         supportSkill:owners(present.map(m=>skillEffects(m.ranger,false))),
-        // The Ranger's own abilities and the chosen awakened one. Different codes can share a name.
-        ability:owners(present.map(m=>[...(m.ranger.abilityCodes||[]),m.unit.awakeAbilityCode].filter(Boolean)
-          .map(code=>abilityNames.get(code)||code))),
+        ability:owners(abilities.map(codes=>codes.map(abilityName)))
+          .map(x=>({...x,icon:abilities.flat().filter(code=>abilityName(code)===x.key).map(code=>abilityByCode.get(code)?.icon).find(Boolean)||null})),
         talent:numericSort(present.map(m=>String(talentCount(m.unit)??'unknown')),['0','1','2','3','4','unknown']),
         gearStar:numericSort(equip.map(x=>String(x.definition?.starGrade??'unknown')),gearLabels),
         condition:numericSort(equip.map(x=>x.category),advKeys)

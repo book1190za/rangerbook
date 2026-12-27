@@ -25,6 +25,9 @@ summary.ta-dist-heading::before { content:""; flex:none; align-self:center; bord
 .ta-dist-label { min-width:0; overflow-wrap:anywhere; }
 .ta-dist-stars { display:block; width:auto; max-width:100%; height:20px; object-fit:contain; object-position:left center; }
 .ta-dist-row-heading:has(.ta-dist-stars) { align-items:center; }
+.ta-dist-row-heading:has(.ta-dist-icon) { align-items:center; }
+.ta-dist-label:has(.ta-dist-icon) { display:flex; align-items:center; gap:.4rem; }
+.ta-dist-icon { flex:none; width:24px; height:24px; object-fit:contain; }
 .ta-dist-value { flex:none; color:var(--muted); font-variant-numeric:tabular-nums; white-space:nowrap; }
 .ta-dist-track { overflow:hidden; height:.65rem; width:100%; border:1px solid var(--line);
   border-radius:999px; background:var(--bg); }

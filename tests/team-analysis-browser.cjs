@@ -276,6 +276,7 @@ for(const g of catalogs.equipment) {
   assert.equal(await page.locator('.ta-distribution-item[open]').count(),1,'an open group stays open for other teams');
   for(const group of ['role','element','attackSkill','supportSkill','ability','talent','gearStar','condition']) await page.locator(`[data-distribution="${group}"] > summary`).click();
   assert.equal(await page.locator('.ta-distribution-item[open]').count(),9);
+  assert.deepEqual(await page.locator('[data-distribution="ability"] .ta-dist-row').evaluateAll(rows=>rows.filter(r=>!/\/ability_icon\/.+\.png$/.test(r.querySelector('.ta-dist-icon')?.src||'')).map(r=>r.innerText)),[],'every ability has its icon');
   await page.evaluate(()=>{document.querySelector('.ta-overview-inner').style.minHeight='3000px';});
   assert.ok(await page.evaluate(()=>{const [,,role,gear]=[...document.querySelectorAll('.ta-panel')].map(e=>e.getBoundingClientRect());return Math.abs(gear.top-role.bottom-16)<2;}),'no gap above the equipment');
   await page.evaluate(()=>{document.querySelector('.ta-overview-inner').style.minHeight='';});
