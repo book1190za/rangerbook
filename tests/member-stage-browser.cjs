@@ -54,6 +54,7 @@ async function main(){
         if(url.pathname==='/auth/features')data={registration:false,google:false,member_navigation:false};
         if(url.pathname==='/member/game-binding/status')data={bound:true,player:{player_name:'Synthetic',guild_name:'Fixture',last_imported_at:'2026-10-24T01:02:03Z'}};
         if(url.pathname==='/member/personal-teams')data={bound:true,teams};
+        if(url.pathname==='/member/personal-teams/import')data={ok:true,importedAtUtc:'2026-10-24T01:02:03Z',teams};
         return route.fulfill({status:200,contentType:'application/json',headers:{'Access-Control-Allow-Origin':origin,'Access-Control-Allow-Credentials':'true'},body:JSON.stringify(data)});
       }
       if(url.hostname==='127.0.0.1')return route.continue();

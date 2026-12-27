@@ -13,7 +13,7 @@ const png=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42
   let user={logged_in:true,account:'fixture-user',role:'user'},factor=false,email=null,proof=0,reauthRate=false,offline=false,hold=false,release;
   let accountRace=false,accountOffline=false;
   let loginMfa=false,loginPasswordChange=false,invalidLink=false,failCancel=false,expireFactor=false,mailPaused=false;
-  let gameChallenge=null,gameBound=false,swapAttempts=0,searchMode="results",importFails=false;
+  let gameChallenge=null,gameBound=false,swapAttempts=0,searchMode="results",importFails=false,lastImport="2026-10-24T01:02:03Z";
   const calls=[],errors=[],outbound=[];
   await context.route('**/*',async route=>{
     const req=route.request(),url=new URL(req.url());
@@ -58,7 +58,7 @@ const png=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42
       if(url.pathname==='/auth/2fa/setup')data={manual_key:'FIXTUREONLY',qr:'data:image/png;base64,'+png.toString('base64')};
       if(url.pathname==='/auth/2fa/enable'||url.pathname==='/auth/2fa/recovery-codes')data={recovery_codes:['FIXTURE-CODE-ONE']};
       if(url.pathname==='/auth/google/start')data={url:'https://accounts.google.com/o/oauth2/v2/auth?state=fixture'};
-      if(url.pathname==='/member/game-binding/status')data={bound:gameBound,challenge:gameChallenge,player:{player_name:'Fixture',guild_name:'Fixture Guild',last_imported_at:'2026-10-24T01:02:03Z'}};
+      if(url.pathname==='/member/game-binding/status')data={bound:gameBound,challenge:gameChallenge,player:{player_name:'Fixture',guild_name:'Fixture Guild',last_imported_at:lastImport}};
       if(url.pathname==='/member/game-players/search'){
         if(searchMode==='error')return route.fulfill({status:503,json:{detail:'搜尋暫時不可用'},headers});
         data={items:searchMode==='empty'?[]:[{candidateId:'fixture-candidate',name:'Fixture <img src=x>',guildName:'Fixture Guild'}]};
@@ -359,6 +359,7 @@ const png=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42
   // Native dialogs can be suppressed by in-app browsers. Never use one for import.
    await page.evaluate(()=>{window.confirm=()=>{throw new Error('native confirm must not be used');};});
    const importCount=()=>calls.filter(c=>c.path==='/member/personal-teams/import'&&c.method==='POST').length;
+   assert.equal(importCount(),0,'Verification never imports by itself: the swapped Rangers may still be out of place');
    const beforeImport=importCount();
    await page.locator('#adminPersonalImport').click();
    await page.locator('#adminPersonalImportConfirm').waitFor();
@@ -379,6 +380,24 @@ const png=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42
    assert.match(await page.locator('#adminPersonalLastImported').innerText(),/2026\/10\/25 09:02:03/);
    assert.equal(await page.locator('#adminPersonalStatus.error').count(),0);
    assert.equal(calls.filter(c=>c.path==='/member/game-binding/status'||c.path==='/member/personal-teams').length,beforeReads,'Import reuses response without redundant reads');
+   // Opening the page imports by itself once the last import is six hours old; the first import stays manual.
+   const hoursAgo=n=>new Date(Date.now()-n*3600000).toISOString();
+   const open=async(value,fails=false)=>{
+     lastImport=value;importFails=fails;const before=importCount();await go('/personal-teams/');
+     await page.locator('#adminPersonalBound').waitFor();await page.waitForFunction(()=>!document.querySelector('#adminPersonalImport').disabled&&document.querySelector('#adminPersonalLastImported').textContent);
+     await page.waitForTimeout(150);return importCount()-before;
+   };
+   assert.equal(await open(hoursAgo(5.9)),0);assert.equal(await page.locator('#adminPersonalStatus').innerText(),'');
+   assert.equal(await open(null),0,'The first import stays manual');
+   assert.equal(await open(hoursAgo(6.1)),1);
+   assert.match(await page.locator('#adminPersonalLastImported').innerText(),/2026\/10\/25 09:02:03/);
+   assert.notEqual(await page.locator('#adminPersonalStatus').innerText(),'');assert.equal(await page.locator('#adminPersonalStatus.error').count(),0);
+   assert.equal(await page.locator('#adminPersonalImportConfirm').isVisible(),false);assert.equal(await page.locator('#adminPersonalImport').isEnabled(),true,'The manual button stays');
+   assert.equal(await open('2026-10-24T01:02:03Z',true),1);await page.locator('#adminPersonalStatus.error').waitFor();
+   assert.match(await page.locator('#adminPersonalLastImported').innerText(),/2026\/10\/24 09:02:03/,'A failed import keeps the earlier teams');
+   const comeBack=async minutes=>{const before=importCount();await page.evaluate(m=>{const now=Date.now;Date.now=()=>now()+m*60000;document.dispatchEvent(new Event('visibilitychange'));},minutes);await page.waitForTimeout(150);return importCount()-before;};
+   assert.equal(await comeBack(5),0,'A failed import is not repeated at once');assert.equal(await comeBack(6),1);
+   assert.equal(await open(hoursAgo(5)),0);assert.equal(await comeBack(30),0);assert.equal(await comeBack(40),1,'Coming back to an open page counts as opening it');
    // Sidebar logout is quiet on success; failure behavior is covered by security-browser.
   await go('/forgot-password/');await menu();await page.locator('.gt-user-navigation button[data-i18n="member.logout"]').click();
   await page.waitForFunction(()=>!window.RangerbookAuth.getUser().logged_in);

@@ -95,6 +95,7 @@ async function main(){
       const boundContext=await makeContext(locale,width===390?'dark':'light',width);await boundContext.addCookies(cookies);
       await boundContext.route('**/member/game-binding/status',route=>route.fulfill({json:{bound:true,player:{player_name:'Synthetic',last_imported_at:'2026-10-24T01:02:03Z'}}}));
       await boundContext.route('**/member/personal-teams',route=>route.fulfill({json:{bound:true,teams}}));
+      await boundContext.route('**/member/personal-teams/import',route=>route.fulfill({json:{ok:true,importedAtUtc:'2026-10-24T01:02:03Z',teams}}));
       await boundContext.route('**/auth/security',route=>route.fulfill({json:{totp_enabled:true,totp_required:false,google_email:null,reauth_valid_for:600}}));
       const boundPage=await boundContext.newPage();await go(boundPage,'/personal-teams/');
       const iframe=boundPage.locator('#adminPersonalViewer');await iframe.waitFor();await iframe.scrollIntoViewIfNeeded();
