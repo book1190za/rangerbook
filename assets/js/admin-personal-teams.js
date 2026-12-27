@@ -3,7 +3,18 @@
   const auth = window.RangerbookAuth;
   const get = id => document.getElementById(id);
   const t = (key, fallback) => window.RangerbookI18n?.t("admin.personal." + key, fallback) || fallback;
-  const f = (key, args, fallback) => window.RangerbookI18n?.format("admin.personal." + key, args, fallback) || fallback;
+  const f = (key, args, fallback) => window.RangerbookI18n?.format("admin.personal." + key, args, fallback) ||
+    fallback.replace(/%N(\d)/g, (token, n) => args[n - 1] ?? token);
+  // site.js adds the translations as a separate script, which can load after the account state.
+  async function translations() {
+    const script = document.querySelector("script[data-rangerbook-i18n]");
+    if (!window.RangerbookI18n && script) await new Promise(resolve => {
+      script.addEventListener("load", resolve, { once: true });
+      script.addEventListener("error", resolve, { once: true });
+      setTimeout(resolve, 5000);
+    });
+    await window.RangerbookI18n?.ready;
+  }
   const dateLocale = () => ({jp:"ja-JP",th:"th-TH-u-ca-gregory",en:"en-US"})[window.RangerbookI18n?.locale] || "zh-TW";
   const serverErrorKeys = {
     "玩家識別碼格式不正確。": "invalidPlayerId",
@@ -197,7 +208,7 @@
     clearPrivateView();
     syncControls();
     try {
-      await window.RangerbookI18n?.ready;
+      await translations();
       if (id !== version || !adminAllowed()) return;
       setStatus(t("status.loading", "讀取個人隊伍狀態中…"));
       const info = await personalApi("/member/game-binding/status", {}, 15000);

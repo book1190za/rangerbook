@@ -398,6 +398,11 @@ const png=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42
    const comeBack=async minutes=>{const before=importCount();await page.evaluate(m=>{const now=Date.now;Date.now=()=>now()+m*60000;document.dispatchEvent(new Event('visibilitychange'));},minutes);await page.waitForTimeout(150);return importCount()-before;};
    assert.equal(await comeBack(5),0,'A failed import is not repeated at once');assert.equal(await comeBack(6),1);
    assert.equal(await open(hoursAgo(5)),0);assert.equal(await comeBack(30),0);assert.equal(await comeBack(40),1,'Coming back to an open page counts as opening it');
+   // The translations can arrive after the account state.
+   await page.route('**/assets/js/i18n.js*',async route=>{await new Promise(done=>setTimeout(done,700));await route.fallback();});
+   assert.equal(await open(hoursAgo(7)),1);await page.unroute('**/assets/js/i18n.js*');
+   const imported=JSON.parse(fs.readFileSync(path.join(root,'assets/locales/personal-analysis-overrides.json'),'utf8')).find(row=>row.key==='UI:admin.personal.status.lastImported')[locale==='zh-Hant'?'zh_TW':locale];
+   assert.equal(await page.locator('#adminPersonalLastImported').innerText(),imported.replace('%N1','2026/10/25 09:02:03'));
    // Sidebar logout is quiet on success; failure behavior is covered by security-browser.
   await go('/forgot-password/');await menu();await page.locator('.gt-user-navigation button[data-i18n="member.logout"]').click();
   await page.waitForFunction(()=>!window.RangerbookAuth.getUser().logged_in);
