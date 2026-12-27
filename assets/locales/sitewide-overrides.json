@@ -4081,6 +4081,48 @@
     "jp": "装備の絞り込みに「季節限定」を追加し、イベント装備をより素早く探せるようになりました。"
   },
   {
+    "key": "UI:update.log.2026-12-27.1",
+    "zh_TW": "隊伍分析功能更新，你現在可以看到當前段位、預估當前段位及預估結算段位",
+    "en": "Team analysis has been updated. You can now see your current league, estimated current league and estimated settlement league.",
+    "th": "อัปเดตฟังก์ชันวิเคราะห์ทีม ตอนนี้สามารถดูลีกปัจจุบัน ลีกปัจจุบันโดยประมาณ และลีกโดยประมาณตอนสรุปผลได้แล้ว",
+    "jp": "チーム分析を更新しました。現在のリーグ、現在の推定リーグ、週間集計時の推定リーグを確認できるようになりました。"
+  },
+  {
+    "key": "UI:update.log.2026-12-27.2",
+    "zh_TW": "新增「傳奇隊伍相似度」，你現在可以比對你與傳奇玩家們的隊伍差異",
+    "en": "Added Legend team similarity. You can now compare your team with those of Legend players.",
+    "th": "เพิ่ม \"ความคล้ายกับทีมระดับตำนาน\" ตอนนี้สามารถเปรียบเทียบความแตกต่างระหว่างทีมของคุณกับทีมของผู้เล่นระดับตำนานได้แล้ว",
+    "jp": "「レジェンドチーム類似度」を追加しました。自分のチームとレジェンドプレイヤーのチームの違いを比較できるようになりました。"
+  },
+  {
+    "key": "UI:update.log.2026-12-27.3",
+    "zh_TW": "為配合「傳奇隊伍相似度」更新，現在至少每6小時會自動更新隊伍資料",
+    "en": "To support Legend team similarity, team data is now updated automatically at least every 6 hours.",
+    "th": "เพื่อรองรับ \"ความคล้ายกับทีมระดับตำนาน\" ตอนนี้ข้อมูลทีมจะอัปเดตอัตโนมัติอย่างน้อยทุก 6 ชั่วโมง",
+    "jp": "「レジェンドチーム類似度」の追加に合わせ、チームデータが少なくとも6時間ごとに自動更新されるようになりました。"
+  },
+  {
+    "key": "UI:update.log.2026-12-27.4",
+    "zh_TW": "隊伍分佈欄位新增「技能與能力分佈」",
+    "en": "Added skill and ability distribution to the Team distribution section.",
+    "th": "เพิ่ม \"การกระจายของสกิลและความสามารถ\" ในส่วนการกระจายของทีม",
+    "jp": "チーム分布の欄に「スキルとアビリティの分布」を追加しました。"
+  },
+  {
+    "key": "UI:update.log.2026-12-27.5",
+    "zh_TW": "新增「歷史PvP結算」頁面，每週六會自動記錄你的結算段位（僅在連結遊戲帳號期間）",
+    "en": "Added a PvP history page that automatically records your settlement league every Saturday (only while your game account is linked).",
+    "th": "เพิ่มหน้า \"ประวัติ PvP\" ซึ่งจะบันทึกลีกตอนสรุปผลของคุณโดยอัตโนมัติทุกวันเสาร์ (เฉพาะช่วงที่เชื่อมโยงบัญชีเกมอยู่)",
+    "jp": "「PvP履歴」ページを追加しました。毎週土曜日に集計時のリーグが自動で記録されます（ゲームアカウントの連携中のみ）。"
+  },
+  {
+    "key": "UI:update.log.2026-12-27.6",
+    "zh_TW": "新增「隊伍模擬」頁面，你可以組建任何隊伍並了解隊伍的強度，也可以匯入自己的隊伍進行調整",
+    "en": "Added a Team simulator page. You can build any team and see how strong it is, or import your own team and adjust it.",
+    "th": "เพิ่มหน้า \"จำลองทีม\" สามารถจัดทีมใดก็ได้และดูความแข็งแกร่งของทีม รวมถึงนำเข้าทีมของตัวเองมาปรับแต่งได้",
+    "jp": "「チームシミュレーター」ページを追加しました。自由にチームを編成して強さを確認できるほか、自分のチームを読み込んで調整することもできます。"
+  },
+  {
     "key": "UI:nav.teamSimulator",
     "zh_TW": "隊伍模擬",
     "en": "Team simulator",
