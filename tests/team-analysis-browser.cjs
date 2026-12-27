@@ -345,8 +345,8 @@ for(const g of catalogs.equipment) {
   await page.locator('.ta-bar').first().waitFor();
   await page.waitForFunction(()=>document.querySelector('.ta-sim-body .ta-note')&&!document.querySelector('.ta-sim-total'));
   assert.equal(await page.locator('.ta-distribution-item').count(),9);
-  // Personal teams: administrators see the comparison, also for teams split into sides A and B.
-  legendFails=false;role='admin';
+  // Personal teams: every member sees the comparison, also for teams split into sides A and B.
+  legendFails=false;role='user';
   await page.goto(base+'/pvp/search/?personal=1',{waitUntil:'domcontentloaded'});
   await page.locator('.ta-sim-total').waitFor();
   assert.equal(await page.locator('#pvpPlayerSearchTeamSelect').inputValue(),'team1');
@@ -355,11 +355,12 @@ for(const g of catalogs.equipment) {
   assert.equal(await page.locator('.ta-role-tabs').count(),0);
   await page.locator('[data-similarity-section="nearest"] [data-analysis-unit="0"]').click();
   assert.equal(await page.locator('#pvpPlayerSearchTeamGrid .is-selected').getAttribute('data-unit-index'),'0');
-  // Members keep the existing Ranger breakdown and never request legend data.
-  role='user';const before=legendCalls;
+  assert.deepEqual(await page.locator('.ta-panel').evaluateAll(a=>a.map(e=>e.classList[1])),['ta-radar-panel','ta-overview-panel','ta-role-panel','ta-equipment-panel']);
+  // Without the comparison script the Ranger breakdown takes its place.
+  const comparison='**/team-analysis-similarity.js*';await page.route(comparison,r=>r.abort());const before=legendCalls;
   await page.goto(base+'/pvp/search/?personal=1',{waitUntil:'domcontentloaded'});
   await page.locator('.ta-role-stat').first().waitFor();
-  assert.deepEqual(await page.locator('.ta-panel').evaluateAll(a=>a.map(e=>e.classList[1])),['ta-radar-panel','ta-role-panel','ta-overview-panel','ta-equipment-panel'],'members have the distribution at the top right');
+  assert.deepEqual(await page.locator('.ta-panel').evaluateAll(a=>a.map(e=>e.classList[1])),['ta-radar-panel','ta-role-panel','ta-overview-panel','ta-equipment-panel'],'the Ranger breakdown is at the top right');
   await page.setViewportSize({width:1280,height:1000});
   // The distribution has no scroll area of its own, so the wheel always moves the page.
   await page.locator('[data-distribution="condition"] > summary').scrollIntoViewIfNeeded();
@@ -377,7 +378,7 @@ for(const g of catalogs.equipment) {
    assert.equal(await page.locator(`[data-role="${type}"]`).getAttribute('aria-selected'),'true');
    assert.equal(await page.locator('.ta-role-stat').count(),10);
   }
-  assert.equal(legendCalls,before,'personal teams do not load legend data');
+  assert.equal(legendCalls,before,'the Ranger breakdown does not load legend data');
   // The average of the top 50 is loaded on request and lies below the player's shape.
   const top=page.locator('[data-radar-top]'),status=page.locator('.ta-radar-top-status');
   assert.equal(await top.isChecked(),false);assert.equal(topCalls,0,'no top 50 request before the box is checked');
@@ -398,6 +399,7 @@ for(const g of catalogs.equipment) {
   await top.uncheck();assert.equal(await page.locator('.ta-radar-top').count(),0);assert.equal(await page.locator('.ta-metric-top').count(),0);
   // The analysis is embedded in the personal teams page: its help opens in that page, so the
   // whole screen is dimmed and clicks around the frame dismiss it.
+  await page.unroute(comparison);
   await page.route(base+'/embed-host/',r=>r.fulfill({contentType:'text/html',body:'<link rel="stylesheet" href="/assets/css/team-analysis.css"><link rel="stylesheet" href="/assets/css/modal-frame.css"><body class="gt-app" style="margin:0;padding-top:80px"><iframe src="/pvp/search/?personal=1" style="width:100%;height:4000px;border:0"></iframe></body>'}));
   await page.goto(base+'/embed-host/',{waitUntil:'domcontentloaded'});
   const embedded=page.frameLocator('iframe'),help=page.locator('.ta-help-dialog[open]');
@@ -407,7 +409,7 @@ for(const g of catalogs.equipment) {
   assert.match(await help.evaluate(d=>getComputedStyle(d,'::backdrop').backdropFilter),/blur/);
   await help.locator('.ta-help-close').click();
   await page.evaluate(()=>scrollTo(0,0));
-  for(const opener of ['[data-equipment-help]','[data-role-help]']) for(const y of [2,page.viewportSize().height-2]) {
+  for(const opener of ['[data-equipment-help]','[data-similarity-help]']) for(const y of [2,page.viewportSize().height-2]) {
    await embedded.locator(opener).click();
    await help.waitFor();
    assert.equal(await page.evaluate(()=>document.body.classList.contains('modal-open')),true);

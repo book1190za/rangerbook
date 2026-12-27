@@ -1,5 +1,5 @@
-/* Legend similarity panel of the team analysis. Administrators only; everyone else keeps
-   the Ranger breakdown in the same place. */
+/* Legend similarity panel of the team analysis, for every signed-in member. It takes the
+   place of the Ranger breakdown. */
 (() => {
   'use strict';
   const DATA_BASE = 'https://pvp-data.warmycat.com/player_teams', DATA_URL = DATA_BASE+'.json';
@@ -39,17 +39,21 @@
     return modelPromise;
   }
 
-  async function json(url) {
+  async function request(url) {
     const response = await fetch(url);
     if (!response.ok) throw new Error(url+' HTTP '+response.status);
-    return response.json();
+    return response;
   }
+  const json = async url => (await request(url)).json();
   /* Two estimates: against the current leaderboards and against the teams of the last weekly settlement.
      Each one loads its teams after the main result. */
   const ESTIMATES = {
     now:{label:'league',async load(similarity) {
-      const current = await Promise.all(LEAGUES.map(code => json(`${DATA_BASE}_${code}.json`)));
-      const rows = await medians(similarity,Object.fromEntries(LEAGUES.map((code,i) => [code,{players:current[i].players,generatedAtUtc:current[i].metadata?.generatedAtUtc}])));
+      const responses = await Promise.all(LEAGUES.map(code => request(`${DATA_BASE}_${code}.json`)));
+      const rows = await medians(similarity,async code => {
+        const {players,metadata} = await responses[LEAGUES.indexOf(code)].json();
+        return {players,generatedAtUtc:metadata?.generatedAtUtc};
+      });
       for (const {from,to,count,median} of similarity.legendMedians(LEGEND_RANKS)) rows.push(row(`LEGEND_${from}_${to}`,count,median,similarity.updated));
       return {rows,basis:t('league.currentBasis')};
     }},
@@ -57,7 +61,7 @@
     settled:{label:'league.settled',async load(similarity) {
       const {weeks} = await json(SETTLEMENT_BASE+'index.json');
       if (!weeks.length) return {rows:null,basis:t('league.settledBasis')};
-      const {leagues:saved} = await json(`${SETTLEMENT_BASE}${weeks[0]}.json`), rows = await medians(similarity,saved);
+      const {leagues:saved} = await json(`${SETTLEMENT_BASE}${weeks[0]}.json`), rows = await medians(similarity,code => saved[code]);
       const {players,generatedAtUtc} = saved.LEGEND;
       for (const [from,to] of LEGEND_RANKS) {
         const scores = await scoresOf(similarity,players.filter(p => p.rank >= from && p.rank <= to));
@@ -73,11 +77,12 @@
     return (players || []).filter(p => p?.teams?.pvpteam?.length === window.RangerbookTeamSimilarityModel.TEAM_SIZE)
       .map(p => similarity.score(p.teams.pvpteam,p.detailKey));
   }
-  async function medians(similarity,leagues) {
+  // Reads one league at a time: phones cannot hold the teams of every league at once.
+  async function medians(similarity,read) {
     const rows = [];
     for (const code of LEAGUES) {
-      const scores = await scoresOf(similarity,leagues[code]?.players);
-      rows.push(row(code,scores.length,window.RangerbookTeamSimilarityModel.middle(scores),leagues[code]?.generatedAtUtc));
+      const league = await read(code), scores = await scoresOf(similarity,league?.players);
+      rows.push(row(code,scores.length,window.RangerbookTeamSimilarityModel.middle(scores),league?.generatedAtUtc));
     }
     if (rows.filter(r => r.median !== null).length < 3) throw new Error('Too few league samples');
     return rows;
@@ -202,7 +207,10 @@
   }
 
   window.RangerbookTeamSimilarity = {
-    enabled:() => Boolean(window.RangerbookAuth?.isAdmin()),
+    enabled() {
+      const user = window.RangerbookAuth?.getUser();
+      return Boolean(user?.logged_in && !user.must_change_password);
+    },
     panel: () => `<section class="ta-panel ta-role-panel ta-similarity-panel"><div class="ta-panel-heading"><h3>${escape(t('title'))}</h3>
       <button type="button" class="ta-help-button" data-similarity-help aria-haspopup="dialog" aria-label="${escape(t('helpOpen'))}"><span aria-hidden="true">?</span></button></div>
       <div class="ta-sim-body" aria-live="polite"></div></section>`,
