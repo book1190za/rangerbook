@@ -75,7 +75,10 @@ const text=(page,id)=>page.locator(id).innerText();
     view=await open(browser,{user:{logged_in:false,role:'user'}});
     await view.page.locator('#pvpRecordLogin a').waitFor();
     assert.equal(view.calls.includes('/member/game-pvp-history'),false);
-    assert.equal(await view.page.locator('.gt-sidebar a[href="/personal-pvp-history/"]').evaluate(a=>a.hidden),true);await view.context.close();
+    const links=view.page.locator('.gt-user-navigation').first().locator('a:not([hidden])');
+    assert.deepEqual(await links.evaluateAll(list=>list.map(a=>[a.dataset.i18n,a.getAttribute('href')])),
+      [['nav.teamAnalysis','/login/'],['nav.teamSimulator','/login/'],['nav.pvpRecord','/login/']],'Visitors see the member pages, which lead to the login page');
+    await links.last().click();await view.page.waitForURL(base+'/login/');await view.context.close();
     // Signing out leaves the page and removes the rows.
     view=await open(browser);
     await view.page.locator('#pvpRecordTable').waitFor();

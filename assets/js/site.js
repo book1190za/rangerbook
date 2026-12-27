@@ -572,21 +572,19 @@ window.RangerbookPortraitReady.catch(error => console.warn('Portrait export unav
   if (gtPath.startsWith(rootPrefix + "personal-teams/")) teamLink.setAttribute("aria-current", "page");
   gtUserGroup.append(teamLink);
   const simulatorLink = document.createElement("a");
-  simulatorLink.href = rootPrefix + "team-simulator/";
+  simulatorLink.href = rootPrefix + "login/";
   simulatorLink.dataset.i18n = "nav.teamSimulator";
   simulatorLink.textContent = "隊伍模擬";
-  simulatorLink.hidden = true;
   if (gtPath.startsWith(rootPrefix + "team-simulator/")) simulatorLink.setAttribute("aria-current", "page");
   gtUserGroup.append(simulatorLink);
-  gtProtectedLinks.push({ link: simulatorLink, roles: ["user", "admin", "super_admin"] });
   const pvpRecordLink = document.createElement("a");
-  pvpRecordLink.href = rootPrefix + "personal-pvp-history/";
+  pvpRecordLink.href = rootPrefix + "login/";
   pvpRecordLink.dataset.i18n = "nav.pvpRecord";
   pvpRecordLink.textContent = "歷史PvP結算";
-  pvpRecordLink.hidden = true;
   if (gtPath.startsWith(rootPrefix + "personal-pvp-history/")) pvpRecordLink.setAttribute("aria-current", "page");
   gtUserGroup.append(pvpRecordLink);
-  gtProtectedLinks.push({ link: pvpRecordLink, roles: ["user", "admin", "super_admin"] });
+  // Always listed, so that visitors learn what an account is for; they lead to the login page until then.
+  const gtMemberLinks = [[teamLink, "personal-teams/"], [simulatorLink, "team-simulator/"], [pvpRecordLink, "personal-pvp-history/"]];
   const accountLink = document.createElement("a");
   accountLink.href = rootPrefix + "account/";
   accountLink.dataset.i18n = "member.security";
@@ -621,7 +619,7 @@ window.RangerbookPortraitReady.catch(error => console.warn('Portrait export unav
     const complete = user?.logged_in && !user.must_change_password && !user.mfa_required && !user.setup_required;
     const admin = complete && ["admin","super_admin"].includes(user.role);
     gtUserGroup.hidden = false;
-    teamLink.href = rootPrefix + (complete ? "personal-teams/" : "login/");
+    gtMemberLinks.forEach(([link, page]) => { link.href = rootPrefix + (complete ? page : "login/"); });
     accountLink.hidden = !complete;
 
     gtLogout.hidden=!(complete||user?.mfa_required||user?.setup_required||user?.must_change_password);

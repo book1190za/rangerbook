@@ -251,8 +251,9 @@ test("shared navigation groups personal pages and admin behind a complete AWS se
   assert.match(shell,/moreSection\.append\(moreLabel, navItems\.get\("about"\), navItems\.get\("sponsor"\)\)/);
   assert.match(shell,/gtNav\.append\(gtUserGroup, moreSection\)/);
   assert.match(shell,/gtAdminLink\.hidden = !admin/);
-  // Visitors reach the login page through the team analysis entry.
-  assert.match(shell,/teamLink\.href = rootPrefix \+ \(complete \? "personal-teams\/" : "login\/"\)/);
+  // Visitors reach the login page through every member page entry.
+  assert.match(shell,/gtMemberLinks = \[\[teamLink, "personal-teams\/"\], \[simulatorLink, "team-simulator\/"\], \[pvpRecordLink, "personal-pvp-history\/"\]\]/);
+  assert.match(shell,/link\.href = rootPrefix \+ \(complete \? page : "login\/"\)/);
   assert.match(shell,/accountLink\.hidden = !complete/);
   assert.doesNotMatch(shell,/gtFoot\.append\(gtFootCaption, gtAdminLink\)/);
 });

@@ -48,13 +48,13 @@ const fits=page=>page.evaluate(()=>document.documentElement.scrollWidth<=innerWi
 (async()=>{
   const browser=await chromium.launch({headless:true});
   try {
-    // Visitors and unfinished sign-ins see neither the link nor the page.
+    // Visitors and unfinished sign-ins do not see the page; the link leads to the login page.
     for(const user of [{logged_in:false,role:'user'},{logged_in:true,role:'user',must_change_password:true},{logged_in:true,role:'super_admin',mfa_required:true}]) {
       const {context,page}=await open(browser,{user});
       await page.waitForFunction(()=>/請先登入/.test(document.querySelector('#tsGate').textContent));
       assert.equal(await page.locator('#tsGate').getAttribute('data-i18n'),'member.loginRequired');
       assert.equal(await page.locator('#teamSimulator').isVisible(),false);
-      assert.equal(await page.locator(link).evaluate(a=>a.hidden),true);
+      assert.deepEqual(await page.locator('.gt-user-navigation a[data-i18n="nav.teamSimulator"]').evaluate(a=>[a.hidden,a.getAttribute('href')]),[false,'/login/']);
       await context.close();
     }
     await Promise.all(['zh-Hant','en','th','jp'].map(async locale=>{
