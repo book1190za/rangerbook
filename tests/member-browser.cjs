@@ -312,7 +312,7 @@ const png=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42
     assert.equal(await page.locator('.gt-user-navigation a[href$="/personal-teams/"]').isVisible(),true);
   }
   await page.evaluate(()=>window.dispatchEvent(new CustomEvent('rangerbook:auth-changed',{detail:{logged_in:false,role:'user'}})));
-  assert.equal(await page.locator('.gt-user-navigation a[href$="/login/"]').isVisible(),true);
+  assert.deepEqual(await page.locator('.gt-user-navigation a[href$="/login/"]').evaluateAll(list=>list.map(a=>a.checkVisibility())),[true,true,true]);
   if(width<1000)await page.keyboard.press('Escape');
   offline=true;await page.locator('#memberForgotForm input').fill('fixture-user');await page.locator('#memberForgotConfirm').click();await page.locator('#memberState.error').waitFor();assert.equal(await page.locator('#memberState').innerText(),copy('networkError',locale));offline=false;
   // Unbound ownership verification uses one focused step at a time, with server state on reload.
