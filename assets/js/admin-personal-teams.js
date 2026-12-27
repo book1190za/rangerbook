@@ -35,12 +35,18 @@
   };
   if (!auth || !get("adminPersonalPanel")) return;
 
+  // Opening the page imports again once the last import is this old. A failed try waits before the next one.
+  const AUTO_IMPORT_MS = 6 * 60 * 60 * 1000;
+  const AUTO_RETRY_MS = 10 * 60 * 1000;
+
   let selected = null;
   let busy = false;
   let version = 0;
   let loading = false;
   let viewerReady = false;
   let authAccount = null;
+  let lastImported = null;
+  let autoTriedAt = 0;
   const section = get("adminPersonalPanel");
   const status = get("adminPersonalStatus");
   const searchForm = get("adminPersonalSearchForm");
@@ -132,6 +138,7 @@
   function clearPrivateView() {
     closeImportConfirm();
     selected = null;
+    lastImported = null;
     selectedPanel.hidden = true;
     challengePanel.hidden = true;
     boundPanel.hidden = true;
@@ -202,6 +209,7 @@
         placeStatus();
         const player = info.player || {};
         get("adminPersonalBoundLabel").textContent = player.player_name || t("status.unknownPlayer","未知玩家");
+        lastImported = player.last_imported_at || null;
         const privateInfo = await personalApi("/member/personal-teams", {}, 15000);
         if (id !== version || !adminAllowed()) return;
         drawTeams(privateInfo.teams);
@@ -220,6 +228,40 @@
     } finally {
       if (id === version) { loading = false; syncControls(); }
     }
+    // Not after a verification (force): the Rangers swapped for it may still be out of place.
+    if (!force && id === version) autoImport();
+  }
+
+  async function importTeams() {
+    const id = version;
+    requestBusy(true);
+    closeImportConfirm();
+    setStatus(t("status.importing","正在匯入最新隊伍…"));
+    try {
+      const payload = await personalApi("/member/personal-teams/import", { method: "POST" });
+      if (id !== version || !adminAllowed()) return;
+      if (!payload?.ok || !payload.teams || !importedTime(payload.importedAtUtc)) {
+        throw new Error(t("status.importFailed","匯入失敗，請確認目前狀態。"));
+      }
+      lastImported = payload.importedAtUtc;
+      get("adminPersonalLastImported").textContent = f("status.lastImported", [importedTime(payload.importedAtUtc)], "最後匯入時間：%N1");
+      drawTeams(payload.teams);
+      setStatus(t("status.imported","個人隊伍已更新。"));
+    } catch (error) {
+      if (id === version && adminAllowed()) setStatus(serverMessage(error.message, "status.importFailed"), true);
+    } finally {
+      if (id === version) requestBusy(false);
+    }
+  }
+
+  // The first import stays manual, because the player has to restore the swapped Rangers before it.
+  function autoImport() {
+    if (!adminAllowed() || busy || loading || document.hidden || boundPanel.hidden ||
+        !confirmPanel.hidden || !get("adminPersonalUnbindForm").hidden) return;
+    if (!importedTime(lastImported) || Date.now() - new Date(lastImported) < AUTO_IMPORT_MS) return;
+    if (Date.now() - autoTriedAt < AUTO_RETRY_MS) return;
+    autoTriedAt = Date.now();
+    importTeams();
   }
 
   searchForm.addEventListener("submit", async event => {
@@ -350,23 +392,8 @@
   get("adminPersonalImportAccept").addEventListener("click", async () => {
     if (!adminAllowed() || busy || loading || boundPanel.hidden || confirmPanel.hidden) return;
     const id = version;
-    requestBusy(true);
-    closeImportConfirm();
-    setStatus(t("status.importing","正在匯入最新隊伍…"));
-    try {
-      const payload = await personalApi("/member/personal-teams/import", { method: "POST" });
-      if (id !== version || !adminAllowed()) return;
-      if (!payload?.ok || !payload.teams || !importedTime(payload.importedAtUtc)) {
-        throw new Error(t("status.importFailed","匯入失敗，請確認目前狀態。"));
-      }
-      get("adminPersonalLastImported").textContent = f("status.lastImported", [importedTime(payload.importedAtUtc)], "最後匯入時間：%N1");
-      drawTeams(payload.teams);
-      setStatus(t("status.imported","個人隊伍已更新。"));
-    } catch (error) {
-      if (id === version && adminAllowed()) setStatus(serverMessage(error.message, "status.importFailed"), true);
-    } finally {
-      if (id === version) { requestBusy(false); importButton.focus(); }
-    }
+    await importTeams();
+    if (id === version) importButton.focus();
   });
 
   get("adminPersonalUnbind").addEventListener("click", () => {
@@ -417,6 +444,7 @@
     const account = event.detail?.logged_in && !event.detail.must_change_password ? event.detail.account || null : null;
     if (account !== authAccount || !account) {
       authAccount = account;
+      autoTriedAt = 0;
       ++version;
       loading = false;
       busy = false;
@@ -425,6 +453,8 @@
     }
   });
   window.addEventListener("rangerbook:personal-teams-open", () => { if (adminAllowed()) refresh(); });
+  // Coming back to a page that stayed open counts as opening it.
+  document.addEventListener("visibilitychange", autoImport);
   window.RangerbookPersonalTeams = { refresh };
   auth.ready().then(() => { if (adminAllowed()) { authAccount = auth.getUser().account; refresh(); } });
 })();
