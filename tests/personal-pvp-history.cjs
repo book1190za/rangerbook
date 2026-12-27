@@ -54,7 +54,7 @@ const text=(page,id)=>page.locator(id).innerText();
       for(const id of ['#pvpRecordStatus','#pvpRecordEmpty','#pvpRecordImport','#pvpRecordLogin'])assert.equal(await page.locator(id).isVisible(),false,id);
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'No sideways scrolling');
       const links=await page.locator('.gt-user-navigation').first().locator('a').evaluateAll(list=>list.filter(a=>!a.hidden).map(a=>a.dataset.i18n));
-      assert.deepEqual(links,['nav.teamAnalysis','nav.pvpRecord','member.security'],'Members see the link, but not the simulator');
+      assert.deepEqual(links,['nav.teamAnalysis','nav.teamSimulator','nav.pvpRecord','member.security'],'Members see the simulator and the record');
       assert.equal(await page.locator('.gt-sidebar a[href="/personal-pvp-history/"]').getAttribute('aria-current'),'page');
       if(shots)await page.screenshot({path:path.join(shots,`${locale}-${width}.png`)});
       assert.deepEqual(errors,[]);await context.close();
