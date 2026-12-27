@@ -41,6 +41,7 @@
     if (!helpDialog.open) window.RangerbookDialog.show(helpDialog);
   }
   const image = code => `https://rangers.lerico.net/res/${encodeURIComponent(code)}/${encodeURIComponent(code)}-thum.png`;
+  const abilityIcon = icon => `https://rangers.lerico.net/res/ability_icon/${encodeURIComponent(icon)}`;
   async function model() {
     if (!modelPromise) modelPromise = (async () => {
       await window.RangerbookI18n?.ready;
@@ -134,6 +135,7 @@
     if(group==='role')return window.RangerbookUnitIcons.category('type',item.key,label);
     if(group==='element')return window.RangerbookUnitIcons.category('element',item.key,label);
     if(group==='condition' && ['STR','AGI','INT','FIRE','WATER','TREE','LIGHT','DARK'].includes(item.key))return categoryLabel(item.key);
+    if(item.icon)return '<img class="ta-dist-icon" src="'+escape(abilityIcon(item.icon))+'" alt="" width="24" height="24" loading="lazy" decoding="async"><span>'+escape(label)+'</span>';
     if(group!=='star'&&group!=='gearStar')return escape(label);
     const key=item.key;
     const grade=key==='ultra8'||key==='hyper8'?8:Number(key);
@@ -148,9 +150,9 @@
     const rows=new Map();
     for(const item of items){
       const label=labelFor(name,item),row=rows.get(label);
-      rows.set(label,{key:row?.key||item.key,members:[...(row?.members||[]),...item.members]});
+      rows.set(label,{key:row?.key||item.key,icon:row?.icon||item.icon,members:[...(row?.members||[]),...item.members]});
     }
-    return [...rows.values()].map(({key,members})=>({key,count:new Set(members).size})).sort((a,b)=>b.count-a.count);
+    return [...rows.values()].map(({key,icon,members})=>({key,icon,count:new Set(members).size})).sort((a,b)=>b.count-a.count);
   }
   function distributionBar(name,items){
     const total=name in MULTIPLE?result.overview.rangersCount:items.reduce((sum,x)=>sum+x.count,0);
