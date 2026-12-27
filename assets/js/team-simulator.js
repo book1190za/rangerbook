@@ -419,12 +419,12 @@
   async function start() {
     const user = await auth.ready();
     await window.RangerbookI18n?.ready;
-    const allowed = auth.isAdmin() && !user.mfa_required && !user.setup_required;
+    const allowed = user.logged_in && !user.must_change_password && !user.mfa_required && !user.setup_required;
     $('tsGate').hidden = allowed;
     if (!allowed) {
       // The shared translator may run later, so its key must change with the text.
-      $('tsGate').dataset.i18n = 'simulator.adminOnly';
-      $('tsGate').textContent = t('adminOnly');
+      $('tsGate').dataset.i18n = 'member.loginRequired';
+      $('tsGate').textContent = ui('member.loginRequired');
       try {sessionStorage.removeItem(STORE);} catch (_) {}
       return;
     }

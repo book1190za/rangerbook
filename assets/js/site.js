@@ -571,7 +571,6 @@ window.RangerbookPortraitReady.catch(error => console.warn('Portrait export unav
   teamLink.textContent = "隊伍分析";
   if (gtPath.startsWith(rootPrefix + "personal-teams/")) teamLink.setAttribute("aria-current", "page");
   gtUserGroup.append(teamLink);
-  // Limited to administrators while the simulator is being tested.
   const simulatorLink = document.createElement("a");
   simulatorLink.href = rootPrefix + "team-simulator/";
   simulatorLink.dataset.i18n = "nav.teamSimulator";
@@ -579,7 +578,7 @@ window.RangerbookPortraitReady.catch(error => console.warn('Portrait export unav
   simulatorLink.hidden = true;
   if (gtPath.startsWith(rootPrefix + "team-simulator/")) simulatorLink.setAttribute("aria-current", "page");
   gtUserGroup.append(simulatorLink);
-  gtProtectedLinks.push({ link: simulatorLink, roles: ["admin", "super_admin"] });
+  gtProtectedLinks.push({ link: simulatorLink, roles: ["user", "admin", "super_admin"] });
   const pvpRecordLink = document.createElement("a");
   pvpRecordLink.href = rootPrefix + "personal-pvp-history/";
   pvpRecordLink.dataset.i18n = "nav.pvpRecord";

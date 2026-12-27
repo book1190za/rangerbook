@@ -263,7 +263,7 @@
         <button type="button" class="ta-help-button" data-role-help aria-label="${escape(t('role.title'))}"><span aria-hidden="true">?</span></button></div>
         <div class="ta-tabs ta-role-tabs" role="tablist" aria-label="${escape(t('role.title'))}">${['INT','AGI','STR'].map(k => `<button type="button" role="tab" data-role="${k}" aria-label="${escape(t('category.'+k))}" title="${escape(t('category.'+k))}">${categoryLabel(k)}</button>`).join('')}</div>
         <div class="ta-role-body" role="tabpanel"></div></section>`;
-    // Two columns that stack on their own: administrators have the similarity at the top right.
+    // Two columns that stack on their own: the similarity is at the top right.
     // Phones show one column in the order of the grid areas.
     const columns = similarity ? [[radarPanel,overviewPanel],[rolePanel,equipmentPanel]] : [[radarPanel,rolePanel],[overviewPanel,equipmentPanel]];
     const panels = columns.map(column => `<div class="ta-column">${column.join('')}</div>`).join('');

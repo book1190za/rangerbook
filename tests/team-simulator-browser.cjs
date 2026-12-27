@@ -10,7 +10,7 @@ const units=[
 ];
 const teams={pvpteam:units,team1:{A:units.slice(0,1),B:units.slice(1)},team2:[],team3:[],team4:[],team5:[],guildwar:units};
 const types={'.html':'text/html','.js':'application/javascript','.css':'text/css','.json':'application/json','.png':'image/png','.svg':'image/svg+xml'};
-async function open(browser,{locale='zh-Hant',user={logged_in:true,role:'admin',account:'qa'},viewport={width:1280,height:1000},theme='light',real=false,bound=true,touch=false}={}) {
+async function open(browser,{locale='zh-Hant',user={logged_in:true,role:'user',account:'qa'},viewport={width:1280,height:1000},theme='light',real=false,bound=true,touch=false}={}) {
   const context=await browser.newContext({viewport,hasTouch:touch,isMobile:touch,serviceWorkers:'block',deviceScaleFactor:shots?2:1}),errors=[],calls=[];
   await context.addInitScript(([l,v])=>{localStorage.setItem('rangerbook-language',l);localStorage.setItem('rangerbook-theme',v);},[locale,theme]);
   const icon=fs.readFileSync(path.join(root,'assets/main_icon/icon.png'));
@@ -48,11 +48,11 @@ const fits=page=>page.evaluate(()=>document.documentElement.scrollWidth<=innerWi
 (async()=>{
   const browser=await chromium.launch({headless:true});
   try {
-    // Visitors, members and unfinished sign-ins see neither the link nor the page.
-    for(const user of [{logged_in:false,role:'user'},{logged_in:true,role:'user'},{logged_in:true,role:'super_admin',mfa_required:true}]) {
+    // Visitors and unfinished sign-ins see neither the link nor the page.
+    for(const user of [{logged_in:false,role:'user'},{logged_in:true,role:'user',must_change_password:true},{logged_in:true,role:'super_admin',mfa_required:true}]) {
       const {context,page}=await open(browser,{user});
-      await page.waitForFunction(()=>/管理員/.test(document.querySelector('#tsGate').textContent));
-      assert.equal(await page.locator('#tsGate').getAttribute('data-i18n'),'simulator.adminOnly');
+      await page.waitForFunction(()=>/請先登入/.test(document.querySelector('#tsGate').textContent));
+      assert.equal(await page.locator('#tsGate').getAttribute('data-i18n'),'member.loginRequired');
       assert.equal(await page.locator('#teamSimulator').isVisible(),false);
       assert.equal(await page.locator(link).evaluate(a=>a.hidden),true);
       await context.close();
