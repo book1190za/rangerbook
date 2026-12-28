@@ -16,11 +16,13 @@
     await window.RangerbookI18n?.ready;
   }
   const dateLocale = () => ({jp:"ja-JP",th:"th-TH-u-ca-gregory",en:"en-US"})[window.RangerbookI18n?.locale] || "zh-TW";
+  const MAINTENANCE = "遊戲目前正在維護，暫時無法取得隊伍資料，請等維護結束後再試。";
   const serverErrorKeys = {
     "玩家識別碼格式不正確。": "invalidPlayerId",
     "官方 API 認證尚未設定。": "apiUnconfigured",
     "官方遊戲資料暫時無法查詢，請稍後重試。": "apiUnavailable",
     "官方遊戲資料格式不正確。": "apiMalformed",
+    [MAINTENANCE]: "gameMaintenance",
     "目前沒有可進行位置交換驗證的隊伍，請先配置至少兩隻不同 Ranger。": "noSwapTeam",
     "操作過於頻繁，請稍後再試。": "rateLimited",
     "資料站帳號格式不正確。": "invalidSiteAccount",
@@ -44,6 +46,9 @@
     if (message) return window.RangerbookI18n?.uiText(message) || message;
     return t(fallback, fallback);
   };
+  // The shared client replaces every 5xx message with a general one. Maintenance is worth telling apart.
+  const serverErrorMessage = (error, fallback) =>
+    serverMessage(error.payload?.detail === MAINTENANCE ? MAINTENANCE : error.message, fallback);
   if (!auth || !get("adminPersonalPanel")) return;
 
   // Opening the page imports again once the last import is this old. A failed try waits before the next one.
@@ -235,7 +240,7 @@
       }
       if (status.textContent === t("status.loading","讀取個人隊伍狀態中…")) setStatus("");
     } catch (error) {
-      if (id === version && adminAllowed()) setStatus(serverMessage(error.message, "status.loadFailed"), true);
+      if (id === version && adminAllowed()) setStatus(serverErrorMessage(error, "status.loadFailed"), true);
     } finally {
       if (id === version) { loading = false; syncControls(); }
     }
@@ -259,7 +264,7 @@
       drawTeams(payload.teams);
       setStatus(t("status.imported","個人隊伍已更新。"));
     } catch (error) {
-      if (id === version && adminAllowed()) setStatus(serverMessage(error.message, "status.importFailed"), true);
+      if (id === version && adminAllowed()) setStatus(serverErrorMessage(error, "status.importFailed"), true);
     } finally {
       if (id === version) requestBusy(false);
     }
@@ -320,7 +325,7 @@
       if (get("adminPersonalResults")) get("adminPersonalResults").hidden = !items.length;
       setStatus(items.length ? t("status.choose","請從候選名單選擇你的遊戲帳號。") : (byGid ? st("empty","找不到可公開查詢的玩家。") : t("status.notFound","找不到符合名稱的玩家。")));
     } catch (error) {
-      if (id === version && adminAllowed()) setStatus(byGid ? ({"遊戲 ID 格式不正確。": st("invalid","請輸入有效的 8 碼遊戲 ID。"), "遊戲 ID 查詢過於頻繁。":st("rate","查詢過於頻繁，請稍後再試。"), "操作過於頻繁，請稍後再試。":st("rate","查詢過於頻繁，請稍後再試。")})[error.message] || st("unavailable","遊戲 ID 查詢暫時不可用，請稍後再試。") : serverMessage(error.message, "status.searchFailed"), true);
+      if (id === version && adminAllowed()) setStatus(byGid ? ({"遊戲 ID 格式不正確。": st("invalid","請輸入有效的 8 碼遊戲 ID。"), "遊戲 ID 查詢過於頻繁。":st("rate","查詢過於頻繁，請稍後再試。"), "操作過於頻繁，請稍後再試。":st("rate","查詢過於頻繁，請稍後再試。")})[error.message] || st("unavailable","遊戲 ID 查詢暫時不可用，請稍後再試。") : serverErrorMessage(error, "status.searchFailed"), true);
     } finally {
       requestBusy(false);
     }
@@ -358,7 +363,7 @@
       showChallenge(challenge);
       setStatus(t("status.medalOk","公會獎牌確認成功，請完成指定的隊伍交換。"));
     } catch (error) {
-      if (id === version && adminAllowed()) setStatus(serverMessage(error.message, "status.verifyFailed"), true);
+      if (id === version && adminAllowed()) setStatus(serverErrorMessage(error, "status.verifyFailed"), true);
     } finally {
       requestBusy(false);
     }
@@ -383,7 +388,7 @@
         setStatus(serverMessage(response.message, "status.noSwap"), true);
       }
     } catch (error) {
-      if (id === version && adminAllowed()) setStatus(serverMessage(error.message, "status.verifyFailed"), true);
+      if (id === version && adminAllowed()) setStatus(serverErrorMessage(error, "status.verifyFailed"), true);
     } finally {
       requestBusy(false);
     }
@@ -433,7 +438,7 @@
       if (!adminAllowed()) return;
       setStatus(t("status.unbound","已解除綁定，可重新搜尋並綁定其他遊戲帳號。"));
     } catch (error) {
-      if (id === version && adminAllowed()) setStatus(serverMessage(error.message, "status.unbindFailed"), true);
+      if (id === version && adminAllowed()) setStatus(serverErrorMessage(error, "status.unbindFailed"), true);
     } finally {
       get("adminPersonalUnbindPassword").value = "";
       requestBusy(false);

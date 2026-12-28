@@ -73,6 +73,7 @@ const png=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42
       }
       if(url.pathname==='/member/personal-teams')data={bound:gameBound,teams:{pvpteam:[],guildwar:[]}};
        if(url.pathname==='/member/personal-teams/import'){
+         if(importFails==='maintenance')return route.fulfill({status:503,json:{detail:'遊戲目前正在維護，暫時無法取得隊伍資料，請等維護結束後再試。'},headers});
          if(importFails)return route.fulfill({status:502,json:{detail:'fixture failure'},headers});
          data={ok:true,importedAtUtc:'2026-10-25T01:02:03Z',teams:{pvpteam:[],guildwar:[]}};
        }
@@ -381,12 +382,18 @@ const png=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42
    await page.locator('#adminPersonalImportAccept').click();
    await page.locator('#adminPersonalStatus.error').waitFor();
    assert.equal(importCount(),beforeImport+1);
+   // During game maintenance the message says so instead of a general failure.
+   importFails='maintenance';
+   await page.locator('#adminPersonalImport').click();
+   await page.locator('#adminPersonalImportAccept').click();
+   const maintenance=JSON.parse(fs.readFileSync(path.join(root,'assets/locales/personal-analysis-overrides.json'),'utf8')).find(row=>row.key==='UI:admin.personal.error.gameMaintenance')[locale==='zh-Hant'?'zh_TW':locale];
+   await page.waitForFunction(text=>document.querySelector('#adminPersonalStatus.error')?.textContent===text,maintenance);
    importFails=false;
    await page.locator('#adminPersonalImport').click();
    const beforeReads=calls.filter(c=>c.path==='/member/game-binding/status'||c.path==='/member/personal-teams').length;
    await page.locator('#adminPersonalImportAccept').click();
    await page.waitForFunction(()=>!document.querySelector('#adminPersonalImport').disabled);
-   assert.equal(importCount(),beforeImport+2);
+   assert.equal(importCount(),beforeImport+3);
    assert.match(await page.locator('#adminPersonalLastImported').innerText(),/2026\/10\/25 09:02:03/);
    assert.equal(await page.locator('#adminPersonalStatus.error').count(),0);
    assert.equal(calls.filter(c=>c.path==='/member/game-binding/status'||c.path==='/member/personal-teams').length,beforeReads,'Import reuses response without redundant reads');
