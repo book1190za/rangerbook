@@ -59,6 +59,13 @@
     BOSS_1:"EVA使徒",BOSS_2:"EVA使徒"};
   const speeds = {VERYFAST:"非常快",FAST:"快",NORMAL:"普通",SLOW:"慢",VERYSLOW:"非常慢"};
   const number = n => String(Math.round(Number(n)*1000)/1000);
+  // A game update can add terms this version does not know. Show the shared
+  // placeholder for that one value instead of failing the whole dataset.
+  const unknownTerms = new Set();
+  function unknownTerm(message) {
+    if (!unknownTerms.has(message)) {unknownTerms.add(message);console.warn(message);}
+    return MISSING_TRANSLATION;
+  }
   function pair(source, target, priority=0) {
     source=normalized(source);target=normalized(target);
     if (!source || !target || source===target || source===MISSING_TRANSLATION) return;
@@ -81,7 +88,7 @@
     return text.replace(/%(?:N\d*|d\d*|s|n)/g, token => {
       const i=/^%[Nd]\d+$/.test(token)?Number(token.slice(2))-1:slot++;
       if (i<0 || i>=args.length || args[i]===undefined || args[i]===null)
-        throw new Error("Unbound V2 template argument "+token);
+        return unknownTerm("Unbound V2 template argument "+token+" in "+text);
       return arg(args[i],lang);
     });
   }
@@ -101,11 +108,11 @@
       return render(ref.key,lang).replace(/\{\$(\d+[pf])\}/g,(token,code)=>{
         const v=ref.bindings?.["$"+code];
         if (!v || v.min===null || v.max===null || v.min===undefined || v.max===undefined)
-          throw new Error("Missing native V2 binding "+token);
+          return unknownTerm("Missing native V2 binding "+token+" in "+ref.key);
         return arg(v,lang)+(code.endsWith("p")?"%":"");
       }).replace(/<#(?:[0-9a-f]+)>|<->/gi,"");
     }
-    throw new Error("Unknown V2 text reference");
+    return unknownTerm("Unknown V2 text reference");
   }
   function text(ref, priority=2) {
     const source = render(ref,"zh_TW");
@@ -190,7 +197,7 @@
   }
   function formula(v) {
     const op={ADD:"+",SUBTRACT:"-",MULTIPLY:"*"}[v.operator];
-    if (!op) throw new Error("Unknown V2 formula operator");
+    if (!op) return unknownTerm("Unknown V2 formula operator: "+v.operator);
     return text({templateKey:"UI:dynamic.levelFormula."+v.operator,args:[v.amount]})+(v.unit==="SECOND"?"秒":"");
   }
   function magnitude(v) {
@@ -203,7 +210,7 @@
       case "points": return points(v.value);
       case "flat": return (v.direction==="DECREASE"?"-":v.direction==="INCREASE"?"+":"")+number(v.value);
       case "gradeValue": return number(v.value);
-      default: throw new Error("Unknown V2 magnitude: "+v.kind);
+      default: return unknownTerm("Unknown V2 magnitude: "+v.kind);
     }
   }
   function effectMagnitude(e) {
@@ -451,7 +458,8 @@
       case "BOSS": return "BOSS";
       case "BOSS_HP_BELOW": return "BOSS血量低於"+number(w.percent)+"%";
       case "ENEMY_TOWER_HP_BELOW": return "敵方塔城血量低於"+number(w.percent)+"%";
-      default: throw new Error("Unknown V2 wave condition "+w.kind);
+      // Waves are listed by this label, so two unknown conditions must stay apart.
+      default: return unknownTerm("Unknown V2 wave condition: "+w.kind)+" ("+[w.code || w.kind,w.value].filter(x=>x!==undefined && x!==null).join(" ")+")";
     }
   }
   async function mazeStages(key) {
@@ -500,8 +508,10 @@
   async function artifacts() {
     return Object.fromEntries((await data("labyrinth-artifacts")).artifacts.map(x=>{
       const withoutGrade=value=>value.replace(/^\s*\[[ABC]\]\s*/,"");
-      const name=withoutGrade(render(x.nameKey));
-      pair(name,withoutGrade(render(x.nameKey,locale)),2);
+      let name=withoutGrade(render(x.nameKey));
+      // The name is the row key, so untranslated artifacts need distinct ones.
+      if(name===MISSING_TRANSLATION)name+=" ("+x.artifactCode+")";
+      else pair(name,withoutGrade(render(x.nameKey,locale)),2);
       const scoreLabel=target=>target==="ALL" ? text("UI:site.labyrinth.allTargets") : types[target] || (elements[target] ? elements[target]+"屬性" : target);
       return [name+"["+x.grade+"]",{
         "分類":x.effect.direction==="INCREASE"?"增益":"減益","效果":text({templateKey:x.effect.effectKey,args:x.effect.effectArgs}),
