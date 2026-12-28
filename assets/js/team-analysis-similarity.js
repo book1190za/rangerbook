@@ -143,7 +143,9 @@
     const {league} = context, text = league ? leagueName(league) : league === null ? '—' : t('league.currentMissing');
     return `<div class="ta-sim-league"><span class="ta-sim-league-label">${escape(t('league.current'))}</span><strong data-similarity-current-league>${escape(text)}</strong></div>`;
   }
-  // Compares the league the player is in with the estimate for the current leaderboards.
+  // Number of texts of each rating; one of them is picked at random for every result.
+  const RATINGS = {legend:5,master:4,rangers:3,gear:3,above2:4,above1:3,match:3,below1:2,below2:3,below3:3};
+  const ratingText = id => id ? t(`rating.${id}.${1+Math.floor(Math.random()*RATINGS[id])}`) : '—';
   function ratingHtml(leagueApplies,context) {
     if (!context || !('league' in context)) return '';
     const text = !leagueApplies ? t('league.unavailable') : context.league ? t('league.loading') : '—';
@@ -235,22 +237,24 @@
           range = Number(event.target.value);
           body.querySelector('[data-similarity-nearest]').innerHTML = nearestHtml(result.nearestWithin(range));
         });
-        if (leagueApplies) for (const target of body.querySelectorAll('[data-similarity-league]')) {
-          const kind = target.dataset.similarityLeague, rating = kind === 'now' && context?.league ? body.querySelector('[data-similarity-rating]') : null;
-          leagues(similarity,kind).then(({rows}) => {
-            const {estimateFor,estimateLeague,rateLeague} = window.RangerbookTeamSimilarityModel;
-            const estimate = rows && estimateFor(context?.league,result.total,rows,kind === 'settled');
+        if (!leagueApplies) return;
+        const estimates = Object.fromEntries([...body.querySelectorAll('[data-similarity-league]')].map(target => {
+          const kind = target.dataset.similarityLeague;
+          return [kind,leagues(similarity,kind).then(({rows}) => {
+            const estimate = rows && window.RangerbookTeamSimilarityModel.estimateFor(context?.league,result.total,rows,kind === 'settled');
             target.textContent = estimate ? leagueText(estimate) : t('league.none');
-            if (!rating) return;
-            // Rated against every league: the shown estimate of a legend player always matches their league.
-            const id = rateLeague(context.league,estimateLeague(result.total,rows.filter(r => r.median !== null)));
-            rating.textContent = id ? t('rating.'+id) : '—';
+            return estimate;
           },error => {
             target.textContent = t('league.error');
-            if (rating) rating.textContent = t('league.error');
             console.error('League medians unavailable',error);
-          });
-        }
+          })];
+        }));
+        const rating = context?.league && body.querySelector('[data-similarity-rating]');
+        if (!rating) return;
+        const [now,settled] = await Promise.all([estimates.now,estimates.settled]);
+        const id = window.RangerbookTeamSimilarityModel.rate(context.league,result,now,settled);
+        // Undefined, unlike null, stands for an estimate that did not load.
+        rating.textContent = !id && now === undefined ? t('league.error') : ratingText(id);
       } catch (error) {
         if (!isCurrent()) return;
         body.innerHTML = note(t('error'));

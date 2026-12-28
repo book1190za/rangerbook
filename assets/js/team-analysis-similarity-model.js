@@ -270,13 +270,23 @@
     const at = code => LEAGUE_ORDER.indexOf(isLegend(code) ? 'LEGEND' : code);
     const now = at(current || ''), codes = estimate.codes.map(at), high = Math.max(...codes);
     if (now < 0 || codes.includes(-1)) return null;
-    const low = estimate.below ? 0 : Math.min(...codes), expected = Math.min(Math.max(now,low),high), steps = now-expected;
-    if (!steps) return 'match';
-    if (steps < 0) return steps === -1 ? 'low' : 'lowest';
-    // Reaching a league above the estimate is harder in the master leagues.
-    return steps >= (expected >= at('MASTER_3') ? 2 : 3) ? 'highest' : 'high';
+    const low = estimate.below ? 0 : Math.min(...codes), steps = now-Math.min(Math.max(now,low),high);
+    return !steps ? 'match' : steps > 0 ? 'above'+Math.min(steps,2) : 'below'+Math.min(-steps,3);
   }
-  const api = {create,estimateLeague,estimateFor,rateLeague,middle,TEAM_SIZE,WEIGHTS};
+  /* The rating group of a team; the first rule that applies wins. `result` comes from analyze(),
+     `now` and `settled` are the estimates on screen and may be missing. */
+  const RATING_GOOD = .85, RATING_WEAK = .7;
+  function rate(current,result,now,settled) {
+    if (isLegend(current)) return 'legend';
+    if (settled && !settled.below && settled.codes.join() === 'MASTER_1') return 'master';
+    const reaches = share => part => result.parts[part] >= share*result.reference.parts[part];
+    const good = reaches(RATING_GOOD), fair = reaches(RATING_WEAK);
+    const team = ['ranger','lineup'], equipment = ['gear','fit'];
+    if (equipment.every(good) && !team.every(fair)) return 'rangers';
+    if (team.every(good) && !equipment.every(fair)) return 'gear';
+    return now ? rateLeague(current,now) : null;
+  }
+  const api = {create,estimateLeague,estimateFor,rateLeague,rate,middle,TEAM_SIZE,WEIGHTS};
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else window.RangerbookTeamSimilarityModel = api;
 })();

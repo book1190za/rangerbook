@@ -26,6 +26,8 @@ for(const g of catalogs.equipment) {
  g.skillPlus=[];g.specPlus=null;g.nameKey='EQUIP:eq_2202_wpn_07_nm';
  for(const o of [g.highLevelOptions.defaultOption,...g.highLevelOptions.switchOptions]) {o.range={min:10,max:10,unit:'PERCENT'};o.upgradeStep=0;}
 }
+const localeRows=JSON.parse(fs.readFileSync(path.join(root,'assets/locales/sitewide-overrides.json')));
+const ratingTexts=(id,locale)=>localeRows.filter(r=>r.key.startsWith(`UI:analysis.similarity.rating.${id}.`)).map(r=>r[locale==='zh-Hant'?'zh_TW':locale]);
 (async()=>{
  for(const locale of (process.env.QA_LOCALE ? [process.env.QA_LOCALE] : ['zh-Hant','en','th','jp'])) {
  const browser=await chromium.launch({headless:true,executablePath:process.env.QA_CHROME||undefined,args:process.env.QA_CHROME?['--no-sandbox','--single-process','--no-zygote','--disable-gpu','--disable-software-rasterizer']:[]});
@@ -317,7 +319,8 @@ for(const g of catalogs.equipment) {
   await page.waitForFunction(()=>/[ⅠⅡⅢI～]|Legend|傳奇|ตำนาน|レジェンド/.test(document.querySelector('[data-similarity-league="now"]')?.textContent||''));
   assert.notEqual(await estimate.innerText(),notApplicable);assert.ok(!/league\.|%N/.test(await estimate.innerText()));
   // A gold player with a legend line-up.
-  assert.equal(await page.locator('[data-similarity-rating]').innerText(),({'zh-Hant':'你就繼續混！',en:'Just keep slacking off!',th:'อู้ต่อไปเถอะ!',jp:'そのままサボっていなさい！'})[locale]);
+  const rated=id=>page.waitForFunction(texts=>texts.includes(document.querySelector('[data-similarity-rating]')?.textContent),ratingTexts(id,locale));
+  await rated('below3');
   // Teams 1 to 5 use the same medians, so the same line-up gets the same estimate.
   const defence=await estimate.innerText();
   for(const key of ['team1','team2']) {
@@ -335,11 +338,11 @@ for(const g of catalogs.equipment) {
   weeks=['2026-12-26','2026-12-19'];legends=fullLegend;await page.reload({waitUntil:'domcontentloaded'});
   await page.locator('#pvpPlayerSearchInput').fill('QC');await page.locator('.pvp-search-suggestion').nth(2).click();
   await page.waitForFunction(()=>[...document.querySelectorAll('[data-similarity-league]')].filter(e=>/[ⅠⅡⅢI～]|Legend|傳奇|ตำนาน|レジェンド/.test(e.textContent)).length===2);
-  // A gold player cannot reach legend at the settlement. A legend player is estimated in legend, whatever the team, but keeps the rating.
-  assert.match(await estimate.innerText(),/Legend|傳奇|ตำนาน|レジェンド/);assert.doesNotMatch(await settled.innerText(),/Legend|傳奇|ตำนาน|レジェンド/);
+  // A gold player cannot reach legend at the settlement. A legend player is estimated in legend, whatever the team.
+  assert.match(await estimate.innerText(),/Legend|傳奇|ตำนาน|レジェンド/);assert.doesNotMatch(await settled.innerText(),/Legend|傳奇|ตำนาน|レジェンド/);await rated('master');
   await page.locator('#pvpPlayerSearchInput').fill('QD');await page.locator('.pvp-search-suggestion').nth(3).click();
   await page.waitForFunction(()=>/LEGEND|傳奇|ตำนาน|レジェンド/i.test(document.querySelector('[data-similarity-current-league]')?.textContent||'')&&[...document.querySelectorAll('[data-similarity-league]')].every(e=>/101.*200/.test(e.textContent)));
-  assert.equal(await page.locator('[data-similarity-rating]').innerText(),({'zh-Hant':'疑似外掛！',en:'Suspected cheating!',th:'สงสัยว่าใช้โปร!',jp:'チート疑惑！'})[locale]);
+  await rated('legend');
   await page.locator('[data-similarity-league-help="settled"]').click();await page.locator('.ta-sim-leagues').waitFor();
   assert.equal(await page.locator('.ta-sim-leagues tbody tr').count(),12);
   assert.match(await page.locator('[data-similarity-basis]').innerText(),/23:00/);

@@ -1,6 +1,6 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const js=n=>require(path.join(__dirname,'../assets/js',n));
-const {create,estimateLeague,estimateFor,rateLeague,WEIGHTS}=js('team-analysis-similarity-model.js'),A=js('team-analysis-model.js');
+const {create,estimateLeague,estimateFor,rateLeague,rate,WEIGHTS}=js('team-analysis-similarity-model.js'),A=js('team-analysis-model.js');
 const K=c=>`EQUIP:GEAR_FILTER_${c}_nm`,close=(a,b,m)=>assert.ok(Math.abs(a-b)<1e-9,`${m||''} ${a} != ${b}`);
 const ranger=(code,extra={})=>({rangerCode:code,nameKey:code,starGrade:9,evolution:'NORMAL',roleType:'AGI',elementType:'FIRE',evolutionTargets:[],
   stats:{attack:{physical:10,magical:0}},talents:{enhancements:[]},...extra});
@@ -138,13 +138,23 @@ for(const now of ['MASTER_2',null,undefined]) assert.equal(shown(now,.95,false),
 assert.equal(shown(undefined,.95,true),'LEGEND_1_50','no limit without a known league');
 assert.equal(shown('LEGEND',.1,false,ranks.map(r=>r.code==='LEGEND_101_200'?{...r,median:null}:r)),'LEGEND_101_200','the last ranks stay the lowest without a median');
 // Rating: the player's league against the estimate. Ranges count from the nearer end.
-const rate=(now,...codes)=>rateLeague(now,{below:false,codes});
-assert.deepEqual(['MASTER_2','MASTER_1','LEGEND','DIAMOND_1','MASTER_3','DIAMOND_2','BRONZE'].map(n=>rate(n,'MASTER_2')),['match','high','highest','lowest','low','lowest','lowest']);
-assert.deepEqual(['DIAMOND_2','DIAMOND_1','MASTER_3','MASTER_2','LEGEND','DIAMOND_3','GOLD_1'].map(n=>rate(n,'DIAMOND_2')),['match','high','high','highest','highest','low','lowest']);
-assert.deepEqual(['LEGEND','MASTER_1','MASTER_2'].map(n=>rate(n,'LEGEND_1_50')),['match','low','lowest']);
-assert.deepEqual(['DIAMOND_1','MASTER_3','MASTER_2','MASTER_1','DIAMOND_2','DIAMOND_3'].map(n=>rate(n,'DIAMOND_1','MASTER_3')),['match','match','high','highest','low','lowest']);
-assert.deepEqual(['SILVER_1','GOLD_3','GOLD_1','DIAMOND_3'].map(n=>rateLeague(n,{below:true,codes:['GOLD_3']})),['match','match','high','highest']);
-assert.equal(rate(null,'MASTER_1'),null);assert.equal(rate('UNKNOWN','MASTER_1'),null);
+const steps=(now,...codes)=>rateLeague(now,{below:false,codes});
+assert.deepEqual(['LEGEND','MASTER_1','MASTER_2','MASTER_3','DIAMOND_1','DIAMOND_2','BRONZE'].map(n=>steps(n,'MASTER_2')),['above2','above1','match','below1','below2','below3','below3']);
+assert.deepEqual(['MASTER_2','MASTER_3','DIAMOND_1','DIAMOND_2','DIAMOND_3','GOLD_1','GOLD_2'].map(n=>steps(n,'DIAMOND_2')),['above2','above2','above1','match','below1','below2','below3'],'the same steps below master');
+assert.deepEqual(['MASTER_1','MASTER_2'].map(n=>steps(n,'LEGEND_1_50')),['below1','below2']);
+assert.deepEqual(['DIAMOND_1','MASTER_3','MASTER_2','MASTER_1','DIAMOND_2','DIAMOND_3'].map(n=>steps(n,'DIAMOND_1','MASTER_3')),['match','match','above1','above2','below1','below2']);
+assert.deepEqual(['SILVER_1','GOLD_3','GOLD_2','GOLD_1'].map(n=>rateLeague(n,{below:true,codes:['GOLD_3']})),['match','match','above1','above2']);
+assert.equal(steps(null,'MASTER_1'),null);assert.equal(steps('UNKNOWN','MASTER_1'),null);
+// Rating groups in order of priority: legend, a settlement in MASTER_1, the shape of the team, then the steps.
+const shape=(ranger,gear,lineup,fit)=>({parts:{ranger,gear,lineup,fit},reference:{parts:{ranger:1,gear:1,lineup:1,fit:1}}});
+const even=shape(1,1,1,1),est=(...codes)=>({below:false,codes}),group=(result,now='GOLD_2',settled=est('DIAMOND_3'),current=est('GOLD_2'))=>rate(now,result,current,settled);
+assert.equal(group(shape(0,1,0,1),'LEGEND',est('LEGEND_1_50')),'legend');
+assert.equal(group(shape(0,1,0,1),'GOLD_2',est('MASTER_1')),'master');
+for(const other of [est('MASTER_2','MASTER_1'),{below:true,codes:['MASTER_1']},null,undefined]) assert.equal(group(even,'GOLD_2',other),'match');
+for(const s of [[.69,.85,1,.85],[1,.85,.69,.85],[.1,1,.1,1]]) assert.equal(group(shape(...s)),'rangers');
+for(const s of [[.85,.69,.85,1],[.85,1,.85,.69],[1,.1,1,.1]]) assert.equal(group(shape(...s)),'gear');
+for(const s of [[.7,.85,.7,.85],[.69,.84,1,1],[.85,.7,.85,.7],[1,1,.84,.1]]) assert.equal(group(shape(...s)),'match');
+assert.equal(group(even,'GOLD_2',null,null),null,'no steps without a current estimate');
 const ordered=leagues.map(l=>l.code==='M1'?{...l,median:.80}:l);
 assert.deepEqual([.785,.80,.81,.77].map(v=>league(v,ordered)),['M2','M1','L','M3~M2'],'leagues separate again once their medians are in order');
 assert.equal(estimateLeague(.5,[]),null);assert.equal(league(.5,[{code:'L',median:.4,count:9}]),'L');
@@ -168,4 +178,7 @@ assert.ok(keys.length>30);assert.equal(new Set(rows.map(r=>r.key)).size,rows.len
 for(const r of keys)for(const l of ['zh_TW','en','th','jp']){assert.ok(r[l]?.trim(),r.key+' '+l);
   assert.deepEqual((r[l].match(/%N\d/g)||[]).sort(),(r.zh_TW.match(/%N\d/g)||[]).sort(),r.key+' '+l);}
 for(const [,id] of view.matchAll(/(?<!\.)\b[tf]\('([a-zA-Z.]+)'[,)]/g)) assert.ok(keys.some(r=>r.key==='UI:analysis.similarity.'+id),'missing '+id);
+// The page picks one of the texts of a group, so their number has to be right.
+const sizes=Object.fromEntries([...view.match(/RATINGS = \{(.+?)\}/)[1].matchAll(/(\w+):(\d+)/g)].map(m=>[m[1],Number(m[2])]));
+assert.deepEqual(keys.filter(r=>r.key.includes('.rating.')).map(r=>r.key.split('.rating.')[1]).sort(),Object.entries(sizes).flatMap(([id,n])=>[...Array(n)].map((_,i)=>`${id}.${i+1}`)).sort());
 console.log('TEAM_SIMILARITY_MODEL_OK effects, activation, growth, evolution, self exclusion and four locales');
