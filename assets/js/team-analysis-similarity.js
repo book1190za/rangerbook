@@ -238,11 +238,12 @@
         if (leagueApplies) for (const target of body.querySelectorAll('[data-similarity-league]')) {
           const kind = target.dataset.similarityLeague, rating = kind === 'now' && context?.league ? body.querySelector('[data-similarity-rating]') : null;
           leagues(similarity,kind).then(({rows}) => {
-            const {estimateLeague,rateLeague} = window.RangerbookTeamSimilarityModel;
-            const estimate = rows && estimateLeague(result.total,rows.filter(r => r.median !== null));
+            const {estimateFor,estimateLeague,rateLeague} = window.RangerbookTeamSimilarityModel;
+            const estimate = rows && estimateFor(context?.league,result.total,rows,kind === 'settled');
             target.textContent = estimate ? leagueText(estimate) : t('league.none');
             if (!rating) return;
-            const id = rateLeague(context.league,estimate);
+            // Rated against every league: the shown estimate of a legend player always matches their league.
+            const id = rateLeague(context.league,estimateLeague(result.total,rows.filter(r => r.median !== null)));
             rating.textContent = id ? t('rating.'+id) : '—';
           },error => {
             target.textContent = t('league.error');

@@ -3823,17 +3823,17 @@
   },
   {
     "key": "UI:analysis.similarity.league.settledBasis",
-    "zh_TW": "每週六 23:00（台灣時間）結算時會保存各段位排行榜上的隊伍，以各段位上次結算時排行榜上的隊伍為依據，所有段位都與傳奇前50名做比較。",
-    "en": "The leaderboard teams of each league are saved at the weekly settlement on Saturday 23:00 (Taiwan time). This is based on the teams from the last settlement, and every league is compared with the Legend top 50.",
-    "th": "ทีมบนตารางอันดับของแต่ละลีกจะถูกบันทึกเมื่อสรุปผลทุกวันเสาร์ 23:00 น. (เวลาไต้หวัน) โดยอ้างอิงทีมบนตารางอันดับของแต่ละลีกในการสรุปผลครั้งล่าสุด และทุกลีกเทียบกับระดับตำนาน 50 อันดับแรก",
-    "jp": "毎週土曜23:00（台湾時間）の集計時に、各リーグのランキングに載っているチームを保存します。前回の集計時のチームを基準に、すべてのリーグをレジェンド上位50名と比較します。"
+    "zh_TW": "每週六 23:00（台灣時間）結算時會保存各段位排行榜上的隊伍，以各段位上次結算時排行榜上的隊伍為依據，所有段位都與傳奇前50名做比較。當前段位為傳奇的玩家，預估最低為傳奇（101～200 名）；不在傳奇的玩家，預估最高為大師 I。",
+    "en": "The leaderboard teams of each league are saved at the weekly settlement on Saturday 23:00 (Taiwan time). This is based on the teams from the last settlement, and every league is compared with the Legend top 50. For players currently in Legend, the lowest estimate is Legend (ranks 101–200). For everyone else, the highest is Master I.",
+    "th": "ทีมบนตารางอันดับของแต่ละลีกจะถูกบันทึกเมื่อสรุปผลทุกวันเสาร์ 23:00 น. (เวลาไต้หวัน) โดยอ้างอิงทีมบนตารางอันดับของแต่ละลีกในการสรุปผลครั้งล่าสุด และทุกลีกเทียบกับระดับตำนาน 50 อันดับแรก สำหรับผู้เล่นที่อยู่ระดับตำนานในขณะนี้ ผลประมาณต่ำสุดคือตำนาน (อันดับ 101–200) ส่วนผู้เล่นอื่น ผลประมาณสูงสุดคือมาสเตอร์ Ⅰ",
+    "jp": "毎週土曜23:00（台湾時間）の集計時に、各リーグのランキングに載っているチームを保存します。前回の集計時のチームを基準に、すべてのリーグをレジェンド上位50名と比較します。現在レジェンドのプレイヤーの推定は、最低でもレジェンド（101～200位）です。それ以外のプレイヤーは、最高でもマスターⅠです。"
   },
   {
     "key": "UI:analysis.similarity.league.currentBasis",
-    "zh_TW": "以各段位排行榜上現在的隊伍為依據，所有段位都與傳奇前50名做比較。",
-    "en": "Based on the teams currently on each league's leaderboard. Every league is compared with the Legend top 50.",
-    "th": "อ้างอิงทีมที่อยู่บนตารางอันดับของแต่ละลีกในขณะนี้ และทุกลีกเทียบกับระดับตำนาน 50 อันดับแรก",
-    "jp": "各リーグのランキングに現在載っているチームを基準に、すべてのリーグをレジェンド上位50名と比較します。"
+    "zh_TW": "以各段位排行榜上現在的隊伍為依據，所有段位都與傳奇前50名做比較。當前段位為傳奇的玩家，預估最低為傳奇（101～200 名）。",
+    "en": "Based on the teams currently on each league's leaderboard. Every league is compared with the Legend top 50. For players currently in Legend, the lowest estimate is Legend (ranks 101–200).",
+    "th": "อ้างอิงทีมที่อยู่บนตารางอันดับของแต่ละลีกในขณะนี้ และทุกลีกเทียบกับระดับตำนาน 50 อันดับแรก สำหรับผู้เล่นที่อยู่ระดับตำนานในขณะนี้ ผลประมาณต่ำสุดคือตำนาน (อันดับ 101–200)",
+    "jp": "各リーグのランキングに現在載っているチームを基準に、すべてのリーグをレジェンド上位50名と比較します。現在レジェンドのプレイヤーの推定は、最低でもレジェンド（101～200位）です。"
   },
   {
     "key": "UI:analysis.similarity.league.open",

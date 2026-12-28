@@ -1,6 +1,6 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const js=n=>require(path.join(__dirname,'../assets/js',n));
-const {create,estimateLeague,rateLeague,WEIGHTS}=js('team-analysis-similarity-model.js'),A=js('team-analysis-model.js');
+const {create,estimateLeague,estimateFor,rateLeague,WEIGHTS}=js('team-analysis-similarity-model.js'),A=js('team-analysis-model.js');
 const K=c=>`EQUIP:GEAR_FILTER_${c}_nm`,close=(a,b,m)=>assert.ok(Math.abs(a-b)<1e-9,`${m||''} ${a} != ${b}`);
 const ranger=(code,extra={})=>({rangerCode:code,nameKey:code,starGrade:9,evolution:'NORMAL',roleType:'AGI',elementType:'FIRE',evolutionTargets:[],
   stats:{attack:{physical:10,magical:0}},talents:{enhancements:[]},...extra});
@@ -128,6 +128,15 @@ assert.deepEqual([50,51,52,53,54,55,56,57,58,59,60,61,62,63].map(v=>league(v/100
 assert.deepEqual([.5149,.5151,.5749,.5751].map(v=>league(v,wide)),['D2','D2~D1','D1','D1~M3'],'compares the percentages on screen');
 const gap=(m,v)=>league(v,[{code:'A',median:.5,count:50},{code:'B',median:m,count:50}]);
 assert.deepEqual([gap(.55,.52),gap(.56,.52),gap(.56,.53),gap(.56,.54)],['A~B','A','A~B','B']);
+// Legend players stay in legend, at worst in its last ranks; nobody else reaches it at the settlement.
+const ranks=[['DIAMOND_1',.70],['MASTER_1',.76],['LEGEND_101_200',.80],['LEGEND_51_100',.84],['LEGEND_1_50',.88]].map(([code,median])=>({code,median,count:50}));
+const shown=(now,v,settled,rows=ranks)=>{const r=estimateFor(now,v,rows,settled);return r&&(r.below?'<':'')+r.codes.join('~');};
+for(const settled of [false,true]) assert.deepEqual([.1,.76,.80,.82,.84,.95].map(v=>shown('LEGEND',v,settled)),
+  ['LEGEND_101_200','LEGEND_101_200','LEGEND_101_200','LEGEND_101_200~LEGEND_51_100','LEGEND_51_100','LEGEND_1_50']);
+assert.deepEqual([.5,.73,.78,.95].map(v=>shown('MASTER_2',v,true)),['<DIAMOND_1','DIAMOND_1~MASTER_1','MASTER_1','MASTER_1']);
+for(const now of ['MASTER_2',null,undefined]) assert.equal(shown(now,.95,false),'LEGEND_1_50','the current estimate of others is not limited');
+assert.equal(shown(undefined,.95,true),'LEGEND_1_50','no limit without a known league');
+assert.equal(shown('LEGEND',.1,false,ranks.map(r=>r.code==='LEGEND_101_200'?{...r,median:null}:r)),'LEGEND_101_200','the last ranks stay the lowest without a median');
 // Rating: the player's league against the estimate. Ranges count from the nearer end.
 const rate=(now,...codes)=>rateLeague(now,{below:false,codes});
 assert.deepEqual(['MASTER_2','MASTER_1','LEGEND','DIAMOND_1','MASTER_3','DIAMOND_2','BRONZE'].map(n=>rate(n,'MASTER_2')),['match','high','highest','lowest','low','lowest','lowest']);

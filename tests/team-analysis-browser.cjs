@@ -10,10 +10,14 @@ const teamKeys=['pvpteam','team1','team2','team3','team4','team5','guildwar'];
 const teams=Object.fromEntries(teamKeys.map(k=>[k,units]));teams.team5=[];
 // Six ten-Ranger legend teams built from A–F plus repeated members.
 const legendPlayers=[12,40,70,120,150,180].map(rank=>({rank,detailKey:'legend-'+rank,teams:{pvpteam:[...units,...units.slice(0,4)].map(u=>({...u,talentGrade:0}))}}));
+// Enough teams for a median of every legend rank range.
+const fullLegend=[1,51,101].flatMap(first=>[...Array(12)].map((_,i)=>({...legendPlayers[0],rank:first+i,detailKey:`legend-full-${first+i}`})));
 // Ten-Ranger teams whose lower leagues share fewer Rangers with the legend teams.
 const ten=legendPlayers[0].teams.pvpteam;
 const leagueOrder=['GOLD_3','GOLD_2','GOLD_1','DIAMOND_3','DIAMOND_2','DIAMOND_1','MASTER_3','MASTER_2','MASTER_1'];
 const leaguePlayers=url=>{const step=leagueOrder.findIndex(l=>url.includes(l));return [...Array(12)].map((_,i)=>({rank:i+1,teams:{pvpteam:ten.map((u,j)=>j<step+1?u:{unitCode:'none',level:1,talentGrade:0,equipMap:{}})}}));};
+// A legend player whose team compares with a gold one.
+const weak=leaguePlayers('GOLD_3')[0].teams.pvpteam;
 // Use official translated Ranger names for realistic wrapping in the synthetic data.
 const realRangers=JSON.parse(fs.readFileSync(path.join(root,'res/v2/rangers.json'))).rangers;
 catalogs.rangers.forEach((r,i)=>r.nameKey=realRangers.filter(x=>x.starGrade===9)[i].nameKey);
@@ -31,17 +35,17 @@ for(const g of catalogs.equipment) {
     : {viewport:{width:1280,height:1000}});
   await context.addInitScript(l=>{localStorage.setItem('rangerbook-language',l);localStorage.setItem('rangerbook-theme','light');},locale);
   await context.route('**/res.warmycat.com/**',r=>r.fulfill({status:200,contentType:'image/png',body:fs.readFileSync(path.join(root,'assets/main_icon/icon.png'))}));
-  const errors=[];let playerCalls=0,legendCalls=0,leagueCalls=0,legendFails=false,role='super_admin';
+  const errors=[];let playerCalls=0,legends=legendPlayers,legendCalls=0,leagueCalls=0,legendFails=false,role='super_admin';
   await context.route('**/pvp-data.warmycat.com/player_teams_*',r=>{leagueCalls++;const master1=r.request().url().includes('MASTER_1');return legendFails?r.abort():r.fulfill({headers:{'access-control-allow-origin':'*'},json:{metadata:{generatedAtUtc:'2026-12-22T08:00:00Z'},players:master1?[]:leaguePlayers(r.request().url())}});});
   // There is no settlement until the test adds one.
   let weeks=[],settlementCalls=0;
   await context.route('**/pvp-data.warmycat.com/settlement/*',r=>{
    const index=r.request().url().endsWith('index.json');if(!index) settlementCalls++;
    const league=players=>({generatedAtUtc:'2026-12-26T14:40:00Z',players});
-   return r.fulfill({headers:{'access-control-allow-origin':'*'},json:index?{weeks}:{settledAtUtc:'2026-12-26T15:00:00Z',leagues:{LEGEND:league(legendPlayers),
+   return r.fulfill({headers:{'access-control-allow-origin':'*'},json:index?{weeks}:{settledAtUtc:'2026-12-26T15:00:00Z',leagues:{LEGEND:league(legends),
     ...Object.fromEntries(leagueOrder.map(code=>[code,league(leaguePlayers(code))]))}}});
   });
-  await context.route('**/pvp-data.warmycat.com/player_teams.json',r=>{legendCalls++;return legendFails?r.abort():r.fulfill({headers:{'access-control-allow-origin':'*'},json:{metadata:{},players:legendPlayers}});});
+  await context.route('**/pvp-data.warmycat.com/player_teams.json',r=>{legendCalls++;return legendFails?r.abort():r.fulfill({headers:{'access-control-allow-origin':'*'},json:{metadata:{},players:legends}});});
   let topCalls=0,topFails=false;
   await context.route('**/pvp-data.warmycat.com/legend_top50.json',r=>{topCalls++;return topFails?r.abort():r.fulfill({headers:{'access-control-allow-origin':'*'},json:{metadata:{},teams:[ten,ten]}});});
   await context.route(base+'/**',r=>{
@@ -66,11 +70,11 @@ for(const g of catalogs.equipment) {
   await context.route('**/rangers.lerico.net/**',r=>r.fulfill({status:200,contentType:'image/png',body:fs.readFileSync(path.join(root,'assets/main_icon/icon.png'))}));
   await context.route('**/rangerbook-auth.warmycat.com/**',async r=>{
    const pathname=new URL(r.request().url()).pathname;
-   if(pathname.includes('player-search')) return r.fulfill({json:{items:[{uid:'qa',name:'QA'},{uid:'qb',name:'QB'},{uid:'qc',name:'QC'}],count:3}});
+   if(pathname.includes('player-search')) return r.fulfill({json:{items:[{uid:'qa',name:'QA'},{uid:'qb',name:'QB'},{uid:'qc',name:'QC'},{uid:'qd',name:'QD'}],count:4}});
    if(pathname.includes('player-team-query')) {
     const uid=JSON.parse(r.request().postData()).uid;playerCalls++;
     if(uid==='qa'&&playerCalls>1) await new Promise(resolve=>setTimeout(resolve,800));
-    return r.fulfill({json:{pvpLeaguePhase:uid==='qb'?null:'GOLD_2',teams:uid==='qb'?{pvpteam:[units[0]]}:uid==='qc'?{pvpteam:ten,team1:ten,team2:ten}:teams}});
+    return r.fulfill({json:{pvpLeaguePhase:uid==='qb'?null:uid==='qd'?'LEGEND':'GOLD_2',teams:uid==='qd'?{pvpteam:weak}:uid==='qb'?{pvpteam:[units[0]]}:uid==='qc'?{pvpteam:ten,team1:ten,team2:ten}:teams}});
    }
    if(pathname.endsWith('/member/personal-teams')) return r.fulfill({json:{bound:true,teams:{...teams,team1:{A:units.slice(0,3),B:units.slice(3)}}}});
    return r.fulfill({json:{logged_in:true,role,account:'qa-admin'}});
@@ -328,9 +332,14 @@ for(const g of catalogs.equipment) {
   await page.waitForFunction(text=>document.querySelector('.ta-help-dialog[open] [data-similarity-leagues]')?.textContent===text,none);
   assert.match(await page.locator('[data-similarity-basis]').innerText(),/23:00/);
   await page.locator('.ta-help-dialog[open] .ta-help-close').click();
-  weeks=['2026-12-26','2026-12-19'];await page.reload({waitUntil:'domcontentloaded'});
+  weeks=['2026-12-26','2026-12-19'];legends=fullLegend;await page.reload({waitUntil:'domcontentloaded'});
   await page.locator('#pvpPlayerSearchInput').fill('QC');await page.locator('.pvp-search-suggestion').nth(2).click();
   await page.waitForFunction(()=>[...document.querySelectorAll('[data-similarity-league]')].filter(e=>/[ⅠⅡⅢI～]|Legend|傳奇|ตำนาน|レジェンド/.test(e.textContent)).length===2);
+  // A gold player cannot reach legend at the settlement. A legend player is estimated in legend, whatever the team, but keeps the rating.
+  assert.match(await estimate.innerText(),/Legend|傳奇|ตำนาน|レジェンド/);assert.doesNotMatch(await settled.innerText(),/Legend|傳奇|ตำนาน|レジェンド/);
+  await page.locator('#pvpPlayerSearchInput').fill('QD');await page.locator('.pvp-search-suggestion').nth(3).click();
+  await page.waitForFunction(()=>/LEGEND|傳奇|ตำนาน|レジェンド/i.test(document.querySelector('[data-similarity-current-league]')?.textContent||'')&&[...document.querySelectorAll('[data-similarity-league]')].every(e=>/101.*200/.test(e.textContent)));
+  assert.equal(await page.locator('[data-similarity-rating]').innerText(),({'zh-Hant':'疑似外掛！',en:'Suspected cheating!',th:'สงสัยว่าใช้โปร!',jp:'チート疑惑！'})[locale]);
   await page.locator('[data-similarity-league-help="settled"]').click();await page.locator('.ta-sim-leagues').waitFor();
   assert.equal(await page.locator('.ta-sim-leagues tbody tr').count(),12);
   assert.match(await page.locator('[data-similarity-basis]').innerText(),/23:00/);
@@ -340,7 +349,7 @@ for(const g of catalogs.equipment) {
   assert.doesNotMatch(await page.locator('[data-similarity-basis]').innerText(),/23:00/,'the other estimate keeps the current leaderboards');
   assert.equal(await page.locator('.ta-help-dialog[open] .ta-help-content p').count(),1,'one short explanation above the table');
   await page.locator('.ta-help-dialog[open] .ta-help-close').click();
-  legendFails=true;await page.reload({waitUntil:'domcontentloaded'});
+  legendFails=true;legends=legendPlayers;await page.reload({waitUntil:'domcontentloaded'});
   await page.locator('#pvpPlayerSearchInput').fill('QB');await page.locator('.pvp-search-suggestion').nth(1).click();
   await page.locator('.ta-bar').first().waitFor();
   await page.waitForFunction(()=>document.querySelector('.ta-sim-body .ta-note')&&!document.querySelector('.ta-sim-total'));

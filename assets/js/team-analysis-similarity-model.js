@@ -251,12 +251,23 @@
     const nearest = (distance(low)-distance(high) || (value-low.median)-(high.median-value)) <= 0 ? low : high;
     return range(distance(nearest) <= near ? nearest.codes : [low.codes.at(-1),high.codes[0]]);
   }
+  /* The estimate to show for a player of a known league. A legend player stays in legend until the
+     settlement, so the estimate is a legend rank and never lower than the last one. Anyone else can
+     reach MASTER_1 at most at the settlement; only the week after it can bring them to legend.
+     Rows without a median are skipped. */
+  const isLegend = code => code.startsWith('LEGEND');
+  function estimateFor(current,value,rows,settled) {
+    const legend = Boolean(current) && isLegend(current), limited = legend || Boolean(current) && settled;
+    const possible = limited ? rows.filter(r => isLegend(r.code) === legend) : rows;
+    const estimate = estimateLeague(value,possible.filter(r => r.median !== null));
+    return legend && estimate?.below ? {below:false,codes:[possible[0].code]} : estimate;
+  }
   /* Compares the player's league with an estimate from estimateLeague. An estimate that names two
      leagues counts as the one nearer to the player's league. Every legend rank is one league.
      Returns null for a league that is not known. */
   const LEAGUE_ORDER = ['BRONZE',...['SILVER','GOLD','DIAMOND','MASTER'].flatMap(name => [3,2,1].map(n => name+'_'+n)),'LEGEND'];
   function rateLeague(current,estimate) {
-    const at = code => LEAGUE_ORDER.indexOf(code.startsWith('LEGEND') ? 'LEGEND' : code);
+    const at = code => LEAGUE_ORDER.indexOf(isLegend(code) ? 'LEGEND' : code);
     const now = at(current || ''), codes = estimate.codes.map(at), high = Math.max(...codes);
     if (now < 0 || codes.includes(-1)) return null;
     const low = estimate.below ? 0 : Math.min(...codes), expected = Math.min(Math.max(now,low),high), steps = now-expected;
@@ -265,7 +276,7 @@
     // Reaching a league above the estimate is harder in the master leagues.
     return steps >= (expected >= at('MASTER_3') ? 2 : 3) ? 'highest' : 'high';
   }
-  const api = {create,estimateLeague,rateLeague,middle,TEAM_SIZE,WEIGHTS};
+  const api = {create,estimateLeague,estimateFor,rateLeague,middle,TEAM_SIZE,WEIGHTS};
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else window.RangerbookTeamSimilarityModel = api;
 })();
