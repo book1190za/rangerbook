@@ -256,6 +256,16 @@ const png=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42
   loginPasswordChange=false;
   user={logged_in:false,role:'user'};await go('/register/');
   const accountInput=page.locator('#adminRegisterForm input[name=account]');
+  const formatCopy=rows.find(row=>row.key==='UI:site.auth.accountFormat')[locale==='zh-Hant'?'zh_TW':locale];
+  const callsBeforeFormat=calls.length;
+  await accountInput.fill('someone@example.com');
+  await page.locator('#adminRegisterForm input[name=email]').fill('someone@example.com');
+  await page.locator('#adminRegisterForm input[name=password]').fill('fixture-password');await page.locator('#adminRegisterForm input[name=confirm]').fill('fixture-password');
+  await page.locator('#adminRegisterForm button').click();
+  assert.equal(await page.locator('#memberAccountStatus').innerText(),formatCopy,'An email in the account field explains the account format');
+  assert.equal(await page.locator('#memberAccountStatus').evaluate(el=>el.classList.contains('error')),true);
+  assert.equal(await accountInput.evaluate(el=>el.validationMessage),formatCopy);
+  assert.equal(calls.slice(callsBeforeFormat).some(x=>/^\/auth\/(register|account)/.test(x.path)),false,'A malformed account never reaches the API');
   await accountInput.fill('fixture-used');await accountInput.blur();
   await page.waitForFunction(()=>document.querySelector('[name=account]').validity.customError);
   assert.equal(await accountInput.getAttribute('aria-invalid'),'true');
