@@ -12390,6 +12390,83 @@
         "element": "木"
     },
     {
+        "id": "u1662e-brown",
+        "name": "鯉魚熊大",
+        "star": "8星",
+        "type": "敏捷型",
+        "element": "水"
+    },
+    {
+        "id": "u1662h-brown",
+        "name": "豐收鯉魚熊大",
+        "star": "超進化8星",
+        "type": "敏捷型",
+        "element": "水"
+    },
+    {
+        "id": "u1662u-brown",
+        "name": "繁榮鯉魚熊大",
+        "star": "終極進化8星",
+        "type": "敏捷型",
+        "element": "水"
+    },
+    {
+        "id": "u1663e-brown",
+        "name": "新年鯉魚熊大",
+        "star": "9星",
+        "type": "敏捷型",
+        "element": "水"
+    },
+    {
+        "id": "u1664e-beans",
+        "name": "糰子豆豆",
+        "star": "8星",
+        "type": "智慧型",
+        "element": "水"
+    },
+    {
+        "id": "u1664h-beans",
+        "name": "甜甜糰子豆豆",
+        "star": "超進化8星",
+        "type": "智慧型",
+        "element": "水"
+    },
+    {
+        "id": "u1664u-beans",
+        "name": "鹽醬糰子豆豆",
+        "star": "終極進化8星",
+        "type": "智慧型",
+        "element": "水"
+    },
+    {
+        "id": "u1665e-beans",
+        "name": "新年糰子豆豆",
+        "star": "9星",
+        "type": "智慧型",
+        "element": "水"
+    },
+    {
+        "id": "u1666e-sally",
+        "name": "毛線羊莎莉",
+        "star": "8星",
+        "type": "敏捷型",
+        "element": "光"
+    },
+    {
+        "id": "u1666h-sally",
+        "name": "紅毛線羊莎莉",
+        "star": "超進化8星",
+        "type": "敏捷型",
+        "element": "光"
+    },
+    {
+        "id": "u1667e-sally",
+        "name": "閃亮毛線羊莎莉",
+        "star": "9星",
+        "type": "敏捷型",
+        "element": "光"
+    },
+    {
         "id": "u166e-jessica",
         "name": "維多利亞潔西卡",
         "star": "6星",

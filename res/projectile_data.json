@@ -1,19 +1,19 @@
 {
     "schemaVersion": 3,
     "source": "data/raw/unit.json",
-    "unitCount": 3189,
+    "unitCount": 3228,
     "skippedWithoutUnitCode": 0,
     "validation": {
         "motionModelVersion": 1,
         "motionTypeCounts": {
-            "CURVE": 699,
-            "DIRECT": 3495,
-            "LINEAR": 1871,
-            "NONE": 3502
+            "CURVE": 726,
+            "DIRECT": 3535,
+            "LINEAR": 1881,
+            "NONE": 3542
         },
         "enabledMotionCounts": {
-            "CURVE": 682,
-            "LINEAR": 1265
+            "CURVE": 709,
+            "LINEAR": 1274
         },
         "attackTypeCounts": {
             "normal": {
@@ -21,33 +21,33 @@
                 "ENERGYC": 8,
                 "KICK": 5,
                 "NONE": 38,
-                "PUNCH": 1750,
+                "PUNCH": 1768,
                 "STAB": 2,
                 "SWING": 17,
-                "WEAPON": 882,
-                "WEAPONC": 486
+                "WEAPON": 887,
+                "WEAPONC": 502
             },
             "skill1": {
                 "(null)": 469,
                 "ACTION": 23,
                 "KICK": 3,
                 "LASER": 3,
-                "NONE": 973,
-                "PUNCH": 1081,
-                "WEAPON": 512,
-                "WEAPONC": 125
+                "NONE": 986,
+                "PUNCH": 1098,
+                "WEAPON": 516,
+                "WEAPONC": 130
             },
             "skill2": {
-                "(null)": 1260,
+                "(null)": 1272,
                 "KICK": 6,
-                "NONE": 762,
-                "PUNCH": 605,
-                "WEAPON": 476,
-                "WEAPONC": 80
+                "NONE": 777,
+                "PUNCH": 610,
+                "WEAPON": 477,
+                "WEAPONC": 86
             }
         },
         "issues": {
-            "projectileMotionWithoutPositiveSpeed": 623,
+            "projectileMotionWithoutPositiveSpeed": 624,
             "returnWithoutSecondStart": 0,
             "beamWithoutLengthOrDuration": 0,
             "unknownAttackTypes": {}
@@ -267974,6 +267974,1502 @@
                 }
             }
         },
+        "u1662e-brown": {
+            "unitCode": "u1662e-brown",
+            "guardianResourceCode": "",
+            "unitName": "BROWN",
+            "grade": 8,
+            "resourceCode": "u1662e-brown",
+            "useEnemySideResource": 0,
+            "render": {
+                "flightYn": 0,
+                "sizeRatio": 1,
+                "shadowCenter": {
+                    "x": 0.43,
+                    "y": 0.06
+                },
+                "faceCenter": {
+                    "x": 0.34,
+                    "y": 0.74
+                }
+            },
+            "movement": {
+                "movingSpeed": 105
+            },
+            "hitTiming": {
+                "attackDelay": 72,
+                "normalHitPointRate": 0.5,
+                "skill1HitPointRate": 0.0,
+                "skill2HitPointRate": 100.0
+            },
+            "bullet": {
+                "length": null,
+                "duration": null
+            },
+            "normal": {
+                "animationPart": "bul",
+                "attackType": "WEAPONC",
+                "attackRange": 280,
+                "target": "UNIT",
+                "start": {
+                    "x": 230,
+                    "y": 200
+                },
+                "secondStart": {
+                    "x": 0,
+                    "y": 0
+                },
+                "end": {
+                    "x": 0,
+                    "y": 0
+                },
+                "angle": {
+                    "start": -78,
+                    "end": 0
+                },
+                "moveSpeed": 12,
+                "attackScope": 0,
+                "motion": {
+                    "type": "CURVE",
+                    "enabled": true,
+                    "rotation": "ANGLE_LERP",
+                    "loopNormal": true
+                }
+            },
+            "skill1": {
+                "animationPart": "bul2",
+                "skillCode": "sk1662_brown",
+                "attackType": "PUNCH",
+                "target": "UNIT",
+                "start": {
+                    "x": 0,
+                    "y": 0
+                },
+                "end": {
+                    "x": 0,
+                    "y": 0
+                },
+                "angle": {
+                    "start": 0,
+                    "end": 0
+                },
+                "moveSpeed": 30,
+                "motion": {
+                    "type": "DIRECT",
+                    "enabled": false,
+                    "rotation": "BODY_ANIMATION",
+                    "loopNormal": false
+                }
+            },
+            "skill2": {
+                "animationPart": "bul3",
+                "skillCode": "",
+                "attackType": "NONE",
+                "target": "UNIT",
+                "start": {
+                    "x": 0,
+                    "y": 0
+                },
+                "end": {
+                    "x": 0,
+                    "y": 0
+                },
+                "angle": {
+                    "start": 0,
+                    "end": 0
+                },
+                "moveSpeed": 0,
+                "motion": {
+                    "type": "NONE",
+                    "enabled": false,
+                    "rotation": "NONE",
+                    "loopNormal": false
+                }
+            },
+            "effects": {
+                "baseAttackEffectCode": "",
+                "specialAttackEffectCode": "",
+                "skillEffectColor1": "violet",
+                "skillEffectColor2": "blue"
+            },
+            "sounds": {
+                "normal": {
+                    "preparation": "attrd_u1663brown",
+                    "attack": "",
+                    "underAttack": "hit_body_punch"
+                },
+                "skill1": {
+                    "preparation": "skattrd_u1663brown",
+                    "attack": "",
+                    "underAttack": "hit_croc"
+                },
+                "skill2": {
+                    "preparation": "sk2attrd_u1663brown",
+                    "attack": "",
+                    "underAttack": "skhit_buff"
+                }
+            }
+        },
+        "u1662h-brown": {
+            "unitCode": "u1662h-brown",
+            "guardianResourceCode": "",
+            "unitName": "BROWN",
+            "grade": 8,
+            "resourceCode": "u1662h-brown",
+            "useEnemySideResource": 0,
+            "render": {
+                "flightYn": 0,
+                "sizeRatio": 1,
+                "shadowCenter": {
+                    "x": 0.43,
+                    "y": 0.06
+                },
+                "faceCenter": {
+                    "x": 0.34,
+                    "y": 0.74
+                }
+            },
+            "movement": {
+                "movingSpeed": 105
+            },
+            "hitTiming": {
+                "attackDelay": 72,
+                "normalHitPointRate": 0.5,
+                "skill1HitPointRate": 0.0,
+                "skill2HitPointRate": 100.0
+            },
+            "bullet": {
+                "length": null,
+                "duration": null
+            },
+            "normal": {
+                "animationPart": "bul",
+                "attackType": "WEAPONC",
+                "attackRange": 280,
+                "target": "UNIT",
+                "start": {
+                    "x": 230,
+                    "y": 200
+                },
+                "secondStart": {
+                    "x": 0,
+                    "y": 0
+                },
+                "end": {
+                    "x": 0,
+                    "y": 0
+                },
+                "angle": {
+                    "start": -78,
+                    "end": 0
+                },
+                "moveSpeed": 12,
+                "attackScope": 0,
+                "motion": {
+                    "type": "CURVE",
+                    "enabled": true,
+                    "rotation": "ANGLE_LERP",
+                    "loopNormal": true
+                }
+            },
+            "skill1": {
+                "animationPart": "bul2",
+                "skillCode": "sk1662_brown",
+                "attackType": "PUNCH",
+                "target": "UNIT",
+                "start": {
+                    "x": 0,
+                    "y": 0
+                },
+                "end": {
+                    "x": 0,
+                    "y": 0
+                },
+                "angle": {
+                    "start": 0,
+                    "end": 0
+                },
+                "moveSpeed": 30,
+                "motion": {
+                    "type": "DIRECT",
+                    "enabled": false,
+                    "rotation": "BODY_ANIMATION",
+                    "loopNormal": false
+                }
+            },
+            "skill2": {
+                "animationPart": "bul3",
+                "skillCode": "",
+                "attackType": "NONE",
+                "target": "UNIT",
+                "start": {
+                    "x": 0,
+                    "y": 0
+                },
+                "end": {
+                    "x": 0,
+                    "y": 0
+                },
+                "angle": {
+                    "start": 0,
+                    "end": 0
+                },
+                "moveSpeed": 0,
+                "motion": {
+                    "type": "NONE",
+                    "enabled": false,
+                    "rotation": "NONE",
+                    "loopNormal": false
+                }
+            },
+            "effects": {
+                "baseAttackEffectCode": "",
+                "specialAttackEffectCode": "",
+                "skillEffectColor1": "violet",
+                "skillEffectColor2": "blue"
+            },
+            "sounds": {
+                "normal": {
+                    "preparation": "attrd_u1663brown",
+                    "attack": "",
+                    "underAttack": "hit_body_punch"
+                },
+                "skill1": {
+                    "preparation": "skattrd_u1663brown",
+                    "attack": "",
+                    "underAttack": "hit_croc"
+                },
+                "skill2": {
+                    "preparation": "sk2attrd_u1663brown",
+                    "attack": "",
+                    "underAttack": "skhit_buff"
+                }
+            }
+        },
+        "u1662u-brown": {
+            "unitCode": "u1662u-brown",
+            "guardianResourceCode": "",
+            "unitName": "BROWN",
+            "grade": 8,
+            "resourceCode": "u1662u-brown",
+            "useEnemySideResource": 0,
+            "render": {
+                "flightYn": 0,
+                "sizeRatio": 1,
+                "shadowCenter": {
+                    "x": 0.43,
+                    "y": 0.06
+                },
+                "faceCenter": {
+                    "x": 0.34,
+                    "y": 0.74
+                }
+            },
+            "movement": {
+                "movingSpeed": 105
+            },
+            "hitTiming": {
+                "attackDelay": 72,
+                "normalHitPointRate": 0.5,
+                "skill1HitPointRate": 0.0,
+                "skill2HitPointRate": 100.0
+            },
+            "bullet": {
+                "length": null,
+                "duration": null
+            },
+            "normal": {
+                "animationPart": "bul",
+                "attackType": "WEAPONC",
+                "attackRange": 280,
+                "target": "UNIT",
+                "start": {
+                    "x": 230,
+                    "y": 200
+                },
+                "secondStart": {
+                    "x": 0,
+                    "y": 0
+                },
+                "end": {
+                    "x": 0,
+                    "y": 0
+                },
+                "angle": {
+                    "start": -78,
+                    "end": 0
+                },
+                "moveSpeed": 12,
+                "attackScope": 0,
+                "motion": {
+                    "type": "CURVE",
+                    "enabled": true,
+                    "rotation": "ANGLE_LERP",
+                    "loopNormal": true
+                }
+            },
+            "skill1": {
+                "animationPart": "bul2",
+                "skillCode": "sk1662_brown",
+                "attackType": "PUNCH",
+                "target": "UNIT",
+                "start": {
+                    "x": 0,
+                    "y": 0
+                },
+                "end": {
+                    "x": 0,
+                    "y": 0
+                },
+                "angle": {
+                    "start": 0,
+                    "end": 0
+                },
+                "moveSpeed": 30,
+                "motion": {
+                    "type": "DIRECT",
+                    "enabled": false,
+                    "rotation": "BODY_ANIMATION",
+                    "loopNormal": false
+                }
+            },
+            "skill2": {
+                "animationPart": "bul3",
+                "skillCode": "usk1662_brown",
+                "attackType": "NONE",
+                "target": "UNIT",
+                "start": {
+                    "x": 0,
+                    "y": 0
+                },
+                "end": {
+                    "x": 0,
+                    "y": 0
+                },
+                "angle": {
+                    "start": 0,
+                    "end": 0
+                },
+                "moveSpeed": 0,
+                "motion": {
+                    "type": "NONE",
+                    "enabled": false,
+                    "rotation": "NONE",
+                    "loopNormal": false
+                }
+            },
+            "effects": {
+                "baseAttackEffectCode": "",
+                "specialAttackEffectCode": "",
+                "skillEffectColor1": "violet",
+                "skillEffectColor2": "blue"
+            },
+            "sounds": {
+                "normal": {
+                    "preparation": "attrd_u1663brown",
+                    "attack": "",
+                    "underAttack": "hit_body_punch"
+                },
+                "skill1": {
+                    "preparation": "skattrd_u1663brown",
+                    "attack": "",
+                    "underAttack": "hit_croc"
+                },
+                "skill2": {
+                    "preparation": "sk2attrd_u1663brown",
+                    "attack": "",
+                    "underAttack": "skhit_buff"
+                }
+            }
+        },
+        "u1663e-brown": {
+            "unitCode": "u1663e-brown",
+            "guardianResourceCode": "",
+            "unitName": "BROWN",
+            "grade": 9,
+            "resourceCode": "u1663e-brown",
+            "useEnemySideResource": 0,
+            "render": {
+                "flightYn": 0,
+                "sizeRatio": 1,
+                "shadowCenter": {
+                    "x": 0.43,
+                    "y": 0.06
+                },
+                "faceCenter": {
+                    "x": 0.34,
+                    "y": 0.74
+                }
+            },
+            "movement": {
+                "movingSpeed": 105
+            },
+            "hitTiming": {
+                "attackDelay": 72,
+                "normalHitPointRate": 0.5,
+                "skill1HitPointRate": 0.0,
+                "skill2HitPointRate": 100.0
+            },
+            "bullet": {
+                "length": null,
+                "duration": null
+            },
+            "normal": {
+                "animationPart": "bul",
+                "attackType": "WEAPONC",
+                "attackRange": 280,
+                "target": "UNIT",
+                "start": {
+                    "x": 230,
+                    "y": 200
+                },
+                "secondStart": {
+                    "x": 0,
+                    "y": 0
+                },
+                "end": {
+                    "x": 0,
+                    "y": 0
+                },
+                "angle": {
+                    "start": -78,
+                    "end": 0
+                },
+                "moveSpeed": 12,
+                "attackScope": 0,
+                "motion": {
+                    "type": "CURVE",
+                    "enabled": true,
+                    "rotation": "ANGLE_LERP",
+                    "loopNormal": true
+                }
+            },
+            "skill1": {
+                "animationPart": "bul2",
+                "skillCode": "sk1662_brown",
+                "attackType": "PUNCH",
+                "target": "UNIT",
+                "start": {
+                    "x": 0,
+                    "y": 0
+                },
+                "end": {
+                    "x": 0,
+                    "y": 0
+                },
+                "angle": {
+                    "start": 0,
+                    "end": 0
+                },
+                "moveSpeed": 30,
+                "motion": {
+                    "type": "DIRECT",
+                    "enabled": false,
+                    "rotation": "BODY_ANIMATION",
+                    "loopNormal": false
+                }
+            },
+            "skill2": {
+                "animationPart": "bul3",
+                "skillCode": "",
+                "attackType": "NONE",
+                "target": "UNIT",
+                "start": {
+                    "x": 0,
+                    "y": 0
+                },
+                "end": {
+                    "x": 0,
+                    "y": 0
+                },
+                "angle": {
+                    "start": 0,
+                    "end": 0
+                },
+                "moveSpeed": 0,
+                "motion": {
+                    "type": "NONE",
+                    "enabled": false,
+                    "rotation": "NONE",
+                    "loopNormal": false
+                }
+            },
+            "effects": {
+                "baseAttackEffectCode": "",
+                "specialAttackEffectCode": "",
+                "skillEffectColor1": "violet",
+                "skillEffectColor2": "blue"
+            },
+            "sounds": {
+                "normal": {
+                    "preparation": "attrd_u1663brown",
+                    "attack": "",
+                    "underAttack": "hit_body_punch"
+                },
+                "skill1": {
+                    "preparation": "skattrd_u1663brown",
+                    "attack": "",
+                    "underAttack": "hit_croc"
+                },
+                "skill2": {
+                    "preparation": "sk2attrd_u1663brown",
+                    "attack": "",
+                    "underAttack": "skhit_buff"
+                }
+            }
+        },
+        "u1664e-beans": {
+            "unitCode": "u1664e-beans",
+            "guardianResourceCode": "",
+            "unitName": "BEANS",
+            "grade": 8,
+            "resourceCode": "u1664e-beans",
+            "useEnemySideResource": 0,
+            "render": {
+                "flightYn": 0,
+                "sizeRatio": 1,
+                "shadowCenter": {
+                    "x": 0.49,
+                    "y": 0.07
+                },
+                "faceCenter": {
+                    "x": 0.44,
+                    "y": 0.56
+                }
+            },
+            "movement": {
+                "movingSpeed": 80
+            },
+            "hitTiming": {
+                "attackDelay": 99,
+                "normalHitPointRate": 0.5,
+                "skill1HitPointRate": 0.0,
+                "skill2HitPointRate": 0.0
+            },
+            "bullet": {
+                "length": null,
+                "duration": null
+            },
+            "normal": {
+                "animationPart": "bul",
+                "attackType": "WEAPONC",
+                "attackRange": 320,
+                "target": "UNIT",
+                "start": {
+                    "x": 80,
+                    "y": 170
+                },
+                "secondStart": {
+                    "x": 0,
+                    "y": 0
+                },
+                "end": {
+                    "x": 0,
+                    "y": 0
+                },
+                "angle": {
+                    "start": -75,
+                    "end": 0
+                },
+                "moveSpeed": 12,
+                "attackScope": 150,
+                "motion": {
+                    "type": "CURVE",
+                    "enabled": true,
+                    "rotation": "ANGLE_LERP",
+                    "loopNormal": true
+                }
+            },
+            "skill1": {
+                "animationPart": "bul2",
+                "skillCode": "sk1664_beans",
+                "attackType": "NONE",
+                "target": "UNIT",
+                "start": {
+                    "x": 0,
+                    "y": 0
+                },
+                "end": {
+                    "x": 0,
+                    "y": 0
+                },
+                "angle": {
+                    "start": 0,
+                    "end": 0
+                },
+                "moveSpeed": 20,
+                "motion": {
+                    "type": "NONE",
+                    "enabled": false,
+                    "rotation": "NONE",
+                    "loopNormal": false
+                }
+            },
+            "skill2": {
+                "animationPart": "bul3",
+                "skillCode": "",
+                "attackType": "WEAPONC",
+                "target": "UNIT",
+                "start": {
+                    "x": 220,
+                    "y": 250
+                },
+                "end": {
+                    "x": 0,
+                    "y": 0
+                },
+                "angle": {
+                    "start": -75,
+                    "end": 0
+                },
+                "moveSpeed": 12,
+                "motion": {
+                    "type": "CURVE",
+                    "enabled": true,
+                    "rotation": "ANGLE_LERP",
+                    "loopNormal": true
+                }
+            },
+            "effects": {
+                "baseAttackEffectCode": "",
+                "specialAttackEffectCode": "",
+                "skillEffectColor1": "blue",
+                "skillEffectColor2": "violet"
+            },
+            "sounds": {
+                "normal": {
+                    "preparation": "attrd_u1665beans",
+                    "attack": "",
+                    "underAttack": "hit_body_punch"
+                },
+                "skill1": {
+                    "preparation": "skattrd_u1665beans",
+                    "attack": "",
+                    "underAttack": "skhit_buff"
+                },
+                "skill2": {
+                    "preparation": "sk2attrd_u1665beans",
+                    "attack": "",
+                    "underAttack": "hit_doong"
+                }
+            }
+        },
+        "u1664h-beans": {
+            "unitCode": "u1664h-beans",
+            "guardianResourceCode": "",
+            "unitName": "BEANS",
+            "grade": 8,
+            "resourceCode": "u1664h-beans",
+            "useEnemySideResource": 0,
+            "render": {
+                "flightYn": 0,
+                "sizeRatio": 1,
+                "shadowCenter": {
+                    "x": 0.49,
+                    "y": 0.07
+                },
+                "faceCenter": {
+                    "x": 0.44,
+                    "y": 0.56
+                }
+            },
+            "movement": {
+                "movingSpeed": 80
+            },
+            "hitTiming": {
+                "attackDelay": 99,
+                "normalHitPointRate": 0.5,
+                "skill1HitPointRate": 0.0,
+                "skill2HitPointRate": 0.0
+            },
+            "bullet": {
+                "length": null,
+                "duration": null
+            },
+            "normal": {
+                "animationPart": "bul",
+                "attackType": "WEAPONC",
+                "attackRange": 320,
+                "target": "UNIT",
+                "start": {
+                    "x": 80,
+                    "y": 170
+                },
+                "secondStart": {
+                    "x": 0,
+                    "y": 0
+                },
+                "end": {
+                    "x": 0,
+                    "y": 0
+                },
+                "angle": {
+                    "start": -75,
+                    "end": 0
+                },
+                "moveSpeed": 12,
+                "attackScope": 150,
+                "motion": {
+                    "type": "CURVE",
+                    "enabled": true,
+                    "rotation": "ANGLE_LERP",
+                    "loopNormal": true
+                }
+            },
+            "skill1": {
+                "animationPart": "bul2",
+                "skillCode": "sk1664_beans",
+                "attackType": "NONE",
+                "target": "UNIT",
+                "start": {
+                    "x": 0,
+                    "y": 0
+                },
+                "end": {
+                    "x": 0,
+                    "y": 0
+                },
+                "angle": {
+                    "start": 0,
+                    "end": 0
+                },
+                "moveSpeed": 20,
+                "motion": {
+                    "type": "NONE",
+                    "enabled": false,
+                    "rotation": "NONE",
+                    "loopNormal": false
+                }
+            },
+            "skill2": {
+                "animationPart": "bul3",
+                "skillCode": "",
+                "attackType": "WEAPONC",
+                "target": "UNIT",
+                "start": {
+                    "x": 220,
+                    "y": 250
+                },
+                "end": {
+                    "x": 0,
+                    "y": 0
+                },
+                "angle": {
+                    "start": -75,
+                    "end": 0
+                },
+                "moveSpeed": 12,
+                "motion": {
+                    "type": "CURVE",
+                    "enabled": true,
+                    "rotation": "ANGLE_LERP",
+                    "loopNormal": true
+                }
+            },
+            "effects": {
+                "baseAttackEffectCode": "",
+                "specialAttackEffectCode": "",
+                "skillEffectColor1": "blue",
+                "skillEffectColor2": "violet"
+            },
+            "sounds": {
+                "normal": {
+                    "preparation": "attrd_u1665beans",
+                    "attack": "",
+                    "underAttack": "hit_body_punch"
+                },
+                "skill1": {
+                    "preparation": "skattrd_u1665beans",
+                    "attack": "",
+                    "underAttack": "skhit_buff"
+                },
+                "skill2": {
+                    "preparation": "sk2attrd_u1665beans",
+                    "attack": "",
+                    "underAttack": "hit_doong"
+                }
+            }
+        },
+        "u1664u-beans": {
+            "unitCode": "u1664u-beans",
+            "guardianResourceCode": "",
+            "unitName": "BEANS",
+            "grade": 8,
+            "resourceCode": "u1664u-beans",
+            "useEnemySideResource": 0,
+            "render": {
+                "flightYn": 0,
+                "sizeRatio": 1,
+                "shadowCenter": {
+                    "x": 0.49,
+                    "y": 0.07
+                },
+                "faceCenter": {
+                    "x": 0.44,
+                    "y": 0.56
+                }
+            },
+            "movement": {
+                "movingSpeed": 80
+            },
+            "hitTiming": {
+                "attackDelay": 99,
+                "normalHitPointRate": 0.5,
+                "skill1HitPointRate": 0.0,
+                "skill2HitPointRate": 0.0
+            },
+            "bullet": {
+                "length": null,
+                "duration": null
+            },
+            "normal": {
+                "animationPart": "bul",
+                "attackType": "WEAPONC",
+                "attackRange": 320,
+                "target": "UNIT",
+                "start": {
+                    "x": 80,
+                    "y": 170
+                },
+                "secondStart": {
+                    "x": 0,
+                    "y": 0
+                },
+                "end": {
+                    "x": 0,
+                    "y": 0
+                },
+                "angle": {
+                    "start": -75,
+                    "end": 0
+                },
+                "moveSpeed": 12,
+                "attackScope": 150,
+                "motion": {
+                    "type": "CURVE",
+                    "enabled": true,
+                    "rotation": "ANGLE_LERP",
+                    "loopNormal": true
+                }
+            },
+            "skill1": {
+                "animationPart": "bul2",
+                "skillCode": "sk1664_beans",
+                "attackType": "NONE",
+                "target": "UNIT",
+                "start": {
+                    "x": 0,
+                    "y": 0
+                },
+                "end": {
+                    "x": 0,
+                    "y": 0
+                },
+                "angle": {
+                    "start": 0,
+                    "end": 0
+                },
+                "moveSpeed": 20,
+                "motion": {
+                    "type": "NONE",
+                    "enabled": false,
+                    "rotation": "NONE",
+                    "loopNormal": false
+                }
+            },
+            "skill2": {
+                "animationPart": "bul3",
+                "skillCode": "usk1664_beans",
+                "attackType": "WEAPONC",
+                "target": "UNIT",
+                "start": {
+                    "x": 220,
+                    "y": 250
+                },
+                "end": {
+                    "x": 0,
+                    "y": 0
+                },
+                "angle": {
+                    "start": -75,
+                    "end": 0
+                },
+                "moveSpeed": 12,
+                "motion": {
+                    "type": "CURVE",
+                    "enabled": true,
+                    "rotation": "ANGLE_LERP",
+                    "loopNormal": true
+                }
+            },
+            "effects": {
+                "baseAttackEffectCode": "",
+                "specialAttackEffectCode": "",
+                "skillEffectColor1": "blue",
+                "skillEffectColor2": "violet"
+            },
+            "sounds": {
+                "normal": {
+                    "preparation": "attrd_u1665beans",
+                    "attack": "",
+                    "underAttack": "hit_body_punch"
+                },
+                "skill1": {
+                    "preparation": "skattrd_u1665beans",
+                    "attack": "",
+                    "underAttack": "skhit_buff"
+                },
+                "skill2": {
+                    "preparation": "sk2attrd_u1665beans",
+                    "attack": "",
+                    "underAttack": "hit_doong"
+                }
+            }
+        },
+        "u1665e-beans": {
+            "unitCode": "u1665e-beans",
+            "guardianResourceCode": "",
+            "unitName": "BEANS",
+            "grade": 9,
+            "resourceCode": "u1665e-beans",
+            "useEnemySideResource": 0,
+            "render": {
+                "flightYn": 0,
+                "sizeRatio": 1,
+                "shadowCenter": {
+                    "x": 0.49,
+                    "y": 0.07
+                },
+                "faceCenter": {
+                    "x": 0.44,
+                    "y": 0.56
+                }
+            },
+            "movement": {
+                "movingSpeed": 80
+            },
+            "hitTiming": {
+                "attackDelay": 99,
+                "normalHitPointRate": 0.5,
+                "skill1HitPointRate": 0.0,
+                "skill2HitPointRate": 0.0
+            },
+            "bullet": {
+                "length": null,
+                "duration": null
+            },
+            "normal": {
+                "animationPart": "bul",
+                "attackType": "WEAPONC",
+                "attackRange": 320,
+                "target": "UNIT",
+                "start": {
+                    "x": 80,
+                    "y": 170
+                },
+                "secondStart": {
+                    "x": 0,
+                    "y": 0
+                },
+                "end": {
+                    "x": 0,
+                    "y": 0
+                },
+                "angle": {
+                    "start": -75,
+                    "end": 0
+                },
+                "moveSpeed": 12,
+                "attackScope": 150,
+                "motion": {
+                    "type": "CURVE",
+                    "enabled": true,
+                    "rotation": "ANGLE_LERP",
+                    "loopNormal": true
+                }
+            },
+            "skill1": {
+                "animationPart": "bul2",
+                "skillCode": "sk1664_beans",
+                "attackType": "NONE",
+                "target": "UNIT",
+                "start": {
+                    "x": 0,
+                    "y": 0
+                },
+                "end": {
+                    "x": 0,
+                    "y": 0
+                },
+                "angle": {
+                    "start": 0,
+                    "end": 0
+                },
+                "moveSpeed": 20,
+                "motion": {
+                    "type": "NONE",
+                    "enabled": false,
+                    "rotation": "NONE",
+                    "loopNormal": false
+                }
+            },
+            "skill2": {
+                "animationPart": "bul3",
+                "skillCode": "",
+                "attackType": "WEAPONC",
+                "target": "UNIT",
+                "start": {
+                    "x": 220,
+                    "y": 250
+                },
+                "end": {
+                    "x": 0,
+                    "y": 0
+                },
+                "angle": {
+                    "start": -75,
+                    "end": 0
+                },
+                "moveSpeed": 12,
+                "motion": {
+                    "type": "CURVE",
+                    "enabled": true,
+                    "rotation": "ANGLE_LERP",
+                    "loopNormal": true
+                }
+            },
+            "effects": {
+                "baseAttackEffectCode": "",
+                "specialAttackEffectCode": "",
+                "skillEffectColor1": "blue",
+                "skillEffectColor2": "violet"
+            },
+            "sounds": {
+                "normal": {
+                    "preparation": "attrd_u1665beans",
+                    "attack": "",
+                    "underAttack": "hit_body_punch"
+                },
+                "skill1": {
+                    "preparation": "skattrd_u1665beans",
+                    "attack": "",
+                    "underAttack": "skhit_buff"
+                },
+                "skill2": {
+                    "preparation": "sk2attrd_u1665beans",
+                    "attack": "",
+                    "underAttack": "hit_doong"
+                }
+            }
+        },
+        "u1666e-sally": {
+            "unitCode": "u1666e-sally",
+            "guardianResourceCode": "",
+            "unitName": "SALLY",
+            "grade": 8,
+            "resourceCode": "u1666e-sally",
+            "useEnemySideResource": 1,
+            "render": {
+                "flightYn": 0,
+                "sizeRatio": 1,
+                "shadowCenter": {
+                    "x": 0.56,
+                    "y": 0.07
+                },
+                "faceCenter": {
+                    "x": 0.56,
+                    "y": 0.78
+                }
+            },
+            "movement": {
+                "movingSpeed": 92
+            },
+            "hitTiming": {
+                "attackDelay": 85,
+                "normalHitPointRate": 100.0,
+                "skill1HitPointRate": 100.0,
+                "skill2HitPointRate": 100.0
+            },
+            "bullet": {
+                "length": null,
+                "duration": null
+            },
+            "normal": {
+                "animationPart": "bul",
+                "attackType": "WEAPONC",
+                "attackRange": 350,
+                "target": "UNIT",
+                "start": {
+                    "x": 70,
+                    "y": 200
+                },
+                "secondStart": {
+                    "x": 0,
+                    "y": 0
+                },
+                "end": {
+                    "x": 0,
+                    "y": 0
+                },
+                "angle": {
+                    "start": 0,
+                    "end": 0
+                },
+                "moveSpeed": 10,
+                "attackScope": 0,
+                "motion": {
+                    "type": "CURVE",
+                    "enabled": true,
+                    "rotation": "ANGLE_LERP",
+                    "loopNormal": true
+                }
+            },
+            "skill1": {
+                "animationPart": "bul2",
+                "skillCode": "sk1666_sally",
+                "attackType": "NONE",
+                "target": "UNIT",
+                "start": {
+                    "x": 0,
+                    "y": 0
+                },
+                "end": {
+                    "x": 0,
+                    "y": 0
+                },
+                "angle": {
+                    "start": 0,
+                    "end": 0
+                },
+                "moveSpeed": 15,
+                "motion": {
+                    "type": "NONE",
+                    "enabled": false,
+                    "rotation": "NONE",
+                    "loopNormal": false
+                }
+            },
+            "skill2": {
+                "animationPart": "bul3",
+                "skillCode": "",
+                "attackType": "NONE",
+                "target": "UNIT",
+                "start": {
+                    "x": 0,
+                    "y": 0
+                },
+                "end": {
+                    "x": 0,
+                    "y": 0
+                },
+                "angle": {
+                    "start": 0,
+                    "end": 0
+                },
+                "moveSpeed": 0,
+                "motion": {
+                    "type": "NONE",
+                    "enabled": false,
+                    "rotation": "NONE",
+                    "loopNormal": false
+                }
+            },
+            "effects": {
+                "baseAttackEffectCode": "",
+                "specialAttackEffectCode": "",
+                "skillEffectColor1": "blue",
+                "skillEffectColor2": "violet"
+            },
+            "sounds": {
+                "normal": {
+                    "preparation": "attrd_u1667sally",
+                    "attack": "",
+                    "underAttack": "hit_body_punch"
+                },
+                "skill1": {
+                    "preparation": "skattrd_u1667sally",
+                    "attack": "",
+                    "underAttack": "skhit_buff"
+                },
+                "skill2": {
+                    "preparation": "sk2attrd_u1667sally",
+                    "attack": "",
+                    "underAttack": "hit_body_punch"
+                }
+            }
+        },
+        "u1666h-sally": {
+            "unitCode": "u1666h-sally",
+            "guardianResourceCode": "",
+            "unitName": "SALLY",
+            "grade": 8,
+            "resourceCode": "u1666h-sally",
+            "useEnemySideResource": 1,
+            "render": {
+                "flightYn": 0,
+                "sizeRatio": 1,
+                "shadowCenter": {
+                    "x": 0.57,
+                    "y": 0.07
+                },
+                "faceCenter": {
+                    "x": 0.57,
+                    "y": 0.78
+                }
+            },
+            "movement": {
+                "movingSpeed": 92
+            },
+            "hitTiming": {
+                "attackDelay": 85,
+                "normalHitPointRate": 100.0,
+                "skill1HitPointRate": 100.0,
+                "skill2HitPointRate": 100.0
+            },
+            "bullet": {
+                "length": null,
+                "duration": null
+            },
+            "normal": {
+                "animationPart": "bul",
+                "attackType": "WEAPONC",
+                "attackRange": 350,
+                "target": "UNIT",
+                "start": {
+                    "x": 70,
+                    "y": 200
+                },
+                "secondStart": {
+                    "x": 0,
+                    "y": 0
+                },
+                "end": {
+                    "x": 0,
+                    "y": 0
+                },
+                "angle": {
+                    "start": 0,
+                    "end": 0
+                },
+                "moveSpeed": 10,
+                "attackScope": 0,
+                "motion": {
+                    "type": "CURVE",
+                    "enabled": true,
+                    "rotation": "ANGLE_LERP",
+                    "loopNormal": true
+                }
+            },
+            "skill1": {
+                "animationPart": "bul2",
+                "skillCode": "sk1666_sally",
+                "attackType": "NONE",
+                "target": "UNIT",
+                "start": {
+                    "x": 0,
+                    "y": 0
+                },
+                "end": {
+                    "x": 0,
+                    "y": 0
+                },
+                "angle": {
+                    "start": 0,
+                    "end": 0
+                },
+                "moveSpeed": 15,
+                "motion": {
+                    "type": "NONE",
+                    "enabled": false,
+                    "rotation": "NONE",
+                    "loopNormal": false
+                }
+            },
+            "skill2": {
+                "animationPart": "bul3",
+                "skillCode": "",
+                "attackType": "WEAPONC",
+                "target": "UNIT",
+                "start": {
+                    "x": 90,
+                    "y": 200
+                },
+                "end": {
+                    "x": 0,
+                    "y": 0
+                },
+                "angle": {
+                    "start": -60,
+                    "end": 0
+                },
+                "moveSpeed": 15,
+                "motion": {
+                    "type": "CURVE",
+                    "enabled": true,
+                    "rotation": "ANGLE_LERP",
+                    "loopNormal": true
+                }
+            },
+            "effects": {
+                "baseAttackEffectCode": "",
+                "specialAttackEffectCode": "",
+                "skillEffectColor1": "blue",
+                "skillEffectColor2": "violet"
+            },
+            "sounds": {
+                "normal": {
+                    "preparation": "attrd_u1667sally",
+                    "attack": "",
+                    "underAttack": "hit_body_punch"
+                },
+                "skill1": {
+                    "preparation": "skattrd_u1667sally",
+                    "attack": "",
+                    "underAttack": "skhit_buff"
+                },
+                "skill2": {
+                    "preparation": "sk2attrd_u1667sally",
+                    "attack": "",
+                    "underAttack": "hit_body_punch"
+                }
+            }
+        },
+        "u1667e-sally": {
+            "unitCode": "u1667e-sally",
+            "guardianResourceCode": "",
+            "unitName": "SALLY",
+            "grade": 9,
+            "resourceCode": "u1667e-sally",
+            "useEnemySideResource": 1,
+            "render": {
+                "flightYn": 0,
+                "sizeRatio": 1,
+                "shadowCenter": {
+                    "x": 0.57,
+                    "y": 0.07
+                },
+                "faceCenter": {
+                    "x": 0.57,
+                    "y": 0.78
+                }
+            },
+            "movement": {
+                "movingSpeed": 92
+            },
+            "hitTiming": {
+                "attackDelay": 85,
+                "normalHitPointRate": 100.0,
+                "skill1HitPointRate": 100.0,
+                "skill2HitPointRate": 100.0
+            },
+            "bullet": {
+                "length": null,
+                "duration": null
+            },
+            "normal": {
+                "animationPart": "bul",
+                "attackType": "WEAPONC",
+                "attackRange": 350,
+                "target": "UNIT",
+                "start": {
+                    "x": 70,
+                    "y": 200
+                },
+                "secondStart": {
+                    "x": 0,
+                    "y": 0
+                },
+                "end": {
+                    "x": 0,
+                    "y": 0
+                },
+                "angle": {
+                    "start": 0,
+                    "end": 0
+                },
+                "moveSpeed": 10,
+                "attackScope": 0,
+                "motion": {
+                    "type": "CURVE",
+                    "enabled": true,
+                    "rotation": "ANGLE_LERP",
+                    "loopNormal": true
+                }
+            },
+            "skill1": {
+                "animationPart": "bul2",
+                "skillCode": "sk1666_sally",
+                "attackType": "NONE",
+                "target": "UNIT",
+                "start": {
+                    "x": 0,
+                    "y": 0
+                },
+                "end": {
+                    "x": 0,
+                    "y": 0
+                },
+                "angle": {
+                    "start": 0,
+                    "end": 0
+                },
+                "moveSpeed": 15,
+                "motion": {
+                    "type": "NONE",
+                    "enabled": false,
+                    "rotation": "NONE",
+                    "loopNormal": false
+                }
+            },
+            "skill2": {
+                "animationPart": "bul3",
+                "skillCode": "",
+                "attackType": "WEAPONC",
+                "target": "UNIT",
+                "start": {
+                    "x": 90,
+                    "y": 200
+                },
+                "end": {
+                    "x": 0,
+                    "y": 0
+                },
+                "angle": {
+                    "start": -60,
+                    "end": 0
+                },
+                "moveSpeed": 15,
+                "motion": {
+                    "type": "CURVE",
+                    "enabled": true,
+                    "rotation": "ANGLE_LERP",
+                    "loopNormal": true
+                }
+            },
+            "effects": {
+                "baseAttackEffectCode": "",
+                "specialAttackEffectCode": "",
+                "skillEffectColor1": "blue",
+                "skillEffectColor2": "violet"
+            },
+            "sounds": {
+                "normal": {
+                    "preparation": "attrd_u1667sally",
+                    "attack": "",
+                    "underAttack": "hit_body_punch"
+                },
+                "skill1": {
+                    "preparation": "skattrd_u1667sally",
+                    "attack": "",
+                    "underAttack": "skhit_buff"
+                },
+                "skill2": {
+                    "preparation": "sk2attrd_u1667sally",
+                    "attack": "",
+                    "underAttack": "hit_body_punch"
+                }
+            }
+        },
         "u166e-jessica": {
             "unitCode": "u166e-jessica",
             "guardianResourceCode": "",
@@ -370110,6 +371606,142 @@
                 }
             }
         },
+        "u81033-dumdum": {
+            "unitCode": "u81033-dumdum",
+            "guardianResourceCode": "",
+            "unitName": "DUMDUM",
+            "grade": 5,
+            "resourceCode": "u81033-dumdum",
+            "useEnemySideResource": 0,
+            "render": {
+                "flightYn": 0,
+                "sizeRatio": 1,
+                "shadowCenter": {
+                    "x": 0.57,
+                    "y": 0.04
+                },
+                "faceCenter": {
+                    "x": 0.42,
+                    "y": 0.62
+                }
+            },
+            "movement": {
+                "movingSpeed": 100
+            },
+            "hitTiming": {
+                "attackDelay": 40,
+                "normalHitPointRate": 0.5,
+                "skill1HitPointRate": 0.5,
+                "skill2HitPointRate": 0.5
+            },
+            "bullet": {
+                "length": null,
+                "duration": null
+            },
+            "normal": {
+                "animationPart": "bul",
+                "attackType": "PUNCH",
+                "attackRange": 200,
+                "target": "UNIT",
+                "start": {
+                    "x": 0,
+                    "y": 0
+                },
+                "secondStart": {
+                    "x": 0,
+                    "y": 0
+                },
+                "end": {
+                    "x": 0,
+                    "y": 0
+                },
+                "angle": {
+                    "start": 0,
+                    "end": 0
+                },
+                "moveSpeed": 0,
+                "attackScope": 400,
+                "motion": {
+                    "type": "DIRECT",
+                    "enabled": false,
+                    "rotation": "BODY_ANIMATION",
+                    "loopNormal": false
+                }
+            },
+            "skill1": {
+                "animationPart": "bul2",
+                "skillCode": "sk81033-dumdum",
+                "attackType": "PUNCH",
+                "target": "UNIT",
+                "start": {
+                    "x": 0,
+                    "y": 0
+                },
+                "end": {
+                    "x": 0,
+                    "y": 0
+                },
+                "angle": {
+                    "start": 0,
+                    "end": 0
+                },
+                "moveSpeed": 0,
+                "motion": {
+                    "type": "DIRECT",
+                    "enabled": false,
+                    "rotation": "BODY_ANIMATION",
+                    "loopNormal": false
+                }
+            },
+            "skill2": {
+                "animationPart": "bul3",
+                "skillCode": "usk81033-dumdum",
+                "attackType": "PUNCH",
+                "target": "UNIT",
+                "start": {
+                    "x": 0,
+                    "y": 0
+                },
+                "end": {
+                    "x": 0,
+                    "y": 0
+                },
+                "angle": {
+                    "start": 0,
+                    "end": 0
+                },
+                "moveSpeed": 0,
+                "motion": {
+                    "type": "DIRECT",
+                    "enabled": false,
+                    "rotation": "BODY_ANIMATION",
+                    "loopNormal": false
+                }
+            },
+            "effects": {
+                "baseAttackEffectCode": "",
+                "specialAttackEffectCode": "",
+                "skillEffectColor1": "black",
+                "skillEffectColor2": "black"
+            },
+            "sounds": {
+                "normal": {
+                    "preparation": "attrd_u81033dumdum",
+                    "attack": "",
+                    "underAttack": "hit_body_punch"
+                },
+                "skill1": {
+                    "preparation": "skattrd_u81033dumdum",
+                    "attack": "",
+                    "underAttack": "hit_body_punch"
+                },
+                "skill2": {
+                    "preparation": "sk2attrd_u81033dumdum",
+                    "attack": "",
+                    "underAttack": "hit_body_punch"
+                }
+            }
+        },
         "u82-moon": {
             "unitCode": "u82-moon",
             "guardianResourceCode": "",
@@ -429270,6 +430902,142 @@
                 }
             }
         },
+        "u92006-izac": {
+            "unitCode": "u92006-izac",
+            "guardianResourceCode": "",
+            "unitName": "IZAC",
+            "grade": 8,
+            "resourceCode": "u92006-izac",
+            "useEnemySideResource": 0,
+            "render": {
+                "flightYn": 0,
+                "sizeRatio": 0.9,
+                "shadowCenter": {
+                    "x": 0,
+                    "y": 0
+                },
+                "faceCenter": {
+                    "x": 0.5,
+                    "y": 0.5
+                }
+            },
+            "movement": {
+                "movingSpeed": 125
+            },
+            "hitTiming": {
+                "attackDelay": 75,
+                "normalHitPointRate": 100.0,
+                "skill1HitPointRate": 100.0,
+                "skill2HitPointRate": 100.0
+            },
+            "bullet": {
+                "length": null,
+                "duration": null
+            },
+            "normal": {
+                "animationPart": "bul",
+                "attackType": "PUNCH",
+                "attackRange": 50,
+                "target": "UNIT",
+                "start": {
+                    "x": 0,
+                    "y": 0
+                },
+                "secondStart": {
+                    "x": 0,
+                    "y": 0
+                },
+                "end": {
+                    "x": 0,
+                    "y": 0
+                },
+                "angle": {
+                    "start": 0,
+                    "end": 0
+                },
+                "moveSpeed": 1,
+                "attackScope": 0,
+                "motion": {
+                    "type": "DIRECT",
+                    "enabled": false,
+                    "rotation": "BODY_ANIMATION",
+                    "loopNormal": false
+                }
+            },
+            "skill1": {
+                "animationPart": "bul2",
+                "skillCode": "csk1000",
+                "attackType": "PUNCH",
+                "target": "UNIT",
+                "start": {
+                    "x": 0,
+                    "y": 0
+                },
+                "end": {
+                    "x": 0,
+                    "y": 0
+                },
+                "angle": {
+                    "start": 0,
+                    "end": 0
+                },
+                "moveSpeed": 0,
+                "motion": {
+                    "type": "DIRECT",
+                    "enabled": false,
+                    "rotation": "BODY_ANIMATION",
+                    "loopNormal": false
+                }
+            },
+            "skill2": {
+                "animationPart": "bul3",
+                "skillCode": "",
+                "attackType": null,
+                "target": "UNIT",
+                "start": {
+                    "x": 0,
+                    "y": 0
+                },
+                "end": {
+                    "x": 0,
+                    "y": 0
+                },
+                "angle": {
+                    "start": 0,
+                    "end": 0
+                },
+                "moveSpeed": 0,
+                "motion": {
+                    "type": "NONE",
+                    "enabled": false,
+                    "rotation": "NONE",
+                    "loopNormal": false
+                }
+            },
+            "effects": {
+                "baseAttackEffectCode": "",
+                "specialAttackEffectCode": "",
+                "skillEffectColor1": "black",
+                "skillEffectColor2": null
+            },
+            "sounds": {
+                "normal": {
+                    "preparation": "",
+                    "attack": "att_who_a",
+                    "underAttack": "hit_weap_dir_sol_mt_sp"
+                },
+                "skill1": {
+                    "preparation": "",
+                    "attack": "",
+                    "underAttack": ""
+                },
+                "skill2": {
+                    "preparation": "",
+                    "attack": "",
+                    "underAttack": ""
+                }
+            }
+        },
         "u92007-abby": {
             "unitCode": "u92007-abby",
             "guardianResourceCode": "",
@@ -429529,6 +431297,142 @@
                     "preparation": "",
                     "attack": "att_swish_a",
                     "underAttack": "hit_weap_dir_sol_mt_sw"
+                },
+                "skill1": {
+                    "preparation": "",
+                    "attack": "",
+                    "underAttack": ""
+                },
+                "skill2": {
+                    "preparation": "",
+                    "attack": "",
+                    "underAttack": ""
+                }
+            }
+        },
+        "u92009-vincent": {
+            "unitCode": "u92009-vincent",
+            "guardianResourceCode": "",
+            "unitName": "VINCENT",
+            "grade": 8,
+            "resourceCode": "u92009-vincent",
+            "useEnemySideResource": 0,
+            "render": {
+                "flightYn": 0,
+                "sizeRatio": 0.7,
+                "shadowCenter": {
+                    "x": 0,
+                    "y": 0
+                },
+                "faceCenter": {
+                    "x": 0.45,
+                    "y": 0.45
+                }
+            },
+            "movement": {
+                "movingSpeed": 78
+            },
+            "hitTiming": {
+                "attackDelay": 95,
+                "normalHitPointRate": 100.0,
+                "skill1HitPointRate": 100.0,
+                "skill2HitPointRate": 100.0
+            },
+            "bullet": {
+                "length": null,
+                "duration": null
+            },
+            "normal": {
+                "animationPart": "bul",
+                "attackType": "WEAPONC",
+                "attackRange": 315,
+                "target": "UNIT",
+                "start": {
+                    "x": 136,
+                    "y": 140
+                },
+                "secondStart": {
+                    "x": 0,
+                    "y": 0
+                },
+                "end": {
+                    "x": 0,
+                    "y": 0
+                },
+                "angle": {
+                    "start": -76,
+                    "end": 30
+                },
+                "moveSpeed": 10,
+                "attackScope": 150,
+                "motion": {
+                    "type": "CURVE",
+                    "enabled": true,
+                    "rotation": "ANGLE_LERP",
+                    "loopNormal": true
+                }
+            },
+            "skill1": {
+                "animationPart": "bul2",
+                "skillCode": "csk1007",
+                "attackType": "WEAPONC",
+                "target": "UNIT",
+                "start": {
+                    "x": 136,
+                    "y": 140
+                },
+                "end": {
+                    "x": 0,
+                    "y": 0
+                },
+                "angle": {
+                    "start": -76,
+                    "end": 0
+                },
+                "moveSpeed": 10,
+                "motion": {
+                    "type": "CURVE",
+                    "enabled": true,
+                    "rotation": "ANGLE_LERP",
+                    "loopNormal": true
+                }
+            },
+            "skill2": {
+                "animationPart": "bul3",
+                "skillCode": "",
+                "attackType": null,
+                "target": "UNIT",
+                "start": {
+                    "x": 0,
+                    "y": 0
+                },
+                "end": {
+                    "x": 0,
+                    "y": 0
+                },
+                "angle": {
+                    "start": 0,
+                    "end": 0
+                },
+                "moveSpeed": 0,
+                "motion": {
+                    "type": "NONE",
+                    "enabled": false,
+                    "rotation": "NONE",
+                    "loopNormal": false
+                }
+            },
+            "effects": {
+                "baseAttackEffectCode": "",
+                "specialAttackEffectCode": "",
+                "skillEffectColor1": "black",
+                "skillEffectColor2": null
+            },
+            "sounds": {
+                "normal": {
+                    "preparation": "attrd_fireball",
+                    "attack": "att_who_a",
+                    "underAttack": "hit_weap_bomb_fire"
                 },
                 "skill1": {
                     "preparation": "",
@@ -430494,6 +432398,142 @@
                 }
             }
         },
+        "u92017-jane": {
+            "unitCode": "u92017-jane",
+            "guardianResourceCode": "",
+            "unitName": "JANE",
+            "grade": 8,
+            "resourceCode": "u92017-jane",
+            "useEnemySideResource": 0,
+            "render": {
+                "flightYn": 0,
+                "sizeRatio": 0.7,
+                "shadowCenter": {
+                    "x": 0,
+                    "y": 0
+                },
+                "faceCenter": {
+                    "x": 0.5,
+                    "y": 0.5
+                }
+            },
+            "movement": {
+                "movingSpeed": 85
+            },
+            "hitTiming": {
+                "attackDelay": 80,
+                "normalHitPointRate": 100.0,
+                "skill1HitPointRate": 100.0,
+                "skill2HitPointRate": 100.0
+            },
+            "bullet": {
+                "length": null,
+                "duration": null
+            },
+            "normal": {
+                "animationPart": "bul",
+                "attackType": "PUNCH",
+                "attackRange": 79,
+                "target": "UNIT",
+                "start": {
+                    "x": 0,
+                    "y": 0
+                },
+                "secondStart": {
+                    "x": 0,
+                    "y": 0
+                },
+                "end": {
+                    "x": 0,
+                    "y": 0
+                },
+                "angle": {
+                    "start": 0,
+                    "end": 0
+                },
+                "moveSpeed": 1,
+                "attackScope": 0,
+                "motion": {
+                    "type": "DIRECT",
+                    "enabled": false,
+                    "rotation": "BODY_ANIMATION",
+                    "loopNormal": false
+                }
+            },
+            "skill1": {
+                "animationPart": "bul2",
+                "skillCode": "csk1002",
+                "attackType": "PUNCH",
+                "target": "UNIT",
+                "start": {
+                    "x": 0,
+                    "y": 0
+                },
+                "end": {
+                    "x": 0,
+                    "y": 0
+                },
+                "angle": {
+                    "start": 0,
+                    "end": 0
+                },
+                "moveSpeed": 0,
+                "motion": {
+                    "type": "DIRECT",
+                    "enabled": false,
+                    "rotation": "BODY_ANIMATION",
+                    "loopNormal": false
+                }
+            },
+            "skill2": {
+                "animationPart": "bul3",
+                "skillCode": "",
+                "attackType": null,
+                "target": "UNIT",
+                "start": {
+                    "x": 0,
+                    "y": 0
+                },
+                "end": {
+                    "x": 0,
+                    "y": 0
+                },
+                "angle": {
+                    "start": 0,
+                    "end": 0
+                },
+                "moveSpeed": 0,
+                "motion": {
+                    "type": "NONE",
+                    "enabled": false,
+                    "rotation": "NONE",
+                    "loopNormal": false
+                }
+            },
+            "effects": {
+                "baseAttackEffectCode": "",
+                "specialAttackEffectCode": "",
+                "skillEffectColor1": "black",
+                "skillEffectColor2": "black"
+            },
+            "sounds": {
+                "normal": {
+                    "preparation": "",
+                    "attack": "att_who_a",
+                    "underAttack": "hit_body_heavy"
+                },
+                "skill1": {
+                    "preparation": "",
+                    "attack": "",
+                    "underAttack": ""
+                },
+                "skill2": {
+                    "preparation": "",
+                    "attack": "",
+                    "underAttack": ""
+                }
+            }
+        },
         "u92018-aron": {
             "unitCode": "u92018-aron",
             "guardianResourceCode": "",
@@ -430622,6 +432662,142 @@
                     "preparation": "skattrd_u91018aron",
                     "attack": "",
                     "underAttack": "skhit_u91018aron"
+                },
+                "skill2": {
+                    "preparation": "",
+                    "attack": "",
+                    "underAttack": ""
+                }
+            }
+        },
+        "u92019-dave": {
+            "unitCode": "u92019-dave",
+            "guardianResourceCode": "",
+            "unitName": "DAVE",
+            "grade": 8,
+            "resourceCode": "u92019-dave",
+            "useEnemySideResource": 0,
+            "render": {
+                "flightYn": 0,
+                "sizeRatio": 0.6,
+                "shadowCenter": {
+                    "x": 0,
+                    "y": 0
+                },
+                "faceCenter": {
+                    "x": 0.5,
+                    "y": 0.5
+                }
+            },
+            "movement": {
+                "movingSpeed": 85
+            },
+            "hitTiming": {
+                "attackDelay": 53,
+                "normalHitPointRate": 100.0,
+                "skill1HitPointRate": 100.0,
+                "skill2HitPointRate": 100.0
+            },
+            "bullet": {
+                "length": null,
+                "duration": null
+            },
+            "normal": {
+                "animationPart": "bul",
+                "attackType": "PUNCH",
+                "attackRange": 61,
+                "target": "UNIT",
+                "start": {
+                    "x": 0,
+                    "y": 0
+                },
+                "secondStart": {
+                    "x": 0,
+                    "y": 0
+                },
+                "end": {
+                    "x": 0,
+                    "y": 0
+                },
+                "angle": {
+                    "start": 0,
+                    "end": 0
+                },
+                "moveSpeed": 1,
+                "attackScope": 0,
+                "motion": {
+                    "type": "DIRECT",
+                    "enabled": false,
+                    "rotation": "BODY_ANIMATION",
+                    "loopNormal": false
+                }
+            },
+            "skill1": {
+                "animationPart": "bul2",
+                "skillCode": "csk1004",
+                "attackType": "PUNCH",
+                "target": "UNIT",
+                "start": {
+                    "x": 0,
+                    "y": 0
+                },
+                "end": {
+                    "x": 0,
+                    "y": 0
+                },
+                "angle": {
+                    "start": 0,
+                    "end": 0
+                },
+                "moveSpeed": 0,
+                "motion": {
+                    "type": "DIRECT",
+                    "enabled": false,
+                    "rotation": "BODY_ANIMATION",
+                    "loopNormal": false
+                }
+            },
+            "skill2": {
+                "animationPart": "bul3",
+                "skillCode": "",
+                "attackType": null,
+                "target": "UNIT",
+                "start": {
+                    "x": 0,
+                    "y": 0
+                },
+                "end": {
+                    "x": 0,
+                    "y": 0
+                },
+                "angle": {
+                    "start": 0,
+                    "end": 0
+                },
+                "moveSpeed": 0,
+                "motion": {
+                    "type": "NONE",
+                    "enabled": false,
+                    "rotation": "NONE",
+                    "loopNormal": false
+                }
+            },
+            "effects": {
+                "baseAttackEffectCode": "",
+                "specialAttackEffectCode": "",
+                "skillEffectColor1": "black",
+                "skillEffectColor2": null
+            },
+            "sounds": {
+                "normal": {
+                    "preparation": "",
+                    "attack": "att_swish_a",
+                    "underAttack": "hit_body_punch"
+                },
+                "skill1": {
+                    "preparation": "",
+                    "attack": "",
+                    "underAttack": ""
                 },
                 "skill2": {
                     "preparation": "",
@@ -431030,6 +433206,142 @@
                     "preparation": "skattrd_u91022thor",
                     "attack": "",
                     "underAttack": "hit_thor"
+                },
+                "skill2": {
+                    "preparation": "",
+                    "attack": "",
+                    "underAttack": ""
+                }
+            }
+        },
+        "u92023-lukie": {
+            "unitCode": "u92023-lukie",
+            "guardianResourceCode": "",
+            "unitName": "LUKIE",
+            "grade": 8,
+            "resourceCode": "u92023-lukie",
+            "useEnemySideResource": 0,
+            "render": {
+                "flightYn": 0,
+                "sizeRatio": 0.6,
+                "shadowCenter": {
+                    "x": 0,
+                    "y": 0
+                },
+                "faceCenter": {
+                    "x": 0.5,
+                    "y": 0.6
+                }
+            },
+            "movement": {
+                "movingSpeed": 100
+            },
+            "hitTiming": {
+                "attackDelay": 73,
+                "normalHitPointRate": 100.0,
+                "skill1HitPointRate": 0.0,
+                "skill2HitPointRate": 100.0
+            },
+            "bullet": {
+                "length": null,
+                "duration": null
+            },
+            "normal": {
+                "animationPart": "bul",
+                "attackType": "WEAPONC",
+                "attackRange": 202,
+                "target": "UNIT",
+                "start": {
+                    "x": 100,
+                    "y": 298
+                },
+                "secondStart": {
+                    "x": 0,
+                    "y": 0
+                },
+                "end": {
+                    "x": 0,
+                    "y": 0
+                },
+                "angle": {
+                    "start": -82,
+                    "end": 0
+                },
+                "moveSpeed": 20,
+                "attackScope": 150,
+                "motion": {
+                    "type": "CURVE",
+                    "enabled": true,
+                    "rotation": "ANGLE_LERP",
+                    "loopNormal": true
+                }
+            },
+            "skill1": {
+                "animationPart": "bul2",
+                "skillCode": "csk1022",
+                "attackType": "WEAPON",
+                "target": "UNIT",
+                "start": {
+                    "x": 0,
+                    "y": 0
+                },
+                "end": {
+                    "x": 0,
+                    "y": 0
+                },
+                "angle": {
+                    "start": 0,
+                    "end": 0
+                },
+                "moveSpeed": 0,
+                "motion": {
+                    "type": "LINEAR",
+                    "enabled": false,
+                    "rotation": "FIXED",
+                    "loopNormal": false
+                }
+            },
+            "skill2": {
+                "animationPart": "bul3",
+                "skillCode": "",
+                "attackType": null,
+                "target": "UNIT",
+                "start": {
+                    "x": 0,
+                    "y": 0
+                },
+                "end": {
+                    "x": 0,
+                    "y": 0
+                },
+                "angle": {
+                    "start": 0,
+                    "end": 0
+                },
+                "moveSpeed": 0,
+                "motion": {
+                    "type": "NONE",
+                    "enabled": false,
+                    "rotation": "NONE",
+                    "loopNormal": false
+                }
+            },
+            "effects": {
+                "baseAttackEffectCode": "",
+                "specialAttackEffectCode": "",
+                "skillEffectColor1": "black",
+                "skillEffectColor2": "black"
+            },
+            "sounds": {
+                "normal": {
+                    "preparation": "",
+                    "attack": "att_who_b",
+                    "underAttack": "hit_lukie"
+                },
+                "skill1": {
+                    "preparation": "",
+                    "attack": "",
+                    "underAttack": ""
                 },
                 "skill2": {
                     "preparation": "",
@@ -431582,6 +433894,142 @@
                 }
             }
         },
+        "u92028-paul": {
+            "unitCode": "u92028-paul",
+            "guardianResourceCode": "",
+            "unitName": "PAUL",
+            "grade": 8,
+            "resourceCode": "u92028-paul",
+            "useEnemySideResource": 0,
+            "render": {
+                "flightYn": 0,
+                "sizeRatio": 0.6,
+                "shadowCenter": {
+                    "x": 0,
+                    "y": 0
+                },
+                "faceCenter": {
+                    "x": 0.45,
+                    "y": 0.4
+                }
+            },
+            "movement": {
+                "movingSpeed": 125
+            },
+            "hitTiming": {
+                "attackDelay": 95,
+                "normalHitPointRate": 100.0,
+                "skill1HitPointRate": 100.0,
+                "skill2HitPointRate": 100.0
+            },
+            "bullet": {
+                "length": null,
+                "duration": null
+            },
+            "normal": {
+                "animationPart": "bul",
+                "attackType": "WEAPONC",
+                "attackRange": 340,
+                "target": "UNIT",
+                "start": {
+                    "x": 110,
+                    "y": 178
+                },
+                "secondStart": {
+                    "x": 0,
+                    "y": 0
+                },
+                "end": {
+                    "x": 0,
+                    "y": 0
+                },
+                "angle": {
+                    "start": -50,
+                    "end": 0
+                },
+                "moveSpeed": 15,
+                "attackScope": 0,
+                "motion": {
+                    "type": "CURVE",
+                    "enabled": true,
+                    "rotation": "ANGLE_LERP",
+                    "loopNormal": true
+                }
+            },
+            "skill1": {
+                "animationPart": "bul2",
+                "skillCode": "csk1002",
+                "attackType": "WEAPONC",
+                "target": "UNIT",
+                "start": {
+                    "x": 110,
+                    "y": 178
+                },
+                "end": {
+                    "x": 0,
+                    "y": 0
+                },
+                "angle": {
+                    "start": -50,
+                    "end": 0
+                },
+                "moveSpeed": 15,
+                "motion": {
+                    "type": "CURVE",
+                    "enabled": true,
+                    "rotation": "ANGLE_LERP",
+                    "loopNormal": true
+                }
+            },
+            "skill2": {
+                "animationPart": "bul3",
+                "skillCode": "",
+                "attackType": null,
+                "target": "UNIT",
+                "start": {
+                    "x": 0,
+                    "y": 0
+                },
+                "end": {
+                    "x": 0,
+                    "y": 0
+                },
+                "angle": {
+                    "start": 0,
+                    "end": 0
+                },
+                "moveSpeed": 0,
+                "motion": {
+                    "type": "NONE",
+                    "enabled": false,
+                    "rotation": "NONE",
+                    "loopNormal": false
+                }
+            },
+            "effects": {
+                "baseAttackEffectCode": "",
+                "specialAttackEffectCode": "",
+                "skillEffectColor1": "black",
+                "skillEffectColor2": null
+            },
+            "sounds": {
+                "normal": {
+                    "preparation": "",
+                    "attack": "att_who_a",
+                    "underAttack": "hit_paul"
+                },
+                "skill1": {
+                    "preparation": "",
+                    "attack": "",
+                    "underAttack": ""
+                },
+                "skill2": {
+                    "preparation": "",
+                    "attack": "",
+                    "underAttack": ""
+                }
+            }
+        },
         "u92029-croc": {
             "unitCode": "u92029-croc",
             "guardianResourceCode": "",
@@ -431841,6 +434289,2862 @@
                     "preparation": "",
                     "attack": "att_who_a",
                     "underAttack": "hit_baal"
+                },
+                "skill1": {
+                    "preparation": "",
+                    "attack": "",
+                    "underAttack": ""
+                },
+                "skill2": {
+                    "preparation": "",
+                    "attack": "",
+                    "underAttack": ""
+                }
+            }
+        },
+        "u92031-gerard": {
+            "unitCode": "u92031-gerard",
+            "guardianResourceCode": "",
+            "unitName": "GERARD",
+            "grade": 8,
+            "resourceCode": "u92031-gerard",
+            "useEnemySideResource": 0,
+            "render": {
+                "flightYn": 0,
+                "sizeRatio": 1,
+                "shadowCenter": {
+                    "x": 0,
+                    "y": 0
+                },
+                "faceCenter": {
+                    "x": 0.4,
+                    "y": 0.6
+                }
+            },
+            "movement": {
+                "movingSpeed": 85
+            },
+            "hitTiming": {
+                "attackDelay": 75,
+                "normalHitPointRate": 100.0,
+                "skill1HitPointRate": 100.0,
+                "skill2HitPointRate": 100.0
+            },
+            "bullet": {
+                "length": null,
+                "duration": null
+            },
+            "normal": {
+                "animationPart": "bul",
+                "attackType": "PUNCH",
+                "attackRange": 110,
+                "target": "UNIT",
+                "start": {
+                    "x": 0,
+                    "y": 0
+                },
+                "secondStart": {
+                    "x": 0,
+                    "y": 0
+                },
+                "end": {
+                    "x": 0,
+                    "y": 0
+                },
+                "angle": {
+                    "start": 0,
+                    "end": 0
+                },
+                "moveSpeed": 1,
+                "attackScope": 0,
+                "motion": {
+                    "type": "DIRECT",
+                    "enabled": false,
+                    "rotation": "BODY_ANIMATION",
+                    "loopNormal": false
+                }
+            },
+            "skill1": {
+                "animationPart": "bul2",
+                "skillCode": "csk1111",
+                "attackType": "NONE",
+                "target": "UNIT",
+                "start": {
+                    "x": 0,
+                    "y": 0
+                },
+                "end": {
+                    "x": 0,
+                    "y": 0
+                },
+                "angle": {
+                    "start": 0,
+                    "end": 0
+                },
+                "moveSpeed": 0,
+                "motion": {
+                    "type": "NONE",
+                    "enabled": false,
+                    "rotation": "NONE",
+                    "loopNormal": false
+                }
+            },
+            "skill2": {
+                "animationPart": "bul3",
+                "skillCode": "",
+                "attackType": null,
+                "target": "UNIT",
+                "start": {
+                    "x": 0,
+                    "y": 0
+                },
+                "end": {
+                    "x": 0,
+                    "y": 0
+                },
+                "angle": {
+                    "start": 0,
+                    "end": 0
+                },
+                "moveSpeed": 0,
+                "motion": {
+                    "type": "NONE",
+                    "enabled": false,
+                    "rotation": "NONE",
+                    "loopNormal": false
+                }
+            },
+            "effects": {
+                "baseAttackEffectCode": "",
+                "specialAttackEffectCode": "",
+                "skillEffectColor1": "black",
+                "skillEffectColor2": null
+            },
+            "sounds": {
+                "normal": {
+                    "preparation": "",
+                    "attack": "att_who_a",
+                    "underAttack": "hit_body_punch"
+                },
+                "skill1": {
+                    "preparation": "",
+                    "attack": "",
+                    "underAttack": ""
+                },
+                "skill2": {
+                    "preparation": "",
+                    "attack": "",
+                    "underAttack": ""
+                }
+            }
+        },
+        "u92032-kaldi": {
+            "unitCode": "u92032-kaldi",
+            "guardianResourceCode": "",
+            "unitName": "KALDI",
+            "grade": 8,
+            "resourceCode": "u92032-kaldi",
+            "useEnemySideResource": 0,
+            "render": {
+                "flightYn": 0,
+                "sizeRatio": 0.8,
+                "shadowCenter": {
+                    "x": 0,
+                    "y": 0
+                },
+                "faceCenter": {
+                    "x": 0.4,
+                    "y": 0.6
+                }
+            },
+            "movement": {
+                "movingSpeed": 110
+            },
+            "hitTiming": {
+                "attackDelay": 52,
+                "normalHitPointRate": 100.0,
+                "skill1HitPointRate": 100.0,
+                "skill2HitPointRate": 100.0
+            },
+            "bullet": {
+                "length": null,
+                "duration": null
+            },
+            "normal": {
+                "animationPart": "bul",
+                "attackType": "PUNCH",
+                "attackRange": 100,
+                "target": "UNIT",
+                "start": {
+                    "x": 0,
+                    "y": 0
+                },
+                "secondStart": {
+                    "x": 0,
+                    "y": 0
+                },
+                "end": {
+                    "x": 0,
+                    "y": 0
+                },
+                "angle": {
+                    "start": 0,
+                    "end": 0
+                },
+                "moveSpeed": 1,
+                "attackScope": 0,
+                "motion": {
+                    "type": "DIRECT",
+                    "enabled": false,
+                    "rotation": "BODY_ANIMATION",
+                    "loopNormal": false
+                }
+            },
+            "skill1": {
+                "animationPart": "bul2",
+                "skillCode": "csk1000",
+                "attackType": "PUNCH",
+                "target": "UNIT",
+                "start": {
+                    "x": 0,
+                    "y": 0
+                },
+                "end": {
+                    "x": 0,
+                    "y": 0
+                },
+                "angle": {
+                    "start": 0,
+                    "end": 0
+                },
+                "moveSpeed": 0,
+                "motion": {
+                    "type": "DIRECT",
+                    "enabled": false,
+                    "rotation": "BODY_ANIMATION",
+                    "loopNormal": false
+                }
+            },
+            "skill2": {
+                "animationPart": "bul3",
+                "skillCode": "",
+                "attackType": null,
+                "target": "UNIT",
+                "start": {
+                    "x": 0,
+                    "y": 0
+                },
+                "end": {
+                    "x": 0,
+                    "y": 0
+                },
+                "angle": {
+                    "start": 0,
+                    "end": 0
+                },
+                "moveSpeed": 0,
+                "motion": {
+                    "type": "NONE",
+                    "enabled": false,
+                    "rotation": "NONE",
+                    "loopNormal": false
+                }
+            },
+            "effects": {
+                "baseAttackEffectCode": "",
+                "specialAttackEffectCode": "",
+                "skillEffectColor1": "black",
+                "skillEffectColor2": null
+            },
+            "sounds": {
+                "normal": {
+                    "preparation": "attrd_kaldi",
+                    "attack": "att_kaldi",
+                    "underAttack": "hit_kaldi"
+                },
+                "skill1": {
+                    "preparation": "",
+                    "attack": "",
+                    "underAttack": ""
+                },
+                "skill2": {
+                    "preparation": "",
+                    "attack": "",
+                    "underAttack": ""
+                }
+            }
+        },
+        "u92033-cenovis": {
+            "unitCode": "u92033-cenovis",
+            "guardianResourceCode": "",
+            "unitName": "CENOVIS",
+            "grade": 8,
+            "resourceCode": "u92033-cenovis",
+            "useEnemySideResource": 0,
+            "render": {
+                "flightYn": 0,
+                "sizeRatio": 0.8,
+                "shadowCenter": {
+                    "x": 0,
+                    "y": 0
+                },
+                "faceCenter": {
+                    "x": 0.4,
+                    "y": 0.6
+                }
+            },
+            "movement": {
+                "movingSpeed": 125
+            },
+            "hitTiming": {
+                "attackDelay": 74,
+                "normalHitPointRate": 100.0,
+                "skill1HitPointRate": 100.0,
+                "skill2HitPointRate": 100.0
+            },
+            "bullet": {
+                "length": null,
+                "duration": null
+            },
+            "normal": {
+                "animationPart": "bul",
+                "attackType": "WEAPON",
+                "attackRange": 177,
+                "target": "UNIT",
+                "start": {
+                    "x": 108,
+                    "y": 60
+                },
+                "secondStart": {
+                    "x": 0,
+                    "y": 0
+                },
+                "end": {
+                    "x": 0,
+                    "y": 0
+                },
+                "angle": {
+                    "start": 0,
+                    "end": 0
+                },
+                "moveSpeed": 15,
+                "attackScope": 0,
+                "motion": {
+                    "type": "LINEAR",
+                    "enabled": true,
+                    "rotation": "FIXED",
+                    "loopNormal": true
+                }
+            },
+            "skill1": {
+                "animationPart": "bul2",
+                "skillCode": "csk1108",
+                "attackType": "NONE",
+                "target": "UNIT",
+                "start": {
+                    "x": 0,
+                    "y": 0
+                },
+                "end": {
+                    "x": 0,
+                    "y": 0
+                },
+                "angle": {
+                    "start": 0,
+                    "end": 0
+                },
+                "moveSpeed": 0,
+                "motion": {
+                    "type": "NONE",
+                    "enabled": false,
+                    "rotation": "NONE",
+                    "loopNormal": false
+                }
+            },
+            "skill2": {
+                "animationPart": "bul3",
+                "skillCode": "",
+                "attackType": null,
+                "target": "UNIT",
+                "start": {
+                    "x": 0,
+                    "y": 0
+                },
+                "end": {
+                    "x": 0,
+                    "y": 0
+                },
+                "angle": {
+                    "start": 0,
+                    "end": 0
+                },
+                "moveSpeed": 0,
+                "motion": {
+                    "type": "NONE",
+                    "enabled": false,
+                    "rotation": "NONE",
+                    "loopNormal": false
+                }
+            },
+            "effects": {
+                "baseAttackEffectCode": "",
+                "specialAttackEffectCode": "",
+                "skillEffectColor1": "black",
+                "skillEffectColor2": null
+            },
+            "sounds": {
+                "normal": {
+                    "preparation": "attrd_cenovis",
+                    "attack": "att_cenovis",
+                    "underAttack": "hit_body_punch"
+                },
+                "skill1": {
+                    "preparation": "",
+                    "attack": "",
+                    "underAttack": ""
+                },
+                "skill2": {
+                    "preparation": "",
+                    "attack": "",
+                    "underAttack": ""
+                }
+            }
+        },
+        "u92034-yena": {
+            "unitCode": "u92034-yena",
+            "guardianResourceCode": "",
+            "unitName": "YENA",
+            "grade": 8,
+            "resourceCode": "u92034-yena",
+            "useEnemySideResource": 0,
+            "render": {
+                "flightYn": 0,
+                "sizeRatio": 0.8,
+                "shadowCenter": {
+                    "x": 0,
+                    "y": 0
+                },
+                "faceCenter": {
+                    "x": 0.4,
+                    "y": 0.6
+                }
+            },
+            "movement": {
+                "movingSpeed": 88
+            },
+            "hitTiming": {
+                "attackDelay": 184,
+                "normalHitPointRate": 100.0,
+                "skill1HitPointRate": 100.0,
+                "skill2HitPointRate": 100.0
+            },
+            "bullet": {
+                "length": null,
+                "duration": null
+            },
+            "normal": {
+                "animationPart": "bul",
+                "attackType": "WEAPON",
+                "attackRange": 105,
+                "target": "UNIT",
+                "start": {
+                    "x": 122,
+                    "y": 54
+                },
+                "secondStart": {
+                    "x": 0,
+                    "y": 0
+                },
+                "end": {
+                    "x": 0,
+                    "y": 0
+                },
+                "angle": {
+                    "start": 0,
+                    "end": 0
+                },
+                "moveSpeed": 15,
+                "attackScope": 92,
+                "motion": {
+                    "type": "LINEAR",
+                    "enabled": true,
+                    "rotation": "FIXED",
+                    "loopNormal": true
+                }
+            },
+            "skill1": {
+                "animationPart": "bul2",
+                "skillCode": "csk1006",
+                "attackType": "WEAPON",
+                "target": "UNIT",
+                "start": {
+                    "x": 126,
+                    "y": 24
+                },
+                "end": {
+                    "x": 0,
+                    "y": 0
+                },
+                "angle": {
+                    "start": 0,
+                    "end": 0
+                },
+                "moveSpeed": 3,
+                "motion": {
+                    "type": "LINEAR",
+                    "enabled": true,
+                    "rotation": "FIXED",
+                    "loopNormal": true
+                }
+            },
+            "skill2": {
+                "animationPart": "bul3",
+                "skillCode": "",
+                "attackType": "WEAPON",
+                "target": "UNIT",
+                "start": {
+                    "x": 126,
+                    "y": 24
+                },
+                "end": {
+                    "x": 0,
+                    "y": 0
+                },
+                "angle": {
+                    "start": 0,
+                    "end": 0
+                },
+                "moveSpeed": 3,
+                "motion": {
+                    "type": "LINEAR",
+                    "enabled": true,
+                    "rotation": "FIXED",
+                    "loopNormal": true
+                }
+            },
+            "effects": {
+                "baseAttackEffectCode": "",
+                "specialAttackEffectCode": "",
+                "skillEffectColor1": "black",
+                "skillEffectColor2": "black"
+            },
+            "sounds": {
+                "normal": {
+                    "preparation": "attrd_charge",
+                    "attack": "",
+                    "underAttack": "hit_weap_bomb_smog"
+                },
+                "skill1": {
+                    "preparation": "",
+                    "attack": "",
+                    "underAttack": ""
+                },
+                "skill2": {
+                    "preparation": "",
+                    "attack": "",
+                    "underAttack": ""
+                }
+            }
+        },
+        "u92035-kirara": {
+            "unitCode": "u92035-kirara",
+            "guardianResourceCode": "",
+            "unitName": "KIRARA",
+            "grade": 8,
+            "resourceCode": "u92035-kirara",
+            "useEnemySideResource": 0,
+            "render": {
+                "flightYn": 0,
+                "sizeRatio": 0.8,
+                "shadowCenter": {
+                    "x": 0,
+                    "y": 0
+                },
+                "faceCenter": {
+                    "x": 0.4,
+                    "y": 0.6
+                }
+            },
+            "movement": {
+                "movingSpeed": 110
+            },
+            "hitTiming": {
+                "attackDelay": 56,
+                "normalHitPointRate": 100.0,
+                "skill1HitPointRate": 100.0,
+                "skill2HitPointRate": 100.0
+            },
+            "bullet": {
+                "length": null,
+                "duration": null
+            },
+            "normal": {
+                "animationPart": "bul",
+                "attackType": "WEAPON",
+                "attackRange": 271,
+                "target": "UNIT",
+                "start": {
+                    "x": 76,
+                    "y": 56
+                },
+                "secondStart": {
+                    "x": 0,
+                    "y": 0
+                },
+                "end": {
+                    "x": 0,
+                    "y": 0
+                },
+                "angle": {
+                    "start": 0,
+                    "end": 0
+                },
+                "moveSpeed": 15,
+                "attackScope": 0,
+                "motion": {
+                    "type": "LINEAR",
+                    "enabled": true,
+                    "rotation": "FIXED",
+                    "loopNormal": true
+                }
+            },
+            "skill1": {
+                "animationPart": "bul2",
+                "skillCode": "csk1015",
+                "attackType": "PUNCH",
+                "target": "UNIT",
+                "start": {
+                    "x": 0,
+                    "y": 0
+                },
+                "end": {
+                    "x": 0,
+                    "y": 0
+                },
+                "angle": {
+                    "start": 0,
+                    "end": 0
+                },
+                "moveSpeed": 0,
+                "motion": {
+                    "type": "DIRECT",
+                    "enabled": false,
+                    "rotation": "BODY_ANIMATION",
+                    "loopNormal": false
+                }
+            },
+            "skill2": {
+                "animationPart": "bul3",
+                "skillCode": "",
+                "attackType": null,
+                "target": "UNIT",
+                "start": {
+                    "x": 0,
+                    "y": 0
+                },
+                "end": {
+                    "x": 0,
+                    "y": 0
+                },
+                "angle": {
+                    "start": 0,
+                    "end": 0
+                },
+                "moveSpeed": 0,
+                "motion": {
+                    "type": "NONE",
+                    "enabled": false,
+                    "rotation": "NONE",
+                    "loopNormal": false
+                }
+            },
+            "effects": {
+                "baseAttackEffectCode": "",
+                "specialAttackEffectCode": "",
+                "skillEffectColor1": "black",
+                "skillEffectColor2": "black"
+            },
+            "sounds": {
+                "normal": {
+                    "preparation": "attrd_kirara",
+                    "attack": "att_kirara",
+                    "underAttack": "hit_body_punch"
+                },
+                "skill1": {
+                    "preparation": "",
+                    "attack": "",
+                    "underAttack": ""
+                },
+                "skill2": {
+                    "preparation": "",
+                    "attack": "",
+                    "underAttack": ""
+                }
+            }
+        },
+        "u92036-mumu": {
+            "unitCode": "u92036-mumu",
+            "guardianResourceCode": "",
+            "unitName": "MUMU",
+            "grade": 8,
+            "resourceCode": "u92036-mumu",
+            "useEnemySideResource": 0,
+            "render": {
+                "flightYn": 0,
+                "sizeRatio": 0.7,
+                "shadowCenter": {
+                    "x": 0,
+                    "y": 0
+                },
+                "faceCenter": {
+                    "x": 0.4,
+                    "y": 0.6
+                }
+            },
+            "movement": {
+                "movingSpeed": 85
+            },
+            "hitTiming": {
+                "attackDelay": 58,
+                "normalHitPointRate": 100.0,
+                "skill1HitPointRate": 100.0,
+                "skill2HitPointRate": 100.0
+            },
+            "bullet": {
+                "length": null,
+                "duration": null
+            },
+            "normal": {
+                "animationPart": "bul",
+                "attackType": "PUNCH",
+                "attackRange": 78,
+                "target": "UNIT",
+                "start": {
+                    "x": 0,
+                    "y": 0
+                },
+                "secondStart": {
+                    "x": 0,
+                    "y": 0
+                },
+                "end": {
+                    "x": 0,
+                    "y": 0
+                },
+                "angle": {
+                    "start": 0,
+                    "end": 0
+                },
+                "moveSpeed": 1,
+                "attackScope": 0,
+                "motion": {
+                    "type": "DIRECT",
+                    "enabled": false,
+                    "rotation": "BODY_ANIMATION",
+                    "loopNormal": false
+                }
+            },
+            "skill1": {
+                "animationPart": "bul2",
+                "skillCode": "csk1000",
+                "attackType": "PUNCH",
+                "target": "UNIT",
+                "start": {
+                    "x": 0,
+                    "y": 0
+                },
+                "end": {
+                    "x": 0,
+                    "y": 0
+                },
+                "angle": {
+                    "start": 0,
+                    "end": 0
+                },
+                "moveSpeed": 0,
+                "motion": {
+                    "type": "DIRECT",
+                    "enabled": false,
+                    "rotation": "BODY_ANIMATION",
+                    "loopNormal": false
+                }
+            },
+            "skill2": {
+                "animationPart": "bul3",
+                "skillCode": "",
+                "attackType": null,
+                "target": "UNIT",
+                "start": {
+                    "x": 0,
+                    "y": 0
+                },
+                "end": {
+                    "x": 0,
+                    "y": 0
+                },
+                "angle": {
+                    "start": 0,
+                    "end": 0
+                },
+                "moveSpeed": 0,
+                "motion": {
+                    "type": "NONE",
+                    "enabled": false,
+                    "rotation": "NONE",
+                    "loopNormal": false
+                }
+            },
+            "effects": {
+                "baseAttackEffectCode": "",
+                "specialAttackEffectCode": "",
+                "skillEffectColor1": "black",
+                "skillEffectColor2": "black"
+            },
+            "sounds": {
+                "normal": {
+                    "preparation": "attrd_mumu",
+                    "attack": "att_who_b",
+                    "underAttack": "hit_mumu"
+                },
+                "skill1": {
+                    "preparation": "",
+                    "attack": "",
+                    "underAttack": ""
+                },
+                "skill2": {
+                    "preparation": "",
+                    "attack": "",
+                    "underAttack": ""
+                }
+            }
+        },
+        "u92037-kimura": {
+            "unitCode": "u92037-kimura",
+            "guardianResourceCode": "",
+            "unitName": "KIMURA",
+            "grade": 5,
+            "resourceCode": "u92037-kimura",
+            "useEnemySideResource": 0,
+            "render": {
+                "flightYn": 0,
+                "sizeRatio": 0.55,
+                "shadowCenter": {
+                    "x": 0,
+                    "y": 0
+                },
+                "faceCenter": {
+                    "x": 0.4,
+                    "y": 0.6
+                }
+            },
+            "movement": {
+                "movingSpeed": 85
+            },
+            "hitTiming": {
+                "attackDelay": 70,
+                "normalHitPointRate": 100.0,
+                "skill1HitPointRate": 0.0,
+                "skill2HitPointRate": 100.0
+            },
+            "bullet": {
+                "length": null,
+                "duration": null
+            },
+            "normal": {
+                "animationPart": "bul",
+                "attackType": "WEAPON",
+                "attackRange": 384,
+                "target": "UNIT",
+                "start": {
+                    "x": 216,
+                    "y": 184
+                },
+                "secondStart": {
+                    "x": 0,
+                    "y": 0
+                },
+                "end": {
+                    "x": 0,
+                    "y": 0
+                },
+                "angle": {
+                    "start": 0,
+                    "end": 0
+                },
+                "moveSpeed": 15,
+                "attackScope": 0,
+                "motion": {
+                    "type": "LINEAR",
+                    "enabled": true,
+                    "rotation": "FIXED",
+                    "loopNormal": true
+                }
+            },
+            "skill1": {
+                "animationPart": "bul2",
+                "skillCode": "csk1000",
+                "attackType": "WEAPON",
+                "target": "UNIT",
+                "start": {
+                    "x": 0,
+                    "y": 0
+                },
+                "end": {
+                    "x": 0,
+                    "y": 0
+                },
+                "angle": {
+                    "start": 0,
+                    "end": 0
+                },
+                "moveSpeed": 25,
+                "motion": {
+                    "type": "LINEAR",
+                    "enabled": true,
+                    "rotation": "FIXED",
+                    "loopNormal": true
+                }
+            },
+            "skill2": {
+                "animationPart": "bul3",
+                "skillCode": "",
+                "attackType": null,
+                "target": "UNIT",
+                "start": {
+                    "x": 0,
+                    "y": 0
+                },
+                "end": {
+                    "x": 0,
+                    "y": 0
+                },
+                "angle": {
+                    "start": 0,
+                    "end": 0
+                },
+                "moveSpeed": 0,
+                "motion": {
+                    "type": "NONE",
+                    "enabled": false,
+                    "rotation": "NONE",
+                    "loopNormal": false
+                }
+            },
+            "effects": {
+                "baseAttackEffectCode": "",
+                "specialAttackEffectCode": "",
+                "skillEffectColor1": "black",
+                "skillEffectColor2": "black"
+            },
+            "sounds": {
+                "normal": {
+                    "preparation": "attrd_kimura",
+                    "attack": "att_who_a",
+                    "underAttack": "hit_kimura"
+                },
+                "skill1": {
+                    "preparation": "",
+                    "attack": "",
+                    "underAttack": ""
+                },
+                "skill2": {
+                    "preparation": "",
+                    "attack": "",
+                    "underAttack": ""
+                }
+            }
+        },
+        "u92038-tevez": {
+            "unitCode": "u92038-tevez",
+            "guardianResourceCode": "",
+            "unitName": "TEVEZ",
+            "grade": 8,
+            "resourceCode": "u92038-tevez",
+            "useEnemySideResource": 0,
+            "render": {
+                "flightYn": 0,
+                "sizeRatio": 1,
+                "shadowCenter": {
+                    "x": 0,
+                    "y": 0
+                },
+                "faceCenter": {
+                    "x": 0.4,
+                    "y": 0.6
+                }
+            },
+            "movement": {
+                "movingSpeed": 125
+            },
+            "hitTiming": {
+                "attackDelay": 50,
+                "normalHitPointRate": 100.0,
+                "skill1HitPointRate": 100.0,
+                "skill2HitPointRate": 100.0
+            },
+            "bullet": {
+                "length": null,
+                "duration": null
+            },
+            "normal": {
+                "animationPart": "bul",
+                "attackType": "PUNCH",
+                "attackRange": 45,
+                "target": "UNIT",
+                "start": {
+                    "x": 0,
+                    "y": 0
+                },
+                "secondStart": {
+                    "x": 0,
+                    "y": 0
+                },
+                "end": {
+                    "x": 0,
+                    "y": 0
+                },
+                "angle": {
+                    "start": 0,
+                    "end": 0
+                },
+                "moveSpeed": 1,
+                "attackScope": 0,
+                "motion": {
+                    "type": "DIRECT",
+                    "enabled": false,
+                    "rotation": "BODY_ANIMATION",
+                    "loopNormal": false
+                }
+            },
+            "skill1": {
+                "animationPart": "bul2",
+                "skillCode": "csk1112",
+                "attackType": "NONE",
+                "target": "UNIT",
+                "start": {
+                    "x": 0,
+                    "y": 0
+                },
+                "end": {
+                    "x": 0,
+                    "y": 0
+                },
+                "angle": {
+                    "start": 0,
+                    "end": 0
+                },
+                "moveSpeed": 0,
+                "motion": {
+                    "type": "NONE",
+                    "enabled": false,
+                    "rotation": "NONE",
+                    "loopNormal": false
+                }
+            },
+            "skill2": {
+                "animationPart": "bul3",
+                "skillCode": "",
+                "attackType": "NONE",
+                "target": "UNIT",
+                "start": {
+                    "x": 0,
+                    "y": 0
+                },
+                "end": {
+                    "x": 0,
+                    "y": 0
+                },
+                "angle": {
+                    "start": 0,
+                    "end": 0
+                },
+                "moveSpeed": 0,
+                "motion": {
+                    "type": "NONE",
+                    "enabled": false,
+                    "rotation": "NONE",
+                    "loopNormal": false
+                }
+            },
+            "effects": {
+                "baseAttackEffectCode": "",
+                "specialAttackEffectCode": "",
+                "skillEffectColor1": "black",
+                "skillEffectColor2": null
+            },
+            "sounds": {
+                "normal": {
+                    "preparation": "",
+                    "attack": "att_who_a",
+                    "underAttack": "hit_body_punch"
+                },
+                "skill1": {
+                    "preparation": "",
+                    "attack": "",
+                    "underAttack": ""
+                },
+                "skill2": {
+                    "preparation": "",
+                    "attack": "",
+                    "underAttack": ""
+                }
+            }
+        },
+        "u92039-adi": {
+            "unitCode": "u92039-adi",
+            "guardianResourceCode": "",
+            "unitName": "ADI",
+            "grade": 8,
+            "resourceCode": "u92039-adi",
+            "useEnemySideResource": 0,
+            "render": {
+                "flightYn": 0,
+                "sizeRatio": 0.8,
+                "shadowCenter": {
+                    "x": 0,
+                    "y": 0
+                },
+                "faceCenter": {
+                    "x": 0.4,
+                    "y": 0.6
+                }
+            },
+            "movement": {
+                "movingSpeed": 125
+            },
+            "hitTiming": {
+                "attackDelay": 50,
+                "normalHitPointRate": 100.0,
+                "skill1HitPointRate": 100.0,
+                "skill2HitPointRate": 100.0
+            },
+            "bullet": {
+                "length": null,
+                "duration": null
+            },
+            "normal": {
+                "animationPart": "bul",
+                "attackType": "PUNCH",
+                "attackRange": 60,
+                "target": "UNIT",
+                "start": {
+                    "x": 0,
+                    "y": 0
+                },
+                "secondStart": {
+                    "x": 0,
+                    "y": 0
+                },
+                "end": {
+                    "x": 0,
+                    "y": 0
+                },
+                "angle": {
+                    "start": 0,
+                    "end": 0
+                },
+                "moveSpeed": 1,
+                "attackScope": 0,
+                "motion": {
+                    "type": "DIRECT",
+                    "enabled": false,
+                    "rotation": "BODY_ANIMATION",
+                    "loopNormal": false
+                }
+            },
+            "skill1": {
+                "animationPart": "bul2",
+                "skillCode": "csk1000",
+                "attackType": "PUNCH",
+                "target": "UNIT",
+                "start": {
+                    "x": 0,
+                    "y": 0
+                },
+                "end": {
+                    "x": 0,
+                    "y": 0
+                },
+                "angle": {
+                    "start": 0,
+                    "end": 0
+                },
+                "moveSpeed": 0,
+                "motion": {
+                    "type": "DIRECT",
+                    "enabled": false,
+                    "rotation": "BODY_ANIMATION",
+                    "loopNormal": false
+                }
+            },
+            "skill2": {
+                "animationPart": "bul3",
+                "skillCode": "",
+                "attackType": "NONE",
+                "target": "UNIT",
+                "start": {
+                    "x": 0,
+                    "y": 0
+                },
+                "end": {
+                    "x": 0,
+                    "y": 0
+                },
+                "angle": {
+                    "start": 0,
+                    "end": 0
+                },
+                "moveSpeed": 0,
+                "motion": {
+                    "type": "NONE",
+                    "enabled": false,
+                    "rotation": "NONE",
+                    "loopNormal": false
+                }
+            },
+            "effects": {
+                "baseAttackEffectCode": "",
+                "specialAttackEffectCode": "",
+                "skillEffectColor1": "black",
+                "skillEffectColor2": null
+            },
+            "sounds": {
+                "normal": {
+                    "preparation": "",
+                    "attack": "att_dist_shot_rif_spray",
+                    "underAttack": "hit_weap_bomb_smog"
+                },
+                "skill1": {
+                    "preparation": "",
+                    "attack": "",
+                    "underAttack": ""
+                },
+                "skill2": {
+                    "preparation": "",
+                    "attack": "",
+                    "underAttack": ""
+                }
+            }
+        },
+        "u92040-pookie": {
+            "unitCode": "u92040-pookie",
+            "guardianResourceCode": "",
+            "unitName": "POOKIE",
+            "grade": 8,
+            "resourceCode": "u92040-pookie",
+            "useEnemySideResource": 0,
+            "render": {
+                "flightYn": 0,
+                "sizeRatio": 0.8,
+                "shadowCenter": {
+                    "x": 0,
+                    "y": 0
+                },
+                "faceCenter": {
+                    "x": 0.4,
+                    "y": 0.6
+                }
+            },
+            "movement": {
+                "movingSpeed": 90
+            },
+            "hitTiming": {
+                "attackDelay": 70,
+                "normalHitPointRate": 100.0,
+                "skill1HitPointRate": 100.0,
+                "skill2HitPointRate": 100.0
+            },
+            "bullet": {
+                "length": null,
+                "duration": null
+            },
+            "normal": {
+                "animationPart": "bul",
+                "attackType": "WEAPONC",
+                "attackRange": 300,
+                "target": "UNIT",
+                "start": {
+                    "x": 38,
+                    "y": 106
+                },
+                "secondStart": {
+                    "x": 0,
+                    "y": 0
+                },
+                "end": {
+                    "x": 0,
+                    "y": 0
+                },
+                "angle": {
+                    "start": -70,
+                    "end": 0
+                },
+                "moveSpeed": 30,
+                "attackScope": 0,
+                "motion": {
+                    "type": "CURVE",
+                    "enabled": true,
+                    "rotation": "ANGLE_LERP",
+                    "loopNormal": true
+                }
+            },
+            "skill1": {
+                "animationPart": "bul2",
+                "skillCode": "csk1004",
+                "attackType": "WEAPONC",
+                "target": "UNIT",
+                "start": {
+                    "x": 38,
+                    "y": 106
+                },
+                "end": {
+                    "x": 0,
+                    "y": 0
+                },
+                "angle": {
+                    "start": -70,
+                    "end": 0
+                },
+                "moveSpeed": 30,
+                "motion": {
+                    "type": "CURVE",
+                    "enabled": true,
+                    "rotation": "ANGLE_LERP",
+                    "loopNormal": true
+                }
+            },
+            "skill2": {
+                "animationPart": "bul3",
+                "skillCode": "",
+                "attackType": "NONE",
+                "target": "UNIT",
+                "start": {
+                    "x": 0,
+                    "y": 0
+                },
+                "end": {
+                    "x": 0,
+                    "y": 0
+                },
+                "angle": {
+                    "start": 0,
+                    "end": 0
+                },
+                "moveSpeed": 0,
+                "motion": {
+                    "type": "NONE",
+                    "enabled": false,
+                    "rotation": "NONE",
+                    "loopNormal": false
+                }
+            },
+            "effects": {
+                "baseAttackEffectCode": "",
+                "specialAttackEffectCode": "",
+                "skillEffectColor1": "black",
+                "skillEffectColor2": null
+            },
+            "sounds": {
+                "normal": {
+                    "preparation": "",
+                    "attack": "att_dist_shot_rif_tung",
+                    "underAttack": "hit_pookie"
+                },
+                "skill1": {
+                    "preparation": "",
+                    "attack": "",
+                    "underAttack": ""
+                },
+                "skill2": {
+                    "preparation": "",
+                    "attack": "",
+                    "underAttack": ""
+                }
+            }
+        },
+        "u92041-cheroki": {
+            "unitCode": "u92041-cheroki",
+            "guardianResourceCode": "",
+            "unitName": "CHEROKI",
+            "grade": 8,
+            "resourceCode": "u92041-cheroki",
+            "useEnemySideResource": 0,
+            "render": {
+                "flightYn": 0,
+                "sizeRatio": 0.8,
+                "shadowCenter": {
+                    "x": 0,
+                    "y": 0
+                },
+                "faceCenter": {
+                    "x": 0.4,
+                    "y": 0.6
+                }
+            },
+            "movement": {
+                "movingSpeed": 110
+            },
+            "hitTiming": {
+                "attackDelay": 55,
+                "normalHitPointRate": 100.0,
+                "skill1HitPointRate": 100.0,
+                "skill2HitPointRate": 100.0
+            },
+            "bullet": {
+                "length": null,
+                "duration": null
+            },
+            "normal": {
+                "animationPart": "bul",
+                "attackType": "PUNCH",
+                "attackRange": 70,
+                "target": "UNIT",
+                "start": {
+                    "x": 0,
+                    "y": 0
+                },
+                "secondStart": {
+                    "x": 0,
+                    "y": 0
+                },
+                "end": {
+                    "x": 0,
+                    "y": 0
+                },
+                "angle": {
+                    "start": 0,
+                    "end": 0
+                },
+                "moveSpeed": 1,
+                "attackScope": 0,
+                "motion": {
+                    "type": "DIRECT",
+                    "enabled": false,
+                    "rotation": "BODY_ANIMATION",
+                    "loopNormal": false
+                }
+            },
+            "skill1": {
+                "animationPart": "bul2",
+                "skillCode": "csk1007",
+                "attackType": "PUNCH",
+                "target": "UNIT",
+                "start": {
+                    "x": 0,
+                    "y": 0
+                },
+                "end": {
+                    "x": 0,
+                    "y": 0
+                },
+                "angle": {
+                    "start": 0,
+                    "end": 0
+                },
+                "moveSpeed": 0,
+                "motion": {
+                    "type": "DIRECT",
+                    "enabled": false,
+                    "rotation": "BODY_ANIMATION",
+                    "loopNormal": false
+                }
+            },
+            "skill2": {
+                "animationPart": "bul3",
+                "skillCode": "",
+                "attackType": "NONE",
+                "target": "UNIT",
+                "start": {
+                    "x": 0,
+                    "y": 0
+                },
+                "end": {
+                    "x": 0,
+                    "y": 0
+                },
+                "angle": {
+                    "start": 0,
+                    "end": 0
+                },
+                "moveSpeed": 0,
+                "motion": {
+                    "type": "NONE",
+                    "enabled": false,
+                    "rotation": "NONE",
+                    "loopNormal": false
+                }
+            },
+            "effects": {
+                "baseAttackEffectCode": "",
+                "specialAttackEffectCode": "",
+                "skillEffectColor1": "black",
+                "skillEffectColor2": null
+            },
+            "sounds": {
+                "normal": {
+                    "preparation": "",
+                    "attack": "att_swish_a",
+                    "underAttack": "hit_weap_dir_sol_wd"
+                },
+                "skill1": {
+                    "preparation": "",
+                    "attack": "",
+                    "underAttack": ""
+                },
+                "skill2": {
+                    "preparation": "",
+                    "attack": "",
+                    "underAttack": ""
+                }
+            }
+        },
+        "u92042-poppi": {
+            "unitCode": "u92042-poppi",
+            "guardianResourceCode": "",
+            "unitName": "POPPI",
+            "grade": 8,
+            "resourceCode": "u92042-poppi",
+            "useEnemySideResource": 0,
+            "render": {
+                "flightYn": 0,
+                "sizeRatio": 0.8,
+                "shadowCenter": {
+                    "x": 0,
+                    "y": 0
+                },
+                "faceCenter": {
+                    "x": 0.4,
+                    "y": 0.6
+                }
+            },
+            "movement": {
+                "movingSpeed": 78
+            },
+            "hitTiming": {
+                "attackDelay": 95,
+                "normalHitPointRate": 100.0,
+                "skill1HitPointRate": 100.0,
+                "skill2HitPointRate": 100.0
+            },
+            "bullet": {
+                "length": null,
+                "duration": null
+            },
+            "normal": {
+                "animationPart": "bul",
+                "attackType": "PUNCH",
+                "attackRange": 85,
+                "target": "UNIT",
+                "start": {
+                    "x": 0,
+                    "y": 0
+                },
+                "secondStart": {
+                    "x": 0,
+                    "y": 0
+                },
+                "end": {
+                    "x": 0,
+                    "y": 0
+                },
+                "angle": {
+                    "start": 0,
+                    "end": 0
+                },
+                "moveSpeed": 1,
+                "attackScope": 150,
+                "motion": {
+                    "type": "DIRECT",
+                    "enabled": false,
+                    "rotation": "BODY_ANIMATION",
+                    "loopNormal": false
+                }
+            },
+            "skill1": {
+                "animationPart": "bul2",
+                "skillCode": "csk1021",
+                "attackType": "PUNCH",
+                "target": "UNIT",
+                "start": {
+                    "x": 0,
+                    "y": 0
+                },
+                "end": {
+                    "x": 0,
+                    "y": 0
+                },
+                "angle": {
+                    "start": 0,
+                    "end": 0
+                },
+                "moveSpeed": 0,
+                "motion": {
+                    "type": "DIRECT",
+                    "enabled": false,
+                    "rotation": "BODY_ANIMATION",
+                    "loopNormal": false
+                }
+            },
+            "skill2": {
+                "animationPart": "bul3",
+                "skillCode": "",
+                "attackType": "NONE",
+                "target": "UNIT",
+                "start": {
+                    "x": 0,
+                    "y": 0
+                },
+                "end": {
+                    "x": 0,
+                    "y": 0
+                },
+                "angle": {
+                    "start": 0,
+                    "end": 0
+                },
+                "moveSpeed": 0,
+                "motion": {
+                    "type": "NONE",
+                    "enabled": false,
+                    "rotation": "NONE",
+                    "loopNormal": false
+                }
+            },
+            "effects": {
+                "baseAttackEffectCode": "",
+                "specialAttackEffectCode": "",
+                "skillEffectColor1": "black",
+                "skillEffectColor2": "black"
+            },
+            "sounds": {
+                "normal": {
+                    "preparation": "",
+                    "attack": "att_poppi",
+                    "underAttack": "hit_poppi"
+                },
+                "skill1": {
+                    "preparation": "",
+                    "attack": "",
+                    "underAttack": ""
+                },
+                "skill2": {
+                    "preparation": "",
+                    "attack": "",
+                    "underAttack": ""
+                }
+            }
+        },
+        "u92043-ryoko": {
+            "unitCode": "u92043-ryoko",
+            "guardianResourceCode": "",
+            "unitName": "RYOKO",
+            "grade": 8,
+            "resourceCode": "u92043-ryoko",
+            "useEnemySideResource": 0,
+            "render": {
+                "flightYn": 0,
+                "sizeRatio": 0.65,
+                "shadowCenter": {
+                    "x": 0,
+                    "y": 0
+                },
+                "faceCenter": {
+                    "x": 0.4,
+                    "y": 0.6
+                }
+            },
+            "movement": {
+                "movingSpeed": 78
+            },
+            "hitTiming": {
+                "attackDelay": 85,
+                "normalHitPointRate": 100.0,
+                "skill1HitPointRate": 100.0,
+                "skill2HitPointRate": 100.0
+            },
+            "bullet": {
+                "length": null,
+                "duration": null
+            },
+            "normal": {
+                "animationPart": "bul",
+                "attackType": "WEAPON",
+                "attackRange": 175,
+                "target": "UNIT",
+                "start": {
+                    "x": 182,
+                    "y": 88
+                },
+                "secondStart": {
+                    "x": 0,
+                    "y": 0
+                },
+                "end": {
+                    "x": 0,
+                    "y": 0
+                },
+                "angle": {
+                    "start": 0,
+                    "end": 0
+                },
+                "moveSpeed": 11,
+                "attackScope": 150,
+                "motion": {
+                    "type": "LINEAR",
+                    "enabled": true,
+                    "rotation": "FIXED",
+                    "loopNormal": true
+                }
+            },
+            "skill1": {
+                "animationPart": "bul2",
+                "skillCode": "csk1002",
+                "attackType": "WEAPON",
+                "target": "UNIT",
+                "start": {
+                    "x": 188,
+                    "y": 104
+                },
+                "end": {
+                    "x": 0,
+                    "y": 0
+                },
+                "angle": {
+                    "start": 0,
+                    "end": 0
+                },
+                "moveSpeed": 20,
+                "motion": {
+                    "type": "LINEAR",
+                    "enabled": true,
+                    "rotation": "FIXED",
+                    "loopNormal": true
+                }
+            },
+            "skill2": {
+                "animationPart": "bul3",
+                "skillCode": "",
+                "attackType": "NONE",
+                "target": "UNIT",
+                "start": {
+                    "x": 0,
+                    "y": 0
+                },
+                "end": {
+                    "x": 0,
+                    "y": 0
+                },
+                "angle": {
+                    "start": 0,
+                    "end": 0
+                },
+                "moveSpeed": 0,
+                "motion": {
+                    "type": "NONE",
+                    "enabled": false,
+                    "rotation": "NONE",
+                    "loopNormal": false
+                }
+            },
+            "effects": {
+                "baseAttackEffectCode": "",
+                "specialAttackEffectCode": "",
+                "skillEffectColor1": "black",
+                "skillEffectColor2": "black"
+            },
+            "sounds": {
+                "normal": {
+                    "preparation": "",
+                    "attack": "att_ryoko",
+                    "underAttack": "hit_ryoko"
+                },
+                "skill1": {
+                    "preparation": "",
+                    "attack": "",
+                    "underAttack": ""
+                },
+                "skill2": {
+                    "preparation": "",
+                    "attack": "",
+                    "underAttack": ""
+                }
+            }
+        },
+        "u92044-akira": {
+            "unitCode": "u92044-akira",
+            "guardianResourceCode": "",
+            "unitName": "AKIRA",
+            "grade": 8,
+            "resourceCode": "u92044-akira",
+            "useEnemySideResource": 0,
+            "render": {
+                "flightYn": 0,
+                "sizeRatio": 0.55,
+                "shadowCenter": {
+                    "x": 0,
+                    "y": 0
+                },
+                "faceCenter": {
+                    "x": 0.4,
+                    "y": 0.6
+                }
+            },
+            "movement": {
+                "movingSpeed": 110
+            },
+            "hitTiming": {
+                "attackDelay": 60,
+                "normalHitPointRate": 100.0,
+                "skill1HitPointRate": 100.0,
+                "skill2HitPointRate": 100.0
+            },
+            "bullet": {
+                "length": null,
+                "duration": null
+            },
+            "normal": {
+                "animationPart": "bul",
+                "attackType": "PUNCH",
+                "attackRange": 330,
+                "target": "UNIT",
+                "start": {
+                    "x": 0,
+                    "y": 0
+                },
+                "secondStart": {
+                    "x": 0,
+                    "y": 0
+                },
+                "end": {
+                    "x": 0,
+                    "y": 0
+                },
+                "angle": {
+                    "start": 0,
+                    "end": 0
+                },
+                "moveSpeed": 1,
+                "attackScope": 0,
+                "motion": {
+                    "type": "DIRECT",
+                    "enabled": false,
+                    "rotation": "BODY_ANIMATION",
+                    "loopNormal": false
+                }
+            },
+            "skill1": {
+                "animationPart": "bul2",
+                "skillCode": "csk1110",
+                "attackType": "NONE",
+                "target": "UNIT",
+                "start": {
+                    "x": 0,
+                    "y": 0
+                },
+                "end": {
+                    "x": 0,
+                    "y": 0
+                },
+                "angle": {
+                    "start": 0,
+                    "end": 0
+                },
+                "moveSpeed": 0,
+                "motion": {
+                    "type": "NONE",
+                    "enabled": false,
+                    "rotation": "NONE",
+                    "loopNormal": false
+                }
+            },
+            "skill2": {
+                "animationPart": "bul3",
+                "skillCode": "",
+                "attackType": "PUNCH",
+                "target": "UNIT",
+                "start": {
+                    "x": 0,
+                    "y": 0
+                },
+                "end": {
+                    "x": 0,
+                    "y": 0
+                },
+                "angle": {
+                    "start": 0,
+                    "end": 0
+                },
+                "moveSpeed": 0,
+                "motion": {
+                    "type": "DIRECT",
+                    "enabled": false,
+                    "rotation": "BODY_ANIMATION",
+                    "loopNormal": false
+                }
+            },
+            "effects": {
+                "baseAttackEffectCode": "",
+                "specialAttackEffectCode": "",
+                "skillEffectColor1": "black",
+                "skillEffectColor2": "black"
+            },
+            "sounds": {
+                "normal": {
+                    "preparation": "attrd_akira",
+                    "attack": "att_akira",
+                    "underAttack": "hit_akira"
+                },
+                "skill1": {
+                    "preparation": "",
+                    "attack": "",
+                    "underAttack": ""
+                },
+                "skill2": {
+                    "preparation": "",
+                    "attack": "",
+                    "underAttack": ""
+                }
+            }
+        },
+        "u92052-ralph": {
+            "unitCode": "u92052-ralph",
+            "guardianResourceCode": "",
+            "unitName": "RALPH",
+            "grade": 8,
+            "resourceCode": "u92052-ralph",
+            "useEnemySideResource": 0,
+            "render": {
+                "flightYn": 0,
+                "sizeRatio": 0.9,
+                "shadowCenter": {
+                    "x": 0,
+                    "y": 0
+                },
+                "faceCenter": {
+                    "x": 0.4,
+                    "y": 0.6
+                }
+            },
+            "movement": {
+                "movingSpeed": 110
+            },
+            "hitTiming": {
+                "attackDelay": 100,
+                "normalHitPointRate": 100.0,
+                "skill1HitPointRate": 100.0,
+                "skill2HitPointRate": 100.0
+            },
+            "bullet": {
+                "length": null,
+                "duration": null
+            },
+            "normal": {
+                "animationPart": "bul",
+                "attackType": "PUNCH",
+                "attackRange": 100,
+                "target": "UNIT",
+                "start": {
+                    "x": 0,
+                    "y": 0
+                },
+                "secondStart": {
+                    "x": 0,
+                    "y": 0
+                },
+                "end": {
+                    "x": 0,
+                    "y": 0
+                },
+                "angle": {
+                    "start": 0,
+                    "end": 0
+                },
+                "moveSpeed": 1,
+                "attackScope": 0,
+                "motion": {
+                    "type": "DIRECT",
+                    "enabled": false,
+                    "rotation": "BODY_ANIMATION",
+                    "loopNormal": false
+                }
+            },
+            "skill1": {
+                "animationPart": "bul2",
+                "skillCode": "csk1112",
+                "attackType": "NONE",
+                "target": "UNIT",
+                "start": {
+                    "x": 0,
+                    "y": 0
+                },
+                "end": {
+                    "x": 0,
+                    "y": 0
+                },
+                "angle": {
+                    "start": 0,
+                    "end": 0
+                },
+                "moveSpeed": 0,
+                "motion": {
+                    "type": "NONE",
+                    "enabled": false,
+                    "rotation": "NONE",
+                    "loopNormal": false
+                }
+            },
+            "skill2": {
+                "animationPart": "bul3",
+                "skillCode": "",
+                "attackType": "NONE",
+                "target": "UNIT",
+                "start": {
+                    "x": 0,
+                    "y": 0
+                },
+                "end": {
+                    "x": 0,
+                    "y": 0
+                },
+                "angle": {
+                    "start": 0,
+                    "end": 0
+                },
+                "moveSpeed": 0,
+                "motion": {
+                    "type": "NONE",
+                    "enabled": false,
+                    "rotation": "NONE",
+                    "loopNormal": false
+                }
+            },
+            "effects": {
+                "baseAttackEffectCode": "",
+                "specialAttackEffectCode": "",
+                "skillEffectColor1": "black",
+                "skillEffectColor2": null
+            },
+            "sounds": {
+                "normal": {
+                    "preparation": "",
+                    "attack": "att_who_a",
+                    "underAttack": "hit_body_punch"
+                },
+                "skill1": {
+                    "preparation": "",
+                    "attack": "",
+                    "underAttack": ""
+                },
+                "skill2": {
+                    "preparation": "",
+                    "attack": "",
+                    "underAttack": ""
+                }
+            }
+        },
+        "u92053-guru": {
+            "unitCode": "u92053-guru",
+            "guardianResourceCode": "",
+            "unitName": "GURU",
+            "grade": 8,
+            "resourceCode": "u92053-guru",
+            "useEnemySideResource": 0,
+            "render": {
+                "flightYn": 0,
+                "sizeRatio": 0.8,
+                "shadowCenter": {
+                    "x": 0,
+                    "y": 0
+                },
+                "faceCenter": {
+                    "x": 0.4,
+                    "y": 0.6
+                }
+            },
+            "movement": {
+                "movingSpeed": 22
+            },
+            "hitTiming": {
+                "attackDelay": 231,
+                "normalHitPointRate": 100.0,
+                "skill1HitPointRate": 100.0,
+                "skill2HitPointRate": 100.0
+            },
+            "bullet": {
+                "length": null,
+                "duration": null
+            },
+            "normal": {
+                "animationPart": "bul",
+                "attackType": "PUNCH",
+                "attackRange": 149,
+                "target": "UNIT",
+                "start": {
+                    "x": 0,
+                    "y": 0
+                },
+                "secondStart": {
+                    "x": 0,
+                    "y": 0
+                },
+                "end": {
+                    "x": 0,
+                    "y": 0
+                },
+                "angle": {
+                    "start": 0,
+                    "end": 0
+                },
+                "moveSpeed": 30,
+                "attackScope": 112,
+                "motion": {
+                    "type": "DIRECT",
+                    "enabled": false,
+                    "rotation": "BODY_ANIMATION",
+                    "loopNormal": false
+                }
+            },
+            "skill1": {
+                "animationPart": "bul2",
+                "skillCode": "csk1017",
+                "attackType": "WEAPONC",
+                "target": "UNIT",
+                "start": {
+                    "x": 138,
+                    "y": 128
+                },
+                "end": {
+                    "x": 0,
+                    "y": 0
+                },
+                "angle": {
+                    "start": -20,
+                    "end": 0
+                },
+                "moveSpeed": 30,
+                "motion": {
+                    "type": "CURVE",
+                    "enabled": true,
+                    "rotation": "ANGLE_LERP",
+                    "loopNormal": true
+                }
+            },
+            "skill2": {
+                "animationPart": "bul3",
+                "skillCode": "",
+                "attackType": "NONE",
+                "target": "UNIT",
+                "start": {
+                    "x": 0,
+                    "y": 0
+                },
+                "end": {
+                    "x": 0,
+                    "y": 0
+                },
+                "angle": {
+                    "start": 0,
+                    "end": 0
+                },
+                "moveSpeed": 0,
+                "motion": {
+                    "type": "NONE",
+                    "enabled": false,
+                    "rotation": "NONE",
+                    "loopNormal": false
+                }
+            },
+            "effects": {
+                "baseAttackEffectCode": "",
+                "specialAttackEffectCode": "",
+                "skillEffectColor1": "black",
+                "skillEffectColor2": null
+            },
+            "sounds": {
+                "normal": {
+                    "preparation": "",
+                    "attack": "att_who_b",
+                    "underAttack": "hit_body_punch"
+                },
+                "skill1": {
+                    "preparation": "",
+                    "attack": "",
+                    "underAttack": ""
+                },
+                "skill2": {
+                    "preparation": "",
+                    "attack": "",
+                    "underAttack": ""
+                }
+            }
+        },
+        "u92054-judy": {
+            "unitCode": "u92054-judy",
+            "guardianResourceCode": "",
+            "unitName": "JUDY",
+            "grade": 8,
+            "resourceCode": "u92054-judy",
+            "useEnemySideResource": 0,
+            "render": {
+                "flightYn": 0,
+                "sizeRatio": 0.9,
+                "shadowCenter": {
+                    "x": 0,
+                    "y": 0
+                },
+                "faceCenter": {
+                    "x": 0.4,
+                    "y": 0.6
+                }
+            },
+            "movement": {
+                "movingSpeed": 90
+            },
+            "hitTiming": {
+                "attackDelay": 90,
+                "normalHitPointRate": 100.0,
+                "skill1HitPointRate": 100.0,
+                "skill2HitPointRate": 100.0
+            },
+            "bullet": {
+                "length": null,
+                "duration": null
+            },
+            "normal": {
+                "animationPart": "bul",
+                "attackType": "WEAPONC",
+                "attackRange": 400,
+                "target": "UNIT",
+                "start": {
+                    "x": 74,
+                    "y": 160
+                },
+                "secondStart": {
+                    "x": 0,
+                    "y": 0
+                },
+                "end": {
+                    "x": 0,
+                    "y": 0
+                },
+                "angle": {
+                    "start": 0,
+                    "end": 0
+                },
+                "moveSpeed": 30,
+                "attackScope": 0,
+                "motion": {
+                    "type": "CURVE",
+                    "enabled": true,
+                    "rotation": "ANGLE_LERP",
+                    "loopNormal": true
+                }
+            },
+            "skill1": {
+                "animationPart": "bul2",
+                "skillCode": "csk2000",
+                "attackType": "WEAPONC",
+                "target": "UNIT",
+                "start": {
+                    "x": 74,
+                    "y": 160
+                },
+                "end": {
+                    "x": 0,
+                    "y": 0
+                },
+                "angle": {
+                    "start": 0,
+                    "end": 0
+                },
+                "moveSpeed": 30,
+                "motion": {
+                    "type": "CURVE",
+                    "enabled": true,
+                    "rotation": "ANGLE_LERP",
+                    "loopNormal": true
+                }
+            },
+            "skill2": {
+                "animationPart": "bul3",
+                "skillCode": "",
+                "attackType": "NONE",
+                "target": "UNIT",
+                "start": {
+                    "x": 0,
+                    "y": 0
+                },
+                "end": {
+                    "x": 0,
+                    "y": 0
+                },
+                "angle": {
+                    "start": 0,
+                    "end": 0
+                },
+                "moveSpeed": 0,
+                "motion": {
+                    "type": "NONE",
+                    "enabled": false,
+                    "rotation": "NONE",
+                    "loopNormal": false
+                }
+            },
+            "effects": {
+                "baseAttackEffectCode": "",
+                "specialAttackEffectCode": "",
+                "skillEffectColor1": "black",
+                "skillEffectColor2": null
+            },
+            "sounds": {
+                "normal": {
+                    "preparation": "attrd_judy",
+                    "attack": "att_who_a",
+                    "underAttack": "hit_weap_bomb_ex"
+                },
+                "skill1": {
+                    "preparation": "",
+                    "attack": "",
+                    "underAttack": ""
+                },
+                "skill2": {
+                    "preparation": "",
+                    "attack": "",
+                    "underAttack": ""
+                }
+            }
+        },
+        "u92055-eugene": {
+            "unitCode": "u92055-eugene",
+            "guardianResourceCode": "",
+            "unitName": "EUGENE",
+            "grade": 5,
+            "resourceCode": "u92055-eugene",
+            "useEnemySideResource": 0,
+            "render": {
+                "flightYn": 0,
+                "sizeRatio": 0.53,
+                "shadowCenter": {
+                    "x": 0,
+                    "y": 0
+                },
+                "faceCenter": {
+                    "x": 0.4,
+                    "y": 0.6
+                }
+            },
+            "movement": {
+                "movingSpeed": 28
+            },
+            "hitTiming": {
+                "attackDelay": 114,
+                "normalHitPointRate": 100.0,
+                "skill1HitPointRate": 100.0,
+                "skill2HitPointRate": 100.0
+            },
+            "bullet": {
+                "length": null,
+                "duration": null
+            },
+            "normal": {
+                "animationPart": "bul",
+                "attackType": "PUNCH",
+                "attackRange": 138,
+                "target": "UNIT",
+                "start": {
+                    "x": 0,
+                    "y": 0
+                },
+                "secondStart": {
+                    "x": 0,
+                    "y": 0
+                },
+                "end": {
+                    "x": 0,
+                    "y": 0
+                },
+                "angle": {
+                    "start": 0,
+                    "end": 0
+                },
+                "moveSpeed": 1,
+                "attackScope": 102,
+                "motion": {
+                    "type": "DIRECT",
+                    "enabled": false,
+                    "rotation": "BODY_ANIMATION",
+                    "loopNormal": false
+                }
+            },
+            "skill1": {
+                "animationPart": "bul2",
+                "skillCode": "csk1015",
+                "attackType": "PUNCH",
+                "target": "UNIT",
+                "start": {
+                    "x": 0,
+                    "y": 0
+                },
+                "end": {
+                    "x": 0,
+                    "y": 0
+                },
+                "angle": {
+                    "start": 0,
+                    "end": 0
+                },
+                "moveSpeed": 0,
+                "motion": {
+                    "type": "DIRECT",
+                    "enabled": false,
+                    "rotation": "BODY_ANIMATION",
+                    "loopNormal": false
+                }
+            },
+            "skill2": {
+                "animationPart": "bul3",
+                "skillCode": "",
+                "attackType": "PUNCH",
+                "target": "UNIT",
+                "start": {
+                    "x": 0,
+                    "y": 0
+                },
+                "end": {
+                    "x": 0,
+                    "y": 0
+                },
+                "angle": {
+                    "start": 0,
+                    "end": 0
+                },
+                "moveSpeed": 0,
+                "motion": {
+                    "type": "DIRECT",
+                    "enabled": false,
+                    "rotation": "BODY_ANIMATION",
+                    "loopNormal": false
+                }
+            },
+            "effects": {
+                "baseAttackEffectCode": "",
+                "specialAttackEffectCode": "",
+                "skillEffectColor1": "black",
+                "skillEffectColor2": "black"
+            },
+            "sounds": {
+                "normal": {
+                    "preparation": "attrd_eugene",
+                    "attack": "att_who_a",
+                    "underAttack": "hit_eugene"
+                },
+                "skill1": {
+                    "preparation": "",
+                    "attack": "",
+                    "underAttack": ""
+                },
+                "skill2": {
+                    "preparation": "",
+                    "attack": "",
+                    "underAttack": ""
+                }
+            }
+        },
+        "u92056-tunga": {
+            "unitCode": "u92056-tunga",
+            "guardianResourceCode": "",
+            "unitName": "TUNGA",
+            "grade": 8,
+            "resourceCode": "u92056-tunga",
+            "useEnemySideResource": 0,
+            "render": {
+                "flightYn": 0,
+                "sizeRatio": 0.8,
+                "shadowCenter": {
+                    "x": 0,
+                    "y": 0
+                },
+                "faceCenter": {
+                    "x": 0.4,
+                    "y": 0.6
+                }
+            },
+            "movement": {
+                "movingSpeed": 23
+            },
+            "hitTiming": {
+                "attackDelay": 162,
+                "normalHitPointRate": 100.0,
+                "skill1HitPointRate": 100.0,
+                "skill2HitPointRate": 100.0
+            },
+            "bullet": {
+                "length": null,
+                "duration": null
+            },
+            "normal": {
+                "animationPart": "bul",
+                "attackType": "PUNCH",
+                "attackRange": 105,
+                "target": "UNIT",
+                "start": {
+                    "x": 0,
+                    "y": 0
+                },
+                "secondStart": {
+                    "x": 0,
+                    "y": 0
+                },
+                "end": {
+                    "x": 0,
+                    "y": 0
+                },
+                "angle": {
+                    "start": 0,
+                    "end": 0
+                },
+                "moveSpeed": 20,
+                "attackScope": 0,
+                "motion": {
+                    "type": "DIRECT",
+                    "enabled": false,
+                    "rotation": "BODY_ANIMATION",
+                    "loopNormal": false
+                }
+            },
+            "skill1": {
+                "animationPart": "bul2",
+                "skillCode": "csk1110",
+                "attackType": "NONE",
+                "target": "UNIT",
+                "start": {
+                    "x": 0,
+                    "y": 0
+                },
+                "end": {
+                    "x": 0,
+                    "y": 0
+                },
+                "angle": {
+                    "start": 0,
+                    "end": 0
+                },
+                "moveSpeed": 0,
+                "motion": {
+                    "type": "NONE",
+                    "enabled": false,
+                    "rotation": "NONE",
+                    "loopNormal": false
+                }
+            },
+            "skill2": {
+                "animationPart": "bul3",
+                "skillCode": "",
+                "attackType": "NONE",
+                "target": "UNIT",
+                "start": {
+                    "x": 0,
+                    "y": 0
+                },
+                "end": {
+                    "x": 0,
+                    "y": 0
+                },
+                "angle": {
+                    "start": 0,
+                    "end": 0
+                },
+                "moveSpeed": 0,
+                "motion": {
+                    "type": "NONE",
+                    "enabled": false,
+                    "rotation": "NONE",
+                    "loopNormal": false
+                }
+            },
+            "effects": {
+                "baseAttackEffectCode": "",
+                "specialAttackEffectCode": "",
+                "skillEffectColor1": "black",
+                "skillEffectColor2": null
+            },
+            "sounds": {
+                "normal": {
+                    "preparation": "",
+                    "attack": "att_who_a",
+                    "underAttack": "hit_body_punch"
+                },
+                "skill1": {
+                    "preparation": "",
+                    "attack": "",
+                    "underAttack": ""
+                },
+                "skill2": {
+                    "preparation": "",
+                    "attack": "",
+                    "underAttack": ""
+                }
+            }
+        },
+        "u92057-koichi": {
+            "unitCode": "u92057-koichi",
+            "guardianResourceCode": "",
+            "unitName": "KOICHI",
+            "grade": 8,
+            "resourceCode": "u92057-koichi",
+            "useEnemySideResource": 0,
+            "render": {
+                "flightYn": 0,
+                "sizeRatio": 0.7,
+                "shadowCenter": {
+                    "x": 0,
+                    "y": 0
+                },
+                "faceCenter": {
+                    "x": 0.4,
+                    "y": 0.6
+                }
+            },
+            "movement": {
+                "movingSpeed": 85
+            },
+            "hitTiming": {
+                "attackDelay": 50,
+                "normalHitPointRate": 100.0,
+                "skill1HitPointRate": 100.0,
+                "skill2HitPointRate": 100.0
+            },
+            "bullet": {
+                "length": null,
+                "duration": null
+            },
+            "normal": {
+                "animationPart": "bul",
+                "attackType": "PUNCH",
+                "attackRange": 60,
+                "target": "UNIT",
+                "start": {
+                    "x": 0,
+                    "y": 0
+                },
+                "secondStart": {
+                    "x": 0,
+                    "y": 0
+                },
+                "end": {
+                    "x": 0,
+                    "y": 0
+                },
+                "angle": {
+                    "start": 0,
+                    "end": 0
+                },
+                "moveSpeed": 1,
+                "attackScope": 0,
+                "motion": {
+                    "type": "DIRECT",
+                    "enabled": false,
+                    "rotation": "BODY_ANIMATION",
+                    "loopNormal": false
+                }
+            },
+            "skill1": {
+                "animationPart": "bul2",
+                "skillCode": "csk1000",
+                "attackType": "PUNCH",
+                "target": "UNIT",
+                "start": {
+                    "x": 0,
+                    "y": 0
+                },
+                "end": {
+                    "x": 0,
+                    "y": 0
+                },
+                "angle": {
+                    "start": 0,
+                    "end": 0
+                },
+                "moveSpeed": 0,
+                "motion": {
+                    "type": "DIRECT",
+                    "enabled": false,
+                    "rotation": "BODY_ANIMATION",
+                    "loopNormal": false
+                }
+            },
+            "skill2": {
+                "animationPart": "bul3",
+                "skillCode": "",
+                "attackType": "PUNCH",
+                "target": "UNIT",
+                "start": {
+                    "x": 0,
+                    "y": 0
+                },
+                "end": {
+                    "x": 0,
+                    "y": 0
+                },
+                "angle": {
+                    "start": 0,
+                    "end": 0
+                },
+                "moveSpeed": 0,
+                "motion": {
+                    "type": "DIRECT",
+                    "enabled": false,
+                    "rotation": "BODY_ANIMATION",
+                    "loopNormal": false
+                }
+            },
+            "effects": {
+                "baseAttackEffectCode": "",
+                "specialAttackEffectCode": "",
+                "skillEffectColor1": "black",
+                "skillEffectColor2": "black"
+            },
+            "sounds": {
+                "normal": {
+                    "preparation": "",
+                    "attack": "att_who_a",
+                    "underAttack": "hit_body_punch"
+                },
+                "skill1": {
+                    "preparation": "",
+                    "attack": "",
+                    "underAttack": ""
+                },
+                "skill2": {
+                    "preparation": "",
+                    "attack": "",
+                    "underAttack": ""
+                }
+            }
+        },
+        "u92058-hanabi": {
+            "unitCode": "u92058-hanabi",
+            "guardianResourceCode": "",
+            "unitName": "HANABI",
+            "grade": 8,
+            "resourceCode": "u92058-hanabi",
+            "useEnemySideResource": 0,
+            "render": {
+                "flightYn": 0,
+                "sizeRatio": 0.7,
+                "shadowCenter": {
+                    "x": 0,
+                    "y": 0
+                },
+                "faceCenter": {
+                    "x": 0.4,
+                    "y": 0.6
+                }
+            },
+            "movement": {
+                "movingSpeed": 110
+            },
+            "hitTiming": {
+                "attackDelay": 65,
+                "normalHitPointRate": 100.0,
+                "skill1HitPointRate": 100.0,
+                "skill2HitPointRate": 100.0
+            },
+            "bullet": {
+                "length": null,
+                "duration": null
+            },
+            "normal": {
+                "animationPart": "bul",
+                "attackType": "PUNCH",
+                "attackRange": 145,
+                "target": "UNIT",
+                "start": {
+                    "x": 0,
+                    "y": 0
+                },
+                "secondStart": {
+                    "x": 0,
+                    "y": 0
+                },
+                "end": {
+                    "x": 0,
+                    "y": 0
+                },
+                "angle": {
+                    "start": 0,
+                    "end": 0
+                },
+                "moveSpeed": 1,
+                "attackScope": 0,
+                "motion": {
+                    "type": "DIRECT",
+                    "enabled": false,
+                    "rotation": "BODY_ANIMATION",
+                    "loopNormal": false
+                }
+            },
+            "skill1": {
+                "animationPart": "bul2",
+                "skillCode": "csk1023",
+                "attackType": "PUNCH",
+                "target": "UNIT",
+                "start": {
+                    "x": 0,
+                    "y": 0
+                },
+                "end": {
+                    "x": 0,
+                    "y": 0
+                },
+                "angle": {
+                    "start": 0,
+                    "end": 0
+                },
+                "moveSpeed": 0,
+                "motion": {
+                    "type": "DIRECT",
+                    "enabled": false,
+                    "rotation": "BODY_ANIMATION",
+                    "loopNormal": false
+                }
+            },
+            "skill2": {
+                "animationPart": "bul3",
+                "skillCode": "",
+                "attackType": "PUNCH",
+                "target": "UNIT",
+                "start": {
+                    "x": 0,
+                    "y": 0
+                },
+                "end": {
+                    "x": 0,
+                    "y": 0
+                },
+                "angle": {
+                    "start": 0,
+                    "end": 0
+                },
+                "moveSpeed": 0,
+                "motion": {
+                    "type": "DIRECT",
+                    "enabled": false,
+                    "rotation": "BODY_ANIMATION",
+                    "loopNormal": false
+                }
+            },
+            "effects": {
+                "baseAttackEffectCode": "",
+                "specialAttackEffectCode": "",
+                "skillEffectColor1": "black",
+                "skillEffectColor2": "black"
+            },
+            "sounds": {
+                "normal": {
+                    "preparation": "attrd_hanabi",
+                    "attack": "att_hanabi",
+                    "underAttack": "hit_weap_bomb_fire"
                 },
                 "skill1": {
                     "preparation": "",
