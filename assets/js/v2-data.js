@@ -508,8 +508,10 @@
   async function artifacts() {
     return Object.fromEntries((await data("labyrinth-artifacts")).artifacts.map(x=>{
       const withoutGrade=value=>value.replace(/^\s*\[[ABC]\]\s*/,"");
-      const name=withoutGrade(render(x.nameKey));
-      pair(name,withoutGrade(render(x.nameKey,locale)),2);
+      let name=withoutGrade(render(x.nameKey));
+      // The name is the row key, so untranslated artifacts need distinct ones.
+      if(name===MISSING_TRANSLATION)name+=" ("+x.artifactCode+")";
+      else pair(name,withoutGrade(render(x.nameKey,locale)),2);
       const scoreLabel=target=>target==="ALL" ? text("UI:site.labyrinth.allTargets") : types[target] || (elements[target] ? elements[target]+"屬性" : target);
       return [name+"["+x.grade+"]",{
         "分類":x.effect.direction==="INCREASE"?"增益":"減益","效果":text({templateKey:x.effect.effectKey,args:x.effect.effectArgs}),

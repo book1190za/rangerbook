@@ -35,6 +35,8 @@ const code='u99999';
   });
   edit('stages/hard',d=>{const waves=d.stages[0].spawnWaves;
     waves[0].when={kind:'UNKNOWN',code:'NEW_A',value:5};waves[1].when={kind:'UNKNOWN',code:'NEW_B',value:null};});
+  edit('labyrinth-artifacts',d=>{for(const id of ['new_a','new_b'])
+    d.artifacts.push({...clone(d.artifacts[0]),artifactCode:id,nameKey:'LABYRINTH:'+id+'_nm'});});
   edit('stages/labyrinth',d=>d.stages.push({...clone(d.stages[0]),stageId:'labyrinth-new',mapId:'event',tileCode:'event_0101'}));
 
   fs.cpSync(path.join(source,'scripts'),path.join(root,'scripts'),{recursive:true});
@@ -61,6 +63,8 @@ const code='u99999';
     assert.equal(views['能力.json'].aab999_new['名稱'],'undefined');
     assert.match(views['能力.json'].aab999_new['觸發效果']['效果'],/undefined/);
     assert.equal(views['裝備資料庫.json'].find(g=>g.id==='new_gear')['裝備名稱'],'undefined');
+    const artifacts=Object.keys(views['迷宮遺物.json']).filter(k=>k.startsWith('undefined'));
+    assert.deepEqual(artifacts,['undefined (new_a)[C]','undefined (new_b)[C]']);
     const waves=Object.keys(Object.values(views['困難關卡生產線.json'])[0]['敵人生產線']);
     assert.ok(waves.includes('undefined (NEW_A 5)') && waves.includes('undefined (NEW_B)'));
   }
