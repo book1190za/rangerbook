@@ -3796,23 +3796,23 @@
   {
     "key": "UI:analysis.similarity.rating.legend.2",
     "zh_TW": "LINE Rangers官方感謝您！",
-    "en": "LINE Rangers thanks you!",
-    "th": "ทีมงาน LINE Rangers ขอขอบคุณ!",
+    "en": "LINE Rangers thanks you for your service!",
+    "th": "ทีมงาน LINE Rangers ขอกราบขอบพระคุณ!",
     "jp": "LINE レンジャー公式より感謝を込めて！"
   },
   {
     "key": "UI:analysis.similarity.rating.legend.3",
     "zh_TW": "謝謝課長爸爸讓我們有遊戲玩！",
-    "en": "Thank you, big spender, for keeping the game alive!",
+    "en": "Thank you, whales, for keeping the servers on!",
     "th": "ขอบคุณป๋าสายเปย์ที่ทำให้พวกเรามีเกมเล่น!",
     "jp": "廃課金様のおかげで今日も遊べます！"
   },
   {
     "key": "UI:analysis.similarity.rating.legend.4",
     "zh_TW": "你是光，你是電，你是唯一的神話",
-    "en": "You are the light, the lightning, the one and only legend",
-    "th": "คุณคือแสง คุณคือสายฟ้า คุณคือตำนานหนึ่งเดียว",
-    "jp": "あなたは光、あなたは稲妻、唯一の神話"
+    "en": "You are the chosen one!",
+    "th": "ตัวตึงของจริง!",
+    "jp": "あなたが神か"
   },
   {
     "key": "UI:analysis.similarity.rating.legend.5",
@@ -3823,101 +3823,101 @@
   },
   {
     "key": "UI:analysis.similarity.rating.master.1",
-    "zh_TW": "前往巔峰的淺力股！",
-    "en": "A rising star on the way to the top!",
-    "th": "ดาวรุ่งที่กำลังมุ่งสู่จุดสูงสุด!",
-    "jp": "頂点へ向かう期待の星！"
+    "zh_TW": "前往巔峰的潛力股！",
+    "en": "Stonks! Straight to the top!",
+    "th": "ดาวรุ่งพุ่งแรง!",
+    "jp": "伸びしろしかない！"
   },
   {
     "key": "UI:analysis.similarity.rating.master.2",
     "zh_TW": "應該不太喜歡101這個數字",
-    "en": "You probably dislike the number 101",
-    "th": "คงไม่ค่อยชอบเลข 101 สินะ",
-    "jp": "101という数字、あまり好きじゃないですよね"
+    "en": "101? We don't talk about that number",
+    "th": "เลข 101 เหรอ? อย่าพูดถึงมันเลย",
+    "jp": "101という数字、見たくもないですよね"
   },
   {
     "key": "UI:analysis.similarity.rating.master.3",
     "zh_TW": "結算前請記得顧一下PvP！",
-    "en": "Keep an eye on PvP before the settlement!",
-    "th": "อย่าลืมดูแล PvP ก่อนสรุปผลนะ!",
-    "jp": "集計前はPvPのチェックを忘れずに！"
+    "en": "The settlement is coming. Check your PvP!",
+    "th": "ใกล้สรุปผลแล้ว อย่าลืมดูแล PvP นะ!",
+    "jp": "集計前だよ！PvPやった？歯みがいた？"
   },
   {
     "key": "UI:analysis.similarity.rating.master.4",
     "zh_TW": "你想成為光、電還是神話嗎？",
-    "en": "Do you want to be the light, the lightning or the legend?",
-    "th": "อยากเป็นแสง สายฟ้า หรือตำนานล่ะ?",
-    "jp": "光、稲妻、それとも神話になりたいですか？"
+    "en": "One does not simply walk into Legend",
+    "th": "พร้อมจะเป็นตำนานหรือยัง?",
+    "jp": "神になる準備はいいですか？"
   },
   {
     "key": "UI:analysis.similarity.rating.rangers.1",
     "zh_TW": "你該考慮抽幾隻Rangers來換新了",
-    "en": "Time to draw some new Rangers",
-    "th": "ได้เวลาสุ่ม Ranger ใหม่มาเปลี่ยนแล้ว",
-    "jp": "そろそろ新しいレンジャーを引いて入れ替えましょう"
+    "en": "Your Rangers called. They want to retire",
+    "th": "Ranger ของคุณใกล้เกษียณแล้วนะ",
+    "jp": "そのレンジャー、そろそろ定年では？"
   },
   {
     "key": "UI:analysis.similarity.rating.rangers.2",
     "zh_TW": "有沒有考慮找超級李奧納德好好聊聊？",
-    "en": "Have you thought about a good talk with Super Leonard?",
-    "th": "ลองไปคุยกับซูเปอร์ลีโอนาร์ดดูไหม?",
-    "jp": "スーパーレナードとじっくり話してみては？"
+    "en": "Have you tried talking to Super Leonard?",
+    "th": "ลองไปเปิดใจคุยกับซูเปอร์ลีโอนาร์ดดูไหม?",
+    "jp": "そうだ、スーパーレナードに相談しよう"
   },
   {
     "key": "UI:analysis.similarity.rating.rangers.3",
     "zh_TW": "我阿公有看過你的Rangers欸！",
-    "en": "My grandpa remembers your Rangers!",
-    "th": "คุณปู่ของฉันเคยเห็น Ranger ของคุณด้วยนะ!",
-    "jp": "うちのおじいちゃんが、あなたのレンジャーを見たことあるって！"
+    "en": "My grandpa used to have those Rangers!",
+    "th": "คุณปู่ของฉันก็เคยใช้ Ranger พวกนี้!",
+    "jp": "うちのおじいちゃんも、そのレンジャー使ってた！"
   },
   {
     "key": "UI:analysis.similarity.rating.gear.1",
     "zh_TW": "存個鑽石抽裝備？",
-    "en": "How about saving diamonds for equipment?",
+    "en": "Shut up and take my diamonds! (For equipment)",
     "th": "เก็บเพชรไว้สุ่มอุปกรณ์ดีไหม?",
-    "jp": "ダイヤを貯めて装備を引きませんか？"
+    "jp": "ダイヤを貯めて装備ガチャ、いっとく？"
   },
   {
     "key": "UI:analysis.similarity.rating.gear.2",
     "zh_TW": "你的配裝還好嗎？",
-    "en": "Is your equipment doing okay?",
-    "th": "อุปกรณ์ของคุณโอเคไหม?",
-    "jp": "その装備、大丈夫ですか？"
+    "en": "This is fine. (Your equipment is not)",
+    "th": "อุปกรณ์ยังไหวอยู่ไหม? ไหวก็บอกไหว",
+    "jp": "そんな装備で大丈夫か？"
   },
   {
     "key": "UI:analysis.similarity.rating.gear.3",
     "zh_TW": "我知道你對Ranger很有愛，對吧？",
-    "en": "You really love your Rangers, right?",
-    "th": "รู้นะว่าคุณรัก Ranger มาก ใช่ไหมล่ะ?",
-    "jp": "レンジャー愛が強いんですよね？"
+    "en": "Running on the power of friendship, huh?",
+    "th": "ใช้ใจสู้แทนอุปกรณ์เหรอ?",
+    "jp": "愛さえあれば装備なんて関係ないよね！"
   },
   {
     "key": "UI:analysis.similarity.rating.above2.1",
     "zh_TW": "疑似外掛！",
-    "en": "Suspected cheating!",
+    "en": "Kinda sus... cheating?",
     "th": "สงสัยว่าใช้โปร!",
     "jp": "チート疑惑！"
   },
   {
     "key": "UI:analysis.similarity.rating.above2.2",
     "zh_TW": "留友看有大佬",
-    "en": "Friends, come and see: a pro is here",
-    "th": "เพื่อน ๆ มาดูเร็ว มีเทพอยู่ตรงนี้",
-    "jp": "みんな見て、大物がいる"
+    "en": "Everyone, look! A pro is here",
+    "th": "เทพซ่ามาจากไหนเนี่ย",
+    "jp": "つよつよプレイヤー、現る"
   },
   {
     "key": "UI:analysis.similarity.rating.above2.3",
     "zh_TW": "聽說你很勇？",
-    "en": "I hear you are pretty brave?",
-    "th": "ได้ยินว่าใจกล้ามากเหรอ?",
-    "jp": "なかなかの度胸だそうですね？"
+    "en": "Built different, huh?",
+    "th": "ใจมันได้!",
+    "jp": "お前のような初心者がいるか！"
   },
   {
     "key": "UI:analysis.similarity.rating.above2.4",
     "zh_TW": "我是秦始皇",
-    "en": "I am the First Emperor of Qin",
-    "th": "ข้าคือจิ๋นซีฮ่องเต้",
-    "jp": "私は秦の始皇帝である"
+    "en": "It's over 9000!",
+    "th": "ไม่ธรรมดานะเนี่ย",
+    "jp": "私の戦闘力は53万です"
   },
   {
     "key": "UI:analysis.similarity.rating.above1.1",
@@ -3929,16 +3929,16 @@
   {
     "key": "UI:analysis.similarity.rating.above1.2",
     "zh_TW": "唉唷，不錯嘛",
-    "en": "Oh, not bad",
-    "th": "โอ้โห ไม่เลวเลยนี่",
-    "jp": "おっ、やるじゃないですか"
+    "en": "Not bad, not bad",
+    "th": "ว้าว ไม่เบาเลยนะเนี่ย",
+    "jp": "おぬし、やるな"
   },
   {
     "key": "UI:analysis.similarity.rating.above1.3",
     "zh_TW": "你打得很勤勞了",
-    "en": "You have been working hard at it",
-    "th": "คุณขยันเล่นมากแล้ว",
-    "jp": "とても頑張って戦っていますね"
+    "en": "The grind is real",
+    "th": "สายขยันตัวจริง",
+    "jp": "努力の鬼！"
   },
   {
     "key": "UI:analysis.similarity.rating.match.1",
@@ -3950,72 +3950,72 @@
   {
     "key": "UI:analysis.similarity.rating.match.2",
     "zh_TW": "穩扎穩打！",
-    "en": "Slow and steady!",
-    "th": "ช้าแต่ชัวร์!",
-    "jp": "着実に前進中！"
+    "en": "Slow and steady wins the race!",
+    "th": "ช้า ๆ ได้พร้าเล่มงาม!",
+    "jp": "継続は力なり！"
   },
   {
     "key": "UI:analysis.similarity.rating.match.3",
     "zh_TW": "請繼續保持～",
-    "en": "Keep it up~",
-    "th": "รักษาระดับนี้ต่อไปนะ~",
+    "en": "Keep calm and carry on~",
+    "th": "ทำดีแล้ว ทำต่อไป~",
     "jp": "その調子でいきましょう～"
   },
   {
     "key": "UI:analysis.similarity.rating.below1.1",
     "zh_TW": "差一點而已！",
-    "en": "Just a little short!",
-    "th": "ขาดอีกนิดเดียวเอง!",
-    "jp": "あと少しだけ！"
+    "en": "So close, yet so far!",
+    "th": "อีกนิดเดียวเอง!",
+    "jp": "惜しい！あとちょっと！"
   },
   {
     "key": "UI:analysis.similarity.rating.below1.2",
     "zh_TW": "請記得開遊戲打一下PvP。",
-    "en": "Remember to open the game and play some PvP.",
-    "th": "อย่าลืมเปิดเกมมาเล่น PvP บ้างนะ",
-    "jp": "ゲームを開いてPvPも遊んでくださいね。"
+    "en": "PvP misses you. Open the game!",
+    "th": "PvP คิดถึงคุณนะ เปิดเกมหน่อย",
+    "jp": "PvP「最近来てくれないね…」"
   },
   {
     "key": "UI:analysis.similarity.rating.below2.1",
     "zh_TW": "前往退遊的路上？",
-    "en": "On your way to quitting?",
-    "th": "กำลังจะเลิกเล่นแล้วเหรอ?",
-    "jp": "引退への道を進んでいますか？"
+    "en": "Press F to pay respects",
+    "th": "ได้กลิ่นคนจะเลิกเล่น...",
+    "jp": "引退の足音が聞こえる…"
   },
   {
     "key": "UI:analysis.similarity.rating.below2.2",
     "zh_TW": "感覺有人在混喔？",
-    "en": "Is someone slacking off?",
-    "th": "เหมือนมีคนกำลังอู้นะ?",
-    "jp": "誰かさん、サボっていませんか？"
+    "en": "You had one job: PvP",
+    "th": "ใครอู้อยู่ ยกมือขึ้น!",
+    "jp": "誰かさん、サボってない？"
   },
   {
     "key": "UI:analysis.similarity.rating.below2.3",
     "zh_TW": "你對得起你的錢錢嗎！！",
-    "en": "Think of all the money you spent!!",
-    "th": "ไม่เสียดายเงินที่เติมไปเหรอ!!",
-    "jp": "つぎ込んだお金に顔向けできますか！！"
+    "en": "Your wallet is crying right now!!",
+    "th": "กระเป๋าตังค์ร้องไห้แล้ว!!",
+    "jp": "お財布が泣いているよ！！"
   },
   {
     "key": "UI:analysis.similarity.rating.below3.1",
     "zh_TW": "請輸入文本：",
-    "en": "Please enter text:",
-    "th": "กรุณาใส่ข้อความ:",
-    "jp": "テキストを入力してください："
+    "en": "Lorem ipsum",
+    "th": "ใส่ข้อความตรงนี้",
+    "jp": "ここにテキストを入力"
   },
   {
     "key": "UI:analysis.similarity.rating.below3.2",
     "zh_TW": "準退遊玩家",
-    "en": "About to quit the game",
-    "th": "ผู้เล่นที่ใกล้จะเลิกเล่น",
-    "jp": "引退間近のプレイヤー"
+    "en": "Achievement unlocked: Almost quit",
+    "th": "นับถอยหลังเลิกเล่น",
+    "jp": "引退まで秒読み"
   },
   {
     "key": "UI:analysis.similarity.rating.below3.3",
     "zh_TW": "蛋雕",
-    "en": "Into the bin it goes",
-    "th": "โยนทิ้งไปเลย",
-    "jp": "ポイっと"
+    "en": "Yeet",
+    "th": "ปลิวไปเลย",
+    "jp": "そっ閉じ"
   },
   {
     "key": "UI:analysis.similarity.league.settledBasis",
