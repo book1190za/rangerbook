@@ -107,7 +107,13 @@ def build(root=ROOT, only=None, workers=16):
     by_code = {row['rangerCode']: row for row in rangers}
     star_images = {}
     for name in {star_asset_name(by_code[code]) for code in codes}:
-        with Image.open(root / 'assets/star_layer' / name) as image:
+        path = root / 'assets/star_layer' / name
+        if not path.is_file():
+            # A new star grade must not block the release: publish these
+            # portraits without a badge until its image is added.
+            print('Missing star badge:', name, flush=True)
+            continue
+        with Image.open(path) as image:
             star_images[name] = image.convert('RGBA')
 
     def render(code):
@@ -118,7 +124,8 @@ def build(root=ROOT, only=None, workers=16):
         if not result.getbbox():
             raise ValueError('Empty portrait: ' + code)
         result.save(output / (code + '.png'))
-        add_star_layer(result, star_images[star_asset_name(by_code[code])]).save(output / 'stars' / (code + '.png'))
+        star = star_images.get(star_asset_name(by_code[code]))
+        (add_star_layer(result, star) if star else result).save(output / 'stars' / (code + '.png'))
         return code
 
     errors = []

@@ -8,6 +8,7 @@ on:
       - 'assets/pwa/service-worker.js'
       - 'scripts/build-*.mjs'
       - 'tests/fast-data.cjs'
+      - 'tests/v2-unknown-data.cjs'
       - 'tests/loading-performance.cjs'
       - 'tests/talent-adapter.cjs'
       - 'tests/ranger-multiselect.cjs'
@@ -45,7 +46,7 @@ jobs:
           node-version: '22'
       - run: node scripts/build-pwa.mjs
       - run: node tests/gear-detail-loading.cjs && node tests/gear-spec-upgrades.cjs
-      - run: node tests/fast-data.cjs && node tests/talent-adapter.cjs && node tests/pwa-contract.cjs && node tests/pwa-worker.cjs
+      - run: node tests/fast-data.cjs && node tests/v2-unknown-data.cjs && node tests/talent-adapter.cjs && node tests/pwa-contract.cjs && node tests/pwa-worker.cjs
       - run: npm install --no-save playwright && npx playwright install --with-deps chromium
       - run: node tests/loading-performance.cjs
       - run: node tests/ranger-multiselect.cjs

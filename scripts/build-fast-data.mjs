@@ -16,12 +16,16 @@ export async function buildFastData(root) {
   const byId=new Map(rangers.rangers.map(row=>[row.rangerCode,row]));
   // Portraits use the same native sprite anchor and scale as the game and
   // LRpvprank's poster. Keep this projection tied to each published V2 release.
-  await write('ranger-portraits',{schemaVersion:2,units:Object.fromEntries(rangers.rangers.map(row=>{
+  // One new unit without geometry must not hold back the whole release; its
+  // portrait falls back to the original resource image on the page.
+  await write('ranger-portraits',{schemaVersion:2,units:Object.fromEntries(rangers.rangers.flatMap(row=>{
     const visual=projectiles.units[row.rangerCode]?.visual;
     if(!visual?.faceCenter || !Number.isFinite(visual.faceCenter.x) ||
-       !Number.isFinite(visual.faceCenter.y) || !(visual.scale>0))
-      throw new Error('Missing native portrait geometry: '+row.rangerCode);
-    return [row.rangerCode,{faceCenter:visual.faceCenter,sizeRatio:visual.scale}];
+       !Number.isFinite(visual.faceCenter.y) || !(visual.scale>0)) {
+      console.warn('Missing native portrait geometry: '+row.rangerCode);
+      return [];
+    }
+    return [[row.rangerCode,{faceCenter:visual.faceCenter,sizeRatio:visual.scale}]];
   }))});
   const byAbility=new Map(abilities.abilities.map(row=>[row.abilityCode,row]));
   const byKey=new Map(official.map(row=>[row.key,row]));
@@ -53,7 +57,7 @@ export async function buildFastData(root) {
     const maps=new Map(), tiles=new Set();
     for(const row of maze.stages) {
       const tile=row.tileCode||row.tile;
-      if(!/^la\d+$/.test(row.mapId) || !tile.startsWith(row.mapId+'_'))throw Error('Unknown maze tile '+tile);
+      if(!/^la\d+$/.test(row.mapId) || !tile?.startsWith(row.mapId+'_')){console.warn('Unknown maze tile '+tile);continue;}
       tiles.add(tile);
       if(!maps.has(row.mapId))maps.set(row.mapId,[]);
       maps.get(row.mapId).push(row);
@@ -63,7 +67,8 @@ export async function buildFastData(root) {
   }
   const graph=new Map();
   for(const row of byId.values()) for(const target of row.evolutionTargets || []) {
-    if(!byId.has(target.rangerCode)) throw new Error('Unknown evolution target '+target.rangerCode);
+    // The game may announce an evolution before it ships the evolved unit.
+    if(!byId.has(target.rangerCode)) {console.warn('Unknown evolution target '+target.rangerCode);continue;}
     for(const [from,to] of [[row.rangerCode,target.rangerCode],[target.rangerCode,row.rangerCode]]) {
       if(!graph.has(from))graph.set(from,new Set());graph.get(from).add(to);
     }
