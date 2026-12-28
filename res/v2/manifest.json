@@ -14,31 +14,31 @@
         "stages/labyrinth": "raw/labyrinth_map, labyrinth_battle_stage, labyrinth_ai, labyrinth_prdn_line, unit and reinforcement; map-aware stage compiler",
         "others": "V2-owned private compatibility processors; raw API inputs"
     },
-    "sourceFingerprint": "8cc4302e2c8f2cbcfd212f38311ffc84907c80ec51c458be6f87e1da027adb50",
+    "sourceFingerprint": "f1ae8090e792b958b9a0d8004d581882482c7f5652b2e36923cbf39559a5fbe4",
     "status": "standalone_v2",
     "datasets": {
-        "rangers": 2348,
-        "equipment": 962,
+        "rangers": 2359,
+        "equipment": 966,
         "abilities": 210,
-        "ranger-index": 2348,
-        "equipment-name-index": 962,
+        "ranger-index": 2359,
+        "equipment-name-index": 966,
         "equipment-effects": 149,
         "labyrinth-artifacts": 86,
-        "projectiles": 3189,
+        "projectiles": 3228,
         "resources": 33,
         "enemies/hard": 130,
-        "enemies/extreme": 24,
-        "enemies/endless": 58,
+        "enemies/extreme": 51,
+        "enemies/endless": 59,
         "enemies/event": 12,
         "enemies/advent": 46,
         "enemies/labyrinth": 26,
         "stages/hard": 240,
-        "stages/extreme": 48,
-        "stages/endless": 330,
+        "stages/extreme": 96,
+        "stages/endless": 340,
         "stages/labyrinth": 1098,
         "stages/hard:spawnUnits": 6662,
-        "stages/extreme:spawnUnits": 1368,
-        "stages/endless:spawnUnits": 2564,
+        "stages/extreme:spawnUnits": 2736,
+        "stages/endless:spawnUnits": 2644,
         "stages/labyrinth:spawnUnits": 9475
     },
     "limitations": {
@@ -52,10 +52,10 @@
     },
     "languageCatalogs": {
         "official": {
-            "total": 17758,
-            "withEnglish": 16999,
-            "withThai": 16999,
-            "withJapanese": 16999
+            "total": 17867,
+            "withEnglish": 17072,
+            "withThai": 17072,
+            "withJapanese": 17072
         },
         "custom": {
             "total": 481,
@@ -71,12 +71,12 @@
         }
     },
     "translationAudit": {
-        "missingOfficialApiKeys": 750,
+        "missingOfficialApiKeys": 786,
         "unresolvedGeneratedTextKeys": 0,
         "userAuthoredCustomKeys": 481,
         "allPublicDisplayKeysArePresent": true,
         "allReferencedTranslationsComplete": false,
-        "referencedKeysWithMissingTranslations": 750,
+        "referencedKeysWithMissingTranslations": 786,
         "officialApiRowsMissingEnglish": 9
     },
     "languageFields": [

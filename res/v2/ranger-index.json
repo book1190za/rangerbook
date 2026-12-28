@@ -14162,6 +14162,94 @@
             "elementType": "TREE"
         },
         {
+            "rangerCode": "u1662e-brown",
+            "nameKey": "UNIT:u1662e-brown_nm",
+            "starGrade": 8,
+            "evolution": "NORMAL",
+            "roleType": "AGI",
+            "elementType": "WATER"
+        },
+        {
+            "rangerCode": "u1662h-brown",
+            "nameKey": "UNIT:u1662h-brown_nm",
+            "starGrade": 8,
+            "evolution": "HYPER",
+            "roleType": "AGI",
+            "elementType": "WATER"
+        },
+        {
+            "rangerCode": "u1662u-brown",
+            "nameKey": "UNIT:u1662u-brown_nm",
+            "starGrade": 8,
+            "evolution": "ULTRA",
+            "roleType": "AGI",
+            "elementType": "WATER"
+        },
+        {
+            "rangerCode": "u1663e-brown",
+            "nameKey": "UNIT:u1663e-brown_nm",
+            "starGrade": 9,
+            "evolution": "NORMAL",
+            "roleType": "AGI",
+            "elementType": "WATER"
+        },
+        {
+            "rangerCode": "u1664e-beans",
+            "nameKey": "UNIT:u1664e-beans_nm",
+            "starGrade": 8,
+            "evolution": "NORMAL",
+            "roleType": "INT",
+            "elementType": "WATER"
+        },
+        {
+            "rangerCode": "u1664h-beans",
+            "nameKey": "UNIT:u1664h-beans_nm",
+            "starGrade": 8,
+            "evolution": "HYPER",
+            "roleType": "INT",
+            "elementType": "WATER"
+        },
+        {
+            "rangerCode": "u1664u-beans",
+            "nameKey": "UNIT:u1664u-beans_nm",
+            "starGrade": 8,
+            "evolution": "ULTRA",
+            "roleType": "INT",
+            "elementType": "WATER"
+        },
+        {
+            "rangerCode": "u1665e-beans",
+            "nameKey": "UNIT:u1665e-beans_nm",
+            "starGrade": 9,
+            "evolution": "NORMAL",
+            "roleType": "INT",
+            "elementType": "WATER"
+        },
+        {
+            "rangerCode": "u1666e-sally",
+            "nameKey": "UNIT:u1666e-sally_nm",
+            "starGrade": 8,
+            "evolution": "NORMAL",
+            "roleType": "AGI",
+            "elementType": "LIGHT"
+        },
+        {
+            "rangerCode": "u1666h-sally",
+            "nameKey": "UNIT:u1666h-sally_nm",
+            "starGrade": 8,
+            "evolution": "HYPER",
+            "roleType": "AGI",
+            "elementType": "LIGHT"
+        },
+        {
+            "rangerCode": "u1667e-sally",
+            "nameKey": "UNIT:u1667e-sally_nm",
+            "starGrade": 9,
+            "evolution": "NORMAL",
+            "roleType": "AGI",
+            "elementType": "LIGHT"
+        },
+        {
             "rangerCode": "u166e-jessica",
             "nameKey": "UNIT:u166e-jessica_nm",
             "starGrade": 6,

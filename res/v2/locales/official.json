@@ -5474,6 +5474,27 @@
         "jp": "戦闘中に、スキルのクールタイムが1秒減少します。"
     },
     {
+        "key": "ABILITY:ab_tlt_1662_desc",
+        "zh_TW": "戰鬥中技能命中體力尚有70%以上的敵人時，將以高機率獲得以下效果。\n *僅限該技能，額外提升範圍傷害500%",
+        "en": "In battle, has a high chance of the following effect being applied when Skills hit enemies that have over 70% HP\n * Has a Area Damage increasing by an additional +500% for the corresponding Skill only",
+        "th": "ระหว่างการต่อสู้มีโอกาสสูงที่จะเกิดผลลัพธ์ดังต่อไปนี้เมื่อทักษะโดนศัตรูที่มีพลังชีวิตมากกว่า 70%\n *จะเพิ่มความเสียหายในพื้นที่ให้เฉพาะทักษะที่เข้าข่ายอีก +500%",
+        "jp": "戦闘中に体力が70%以上の敵にスキル命中時高確率で以下の効果が適用されます。\n *該当スキルに限り、範囲ダメージが追加で+500%増加"
+    },
+    {
+        "key": "ABILITY:ab_tlt_1664_desc",
+        "zh_TW": "戰鬥中技能冷卻時間縮短1秒。",
+        "en": "In battle, Skill cooldowns are reduced by 1 second.",
+        "th": "ระหว่างการต่อสู้จะลดเวลารอของ\\nทักษะ 1 วินาที",
+        "jp": "戦闘中に、スキルのクールタイムが1秒減少します。"
+    },
+    {
+        "key": "ABILITY:ab_tlt_1666_desc",
+        "zh_TW": "戰鬥中技能命中體力尚有50%以上的敵人時，將以高機率獲得以下效果。\n *僅限該技能，額外提升範圍傷害300%",
+        "en": "In battle, has a high chance of the following effect being applied when Skills hit enemies that have over 50% HP\n * Has a Area Damage increasing by an additional +300% for the corresponding Skill only",
+        "th": "ระหว่างการต่อสู้มีโอกาสสูงที่จะเกิดผลลัพธ์ดังต่อไปนี้เมื่อทักษะโดนศัตรูที่มีพลังชีวิตมากกว่า 50%\n *จะเพิ่มความเสียหายในพื้นที่ให้เฉพาะทักษะที่เข้าข่ายอีก +300%",
+        "jp": "戦闘中に体力が50%以上の敵にスキル命中時高確率で以下の効果が適用されます。\n *該当スキルに限り、範囲ダメージが追加で+300%増加"
+    },
+    {
         "key": "EQUIP:ENHANCE_TITLE",
         "zh_TW": "強化",
         "en": "ENHANCE",
@@ -6931,10 +6952,10 @@
     },
     {
         "key": "EQUIP:SKILL_PLUS_200151_nm",
-        "zh_TW": "為範圍內夥伴形成防護罩",
-        "en": "Creates a shield \\nover an area",
-        "th": "สร้างบาเรียในพื้นที่",
-        "jp": "範囲バリア形成"
+        "zh_TW": "為（範圍內）夥伴\\n形成防護罩",
+        "en": "Creates a shield \\n(over an area)",
+        "th": "สร้างบาเรีย (พื้นที่)",
+        "jp": "(範囲)バリア形成"
     },
     {
         "key": "EQUIP:SKILL_PLUS_200170_nm",
@@ -7721,6 +7742,27 @@
         "jp": "始動準備"
     },
     {
+        "key": "EQUIP:SPC_acc_0014_desc1",
+        "zh_TW": "技能再次發動率 <#78ff00>%s",
+        "en": "Skill Reactivation \\nRate <#78ff00>%s",
+        "th": "อัตราการใช้ทักษะอักครั้ง <#78ff00>%s",
+        "jp": "スキル再発動確率 <#78ff00>%s"
+    },
+    {
+        "key": "EQUIP:SPC_acc_0014_desc2",
+        "zh_TW": "使用增益技能時，在5秒內技能傷害增加<#78ff00>{$3p}<->",
+        "en": "When using a buff Skill, boosts Skill Damage by <#78ff00>{$3p}<-> for 5 seconds",
+        "th": "เมื่อใช้ทักษะบัฟ จะเพิ่มค่าความเสียหายทักษะ <#78ff00>{$3p}<-> เป็นเวลา 5 วินาที",
+        "jp": "バフスキル使用時、5秒間スキルダメージが <#78ff00>{$3p}<->増加"
+    },
+    {
+        "key": "EQUIP:SPC_acc_0014_nm",
+        "zh_TW": "氣勢增幅",
+        "en": "Aura Boost",
+        "th": "เพิ่มออร่า",
+        "jp": "オーラ増幅"
+    },
+    {
         "key": "EQUIP:SPC_acc_9998_desc1",
         "zh_TW": "스킬 명중률 <#78ff00>%s 증가_ZH",
         "en": "스킬 명중률 <#78ff00>%s 증가_EN",
@@ -7950,6 +7992,48 @@
         "en": "Deep-Sea Temptation Breaker",
         "th": "พิชิตมนต์ทะเลลึก",
         "jp": "深海の誘惑克服"
+    },
+    {
+        "key": "EQUIP:SPC_amr_0010_desc1",
+        "zh_TW": "體力 <#78ff00>%s",
+        "en": "HP <#78ff00>%s",
+        "th": "พลังชีวิต <#78ff00>%s",
+        "jp": "体力 <#78ff00>%s"
+    },
+    {
+        "key": "EQUIP:SPC_amr_0010_desc2",
+        "zh_TW": "受到水屬性智慧型敵人的技能攻擊時，將以<#78ff00>{$3p}<->機率使該技能無效",
+        "en": "When receiving a Skill attack from an Intelligence type Water enemy, has a <#78ff00>{$3p}<-> chance of canceling that Skill",
+        "th": "เมื่อได้รับทักษะจากศัตรูชนิดไหวพริบธาตุน้ำ มีโอกาส<#78ff00>{$3p}<->ที่จะทำให้ไม่ได้รับผลทักษะนั้น",
+        "jp": "水属性の知能タイプの敵からスキルを受けた時、<#78ff00>{$3p}<->の確率で、そのスキルを無効化"
+    },
+    {
+        "key": "EQUIP:SPC_amr_0010_nm",
+        "zh_TW": "絕對防禦",
+        "en": "Absolute Defense",
+        "th": "ป้องกันสัมบูรณ์",
+        "jp": "絶対防御"
+    },
+    {
+        "key": "EQUIP:SPC_amr_0011_desc1",
+        "zh_TW": "降低傷害 <#78ff00>%s",
+        "en": "Damage Reduction <#78ff00>%s",
+        "th": "ลดความเสียหาย <#78ff00>%s",
+        "jp": "ダメージ減少 <#78ff00>%s"
+    },
+    {
+        "key": "EQUIP:SPC_amr_0011_desc2",
+        "zh_TW": "受到光屬性敵人的技能攻擊時，將以高機率在5秒內技能抗性增加<#78ff00>{$3p}<->",
+        "en": "When hit with a Skill from a Light-element enemy, high chance of boosting Skill Resistance <#78ff00>{$3p}<-> (5s)",
+        "th": "เมื่อถูกโจมตีด้วยทักษะจากศัตรูธาตุแสง มีโอกาสสูงที่จะเพิ่มการต้านทักษะ <#78ff00>{$3p}<-> เป็นเวลา 5 วินาที",
+        "jp": "光属性の敵からスキルを受けた時、高確率で5秒間、スキル抵抗が<#78ff00>{$3p}<->増加"
+    },
+    {
+        "key": "EQUIP:SPC_amr_0011_nm",
+        "zh_TW": "適應防壁",
+        "en": "Adaptive Barrier",
+        "th": "บาเรียปรับสภาพ",
+        "jp": "適応防壁"
     },
     {
         "key": "EQUIP:SPC_amr_9998_desc1",
@@ -8265,6 +8349,27 @@
         "en": "Pain Amplifier",
         "th": "ทวีความเจ็บปวด",
         "jp": "苦痛加重"
+    },
+    {
+        "key": "EQUIP:SPC_wpn_0014_desc1",
+        "zh_TW": "物理攻擊力 <#78ff00>%s",
+        "en": "Physical ATK <#78ff00>%s",
+        "th": "พลังโจมตีกาย <#78ff00>%s",
+        "jp": "物理攻撃力 <#78ff00>%s"
+    },
+    {
+        "key": "EQUIP:SPC_wpn_0014_desc2",
+        "zh_TW": "對光屬性力量型敵人造成技能傷害時，將以高機率在5秒內使該敵人的技能抗性減少<#78ff00>{$3p}<->",
+        "en": "When Skill Damage is dealt to a Light Strength type enemy, has a high chance of reducing that enemy's Skill Resistance <#78ff00>{$3p}<-> for 5 seconds",
+        "th": "เมื่อสร้างความเสียหายทักษะแก่ศัตรูชนิดพลังธาตุแสง มีโอกาสสูงที่จะลดการต้านทักษะของศัตรูนั้น <#78ff00>{$3p}<-> เป็นเวลา 5 วินาที",
+        "jp": "光属性の力タイプの敵にスキルダメージを与えた時、高確率で5秒間、その敵のスキル耐性が<#78ff00>{$3p}<->減少"
+    },
+    {
+        "key": "EQUIP:SPC_wpn_0014_nm",
+        "zh_TW": "魔力侵蝕",
+        "en": "Magic Erosion",
+        "th": "กัดกร่อนพลังเวทย์",
+        "jp": "魔力侵食"
     },
     {
         "key": "EQUIP:SPC_wpn_9998_desc1",
@@ -10008,6 +10113,27 @@
         "en": "Christmas \\nSnowman Hammer",
         "th": "ค้อนตุ๊กตาหิมะ\\nคริสต์มาส",
         "jp": "クリスマスの\\n雪だるまハンマー"
+    },
+    {
+        "key": "EQUIP:eq_2701_acc_29_nm",
+        "zh_TW": "新年紅梅燈籠",
+        "en": "NY Red Plum \\nBlossom Lantern",
+        "th": "โคมดอกบ๊วยแดง\\nปีใหม่",
+        "jp": "新年の\\n紅梅ランタン"
+    },
+    {
+        "key": "EQUIP:eq_2701_amr_19_nm",
+        "zh_TW": "新年小羊招福背包",
+        "en": "NY Lucky \\nLamb Backpack",
+        "th": "เป้รับโชคลูกแกะ\\nปีใหม่",
+        "jp": "新年の\\n子羊の招福リュック"
+    },
+    {
+        "key": "EQUIP:eq_2701_wpn_09_nm",
+        "zh_TW": "新年元旦日出扇子",
+        "en": "NY First Sunrise \\nFan",
+        "th": "พัดอาทิตย์ขึ้นรับ\\nปีใหม่",
+        "jp": "新年の\\n初日の出扇子"
     },
     {
         "key": "EQUIP:eq_7s_acc_06_nm",
@@ -12066,6 +12192,13 @@
         "en": "Penguin Cap",
         "th": "หมวกเพนกวิน",
         "jp": "ペンギン帽子"
+    },
+    {
+        "key": "EQUIP:eq_amr_est_09_nm",
+        "zh_TW": "幻想小丑帽",
+        "en": "Illusion \\nClown Hat",
+        "th": "หมวกตัวตลกมายา",
+        "jp": "幻想のピエロ帽"
     },
     {
         "key": "EQUIP:eq_amr_est_18_nm",
@@ -33719,6 +33852,69 @@
         "jp": "無重力(ゼログラビティ)"
     },
     {
+        "key": "SKILL:hsk1662_brown_desc",
+        "zh_TW": "舉起紅燈籠為大家祈福，讓夥伴獲得正面效果。\\n\\n*讓夥伴抵抗持續傷害 （7秒）\\n*提升技能閃避機率50% （7秒）\\n*提升閃避機率50% （7秒）",
+        "en": "Raises a red lantern, wishing everyone happiness. Good effects on allies.\\n\\n*Makes allies resistant to continuous damage (7 sec)\\n*Skill Evade Rate +50% (7 sec)\\n*Evade Rate +50% (7 sec)",
+        "th": "ชูโคมแดงอธิษฐานขอพรให้ทุกคนมีความสุข\nสร้างผลลัพธ์ด้านบวกให้แก่พรรคพวก\\n\\n*ต่อต้านความเสียหายต่อเนื่องให้พรรคพวก (7 วินาที)\\n*เพิ่มอัตราการหลบทักษะ 50% (7 วินาที)\\n*เพิ่มอัตราการหลบหลีก 50% (7 วินาที)",
+        "jp": "紅灯を掲げてみんなの幸福を祈り、味方に良い効果を与える。\\n\\n*味方の持続ダメージ抵抗 (7秒)\\n*スキル回避率50%アップ (7秒)\\n*回避率50%アップ (7秒)"
+    },
+    {
+        "key": "SKILL:hsk1662_brown_na_desc",
+        "zh_TW": "（超進化、★9進化限定技能）\\n\\n舉起紅燈籠為大家祈福，讓夥伴獲得正面效果。\\n\\n*讓夥伴抵抗持續傷害 （7秒）\\n*提升技能閃避機率50% （7秒）\\n*提升閃避機率50% （7秒）",
+        "en": "(Limited Hyper Evolution and 9-Star Skills)\\n\\nRaises a red lantern, wishing everyone happiness. Good effects on allies.\\n\\n*Makes allies resistant to continuous damage (7 sec)\\n*Skill Evade Rate +50% (7 sec)\\n*Evade Rate +50% (7 sec)",
+        "th": "(ทักษะเฉพาะอัพเกรดขั้นไฮเปอร์, อัพเกรด 9 ดาว)\\n\\nชูโคมแดงอธิษฐานขอพรให้ทุกคนมีความสุข\nสร้างผลลัพธ์ด้านบวกให้แก่พรรคพวก\\n\\n*ต่อต้านความเสียหายต่อเนื่องให้พรรคพวก (7 วินาที)\\n*เพิ่มอัตราการหลบทักษะ 50% (7 วินาที)\\n*เพิ่มอัตราการหลบหลีก 50% (7 วินาที)",
+        "jp": "(超進化、★9進化限定スキル)\\n\\n紅灯を掲げてみんなの幸福を祈り、味方に良い効果を与える。\\n\\n*味方の持続ダメージ抵抗 (7秒)\\n*スキル回避率50%アップ (7秒)\\n*回避率50%アップ (7秒)"
+    },
+    {
+        "key": "SKILL:hsk1662_brown_nm",
+        "zh_TW": "豐收的燈籠",
+        "en": "Big Harvest Lantern",
+        "th": "โคมแห่งความอุดมสมบูรณ์",
+        "jp": "豊穣の灯籠"
+    },
+    {
+        "key": "SKILL:hsk1664_beans_desc",
+        "zh_TW": "豆豆們瞬間合而為一，撲向敵人攻擊。\\n\\n*使敵人的攻擊速度減少50% （10秒）\\n*每秒攻擊力×500%的範圍傷害 （10秒）\\n*攻擊力×3700%的範圍傷害",
+        "en": "All the Beans instantly merge into one and pounce on enemies to attack.\\n\\n*Enemy ATK Speed -50% (10 sec)\\n*ATK per sec x 500% Area Damage (10 sec)\\n*ATK x 3700% Area Damage",
+        "th": "เหล่าบีนส์รวมร่างเป็นก้อนใหญ่อย่างรวดเร็ว\nและพุ่งไปจู่โจมศัตรู\\n\\n*ลดความเร็วในการโจมตีของศัตรู 50% (10 วินาที)\\n*สร้างความเสียหาย 500% ของพลังโจมตีลงในพื้นที่ทุกวินาที (10 วินาที)\\n*สร้างความเสียหาย 3700% ของพลังโจมตีลงในพื้นที่",
+        "jp": "一瞬で一体化したビンスたちが、敵に飛び掛かり攻撃する。\\n\\n*敵の攻撃速度50%ダウン (10秒)\\n*毎秒の攻撃力×500%の範囲ダメージ (10秒)\\n*攻撃力×3700%の範囲ダメージ"
+    },
+    {
+        "key": "SKILL:hsk1664_beans_na_desc",
+        "zh_TW": "（超進化、★9進化限定技能）\\n\\n豆豆們瞬間合而為一，撲向敵人攻擊。\\n\\n*使敵人的攻擊速度減少50% （10秒）\\n*每秒攻擊力×500%的範圍傷害 （10秒）\\n*攻擊力×3700%的範圍傷害",
+        "en": "(Limited Hyper Evolution and 9-Star Skills)\\n\\nAll the Beans instantly merge into one and pounce on enemies to attack.\\n\\n*Enemy ATK Speed -50% (10 sec)\\n*ATK per sec x 500% Area Damage (10 sec)\\n*ATK x 3700% Area Damage",
+        "th": "(ทักษะเฉพาะอัพเกรดขั้นไฮเปอร์, อัพเกรด 9 ดาว)\\n\\nเหล่าบีนส์รวมร่างเป็นก้อนใหญ่อย่างรวดเร็ว\nและพุ่งไปจู่โจมศัตรู\\n\\n*ลดความเร็วในการโจมตีของศัตรู 50% (10 วินาที)\\n*สร้างความเสียหาย 500% ของพลังโจมตีลงในพื้นที่ทุกวินาที (10 วินาที)\\n*สร้างความเสียหาย 3700% ของพลังโจมตีลงในพื้นที่",
+        "jp": "(超進化、★9進化限定スキル)\\n\\n一瞬で一体化したビンスたちが、敵に飛び掛かり攻撃する。\\n\\n*敵の攻撃速度50%ダウン (10秒)\\n*毎秒の攻撃力×500%の範囲ダメージ (10秒)\\n*攻撃力×3700%の範囲ダメージ"
+    },
+    {
+        "key": "SKILL:hsk1664_beans_nm",
+        "zh_TW": "巨大甜味糰子",
+        "en": "Giant Sweet Dango",
+        "th": "ดังโงะรสหวานก้อนยักษ์",
+        "jp": "巨大甘口団子"
+    },
+    {
+        "key": "SKILL:hsk1666_sally_desc",
+        "zh_TW": "投擲緊緊纏繞而成的毛線球，攻擊空中的敵人。\\n*解除敵人的持續無敵狀態 （3秒）\\n*將敵人Ranger移動到後方 \\n*攻擊力×2200%的範圍傷害 \\n※只會攻擊飛翔的敵人",
+        "en": "Throws a hard ball of yarn to attack enemies in the air.\\n*Continuously cancels enemy invincibility (3 sec)\\n*Moves enemies to the back \\n*ATK x 2200% Area Damage \\n- Only attacks Flyer units",
+        "th": "ขว้างก้อนไหมพรมที่ขดกลมจนแข็ง\n จู่โจมศัตรูกลางอากาศ\\n*ยกเลิกภาวะอมตะของศัตรู อย่างต่อเนื่อง (3 วินาที)\\n*เคลื่อนย้ายเรนเจอร์ศัตรูลงไปแนวหลัง \\n*สร้างความเสียหาย 2200% ของพลังโจมตีลงในพื้นที่ \\n*โจมตีเฉพาะยูนิตบิน",
+        "jp": "硬く丸めた毛糸玉を投げて、空中の敵を攻撃する。\\n*敵の無敵持続解除 (3秒)\\n*敵軍のレンジャーを後方に移動させる \\n*攻撃力×2200%の範囲ダメージ \\n※ 飛行ユニットだけを攻撃"
+    },
+    {
+        "key": "SKILL:hsk1666_sally_na_desc",
+        "zh_TW": "（超進化、★9進化限定技能）\\n\\n投擲緊緊纏繞而成的毛線球，攻擊空中的敵人。\\n*解除敵人的持續無敵狀態 （3秒）\\n*將敵人Ranger移動到後方 \\n*攻擊力×2200%的範圍傷害 \\n※只會攻擊飛翔的敵人",
+        "en": "(Limited Hyper Evolution and 9-Star Skills)\\n\\nThrows a hard ball of yarn to attack enemies in the air.\\n*Continuously cancels enemy invincibility (3 sec)\\n*Moves enemies to the back \\n*ATK x 2200% Area Damage \\n- Only attacks Flyer units",
+        "th": "(ทักษะเฉพาะอัพเกรดขั้นไฮเปอร์, อัพเกรด 9 ดาว)\\n\\nขว้างก้อนไหมพรมที่ขดกลมจนแข็ง\n จู่โจมศัตรูกลางอากาศ\\n*ยกเลิกภาวะอมตะของศัตรู อย่างต่อเนื่อง (3 วินาที)\\n*เคลื่อนย้ายเรนเจอร์ศัตรูลงไปแนวหลัง \\n*สร้างความเสียหาย 2200% ของพลังโจมตีลงในพื้นที่ \\n*โจมตีเฉพาะยูนิตบิน",
+        "jp": "(超進化、★9進化限定スキル)\\n\\n硬く丸めた毛糸玉を投げて、空中の敵を攻撃する。\\n*敵の無敵持続解除 (3秒)\\n*敵軍のレンジャーを後方に移動させる \\n*攻撃力×2200%の範囲ダメージ \\n※ 飛行ユニットだけを攻撃"
+    },
+    {
+        "key": "SKILL:hsk1666_sally_nm",
+        "zh_TW": "毛線球",
+        "en": "Yarn Ball",
+        "th": "ก้อนไหมพรม",
+        "jp": "毛糸玉"
+    },
+    {
         "key": "SKILL:hsk2001_lia_desc",
         "zh_TW": "送出能把對方化為石頭般的恐怖目光，對敵人產生負面效果。\\n\\n*攻擊力×2000%的範圍傷害 \\n*降低敵人的爆擊機率50% （10秒）\\n*使敵人爆擊傷害減少50% （10秒）",
         "en": "Glares so menacingly as to turn an enemy to stone. Casts debilitating effects on enemies.\\n\\n* ATK x 2000% Area Damage \\n* Enemy Critical Hit Rate -50% (10 sec)\\n* Decreases enemy Critical Damage by 50% (10 sec)",
@@ -43090,6 +43286,48 @@
         "en": "Smiles Are Best",
         "th": "รอยยิ้มสำคัญที่สุด",
         "jp": "笑顔が一番"
+    },
+    {
+        "key": "SKILL:sk1662_brown_desc",
+        "zh_TW": "鯉魚向敵人發射光束，對敵人產生負面效果。\\n\\n*使敵人的攻擊力減少40% （7秒）\\n*攻擊力×3500%的範圍傷害 \\n*產生擊退效果",
+        "en": "A koi fish shoots light at enemies. Bad effects on enemies.\\n\\n*Enemy ATK -40% (7 sec)\\n*ATK x 3500% Area Damage \\n*Enemy knockback",
+        "th": "ปลาคาร์พปล่อยแสงใส่ศัตรู\nสร้างผลลัพธ์ด้านลบให้ศัตรู\\n\\n*ลดพลังโจมตีของศัตรู 40% (7 วินาที)\\n*สร้างความเสียหาย 3500% ของพลังโจมตีลงในพื้นที่ \\n*โจมตีทำให้ศัตรูกระเด็นถอยหลัง",
+        "jp": "鯉が敵に光を放ち、敵に悪い効果を与える。\\n\\n*敵の攻撃力 40%ダウン (7秒)\\n*攻撃力×3500%の範囲ダメージ \\n*敵軍ノックバック効果"
+    },
+    {
+        "key": "SKILL:sk1662_brown_nm",
+        "zh_TW": "鯉魚光束",
+        "en": "Koi Fish Beam",
+        "th": "ลำแสงปลาคาร์พ",
+        "jp": "鯉ビーム"
+    },
+    {
+        "key": "SKILL:sk1664_beans_desc",
+        "zh_TW": "和樂融融的豆豆們紛紛湧現，讓夥伴獲得正面效果。\\n\\n*提升技能發動率30% （10秒）\\n*提升技能抗性30% （10秒）\\n*體力×50%的範圍體力回復（每秒） （10秒）",
+        "en": "A dogpile of Beans buddies! Good effects on allies.\\n\\n*Skill Use Rate +30%  (10 sec)\\n*Skill Resistance +30% (10 sec)\\n*HP x 50% Area Recovery (per sec) (10 sec)",
+        "th": "เหล่าบีนส์ที่เพิ่มจำนวนและสนิทสนมกันดี\nสร้างผลลัพธ์ด้านบวกให้แก่พรรคพวก\\n\\n*เพิ่มอัตราการใช้ทักษะ 30%  (10 วินาที)\\n*เพิ่มการต้านทักษะ 30% (10 วินาที)\\n*ฟื้นฟูพลังชีวิตในพื้นที่ 50% ของพลังชีวิต (ต่อ 1 วินาที) (10 วินาที)",
+        "jp": "わらわら増えた仲良しビンスたちが、味方に良い効果を与える。\\n\\n*スキル発動率30%アップ (10秒)\\n*スキル抵抗30%アップ (10秒)\\n*体力×50%範囲回復(1秒あたり) (10秒)"
+    },
+    {
+        "key": "SKILL:sk1664_beans_nm",
+        "zh_TW": "和樂融融",
+        "en": "Good Vibes",
+        "th": "สนิทสนมปรองดอง",
+        "jp": "みんな仲良く"
+    },
+    {
+        "key": "SKILL:sk1666_sally_desc",
+        "zh_TW": "創造出1隻蓬鬆柔軟到犯規的羊，讓周圍夥伴獲得正面效果。\\n*將普通攻擊轉換為範圍攻擊 （10秒）\\n*將所受技能傷害的150%反射為物理傷害 （10秒）\\n*將所受技能傷害的150%反射為魔法傷害 （10秒）",
+        "en": "Conjures an irresistibly fluffy sheep. Good effects on surrounding allies.\\n*Changes regular attacks to area attacks (10 sec)\\n*Reflects 150% of incoming skill damage as physical damage (10 sec)\\n*Reflects 150% of incoming skill damage as magic damage (10 sec)",
+        "th": "สร้างแกะขนนุ่มฟูเกินต้านทาน 1 ตัว\n สร้างผลลัพธ์ด้านบวกให้พรรคพวกรอบๆ\\n*เปลี่ยนจากการโจมตีปกติเป็นการโจมตีพื้นที่ (10 วินาที)\\n*สะท้อนความเสียหายทักษะที่ได้รับ 150% ด้วยความเสียหายทางกายภาพ (10 วินาที)\\n*สะท้อนความเสียหายทักษะที่ได้รับ 150% ด้วยความเสียหายทางเวทย์ (10 วินาที)",
+        "jp": "反則級にふわもこな羊を1匹作り出し、周りの味方に良い効果を与える。\\n*通常攻撃を範囲攻撃に変化 (10秒)\\n*スキルダメージの150%を物理ダメージで反射 (10秒)\\n*スキルダメージの150%を魔法ダメージで反射 (10秒)"
+    },
+    {
+        "key": "SKILL:sk1666_sally_nm",
+        "zh_TW": "咩～",
+        "en": "Baaaa...",
+        "th": "แม~",
+        "jp": "メェ〜"
     },
     {
         "key": "SKILL:sk16_desc",
@@ -59078,6 +59316,48 @@
         "en": "Zero Gravity",
         "th": "ซีโร่ กราวิตี้",
         "jp": "無重力(ゼログラビティ)"
+    },
+    {
+        "key": "SKILL:usk1662_brown_desc",
+        "zh_TW": "舉起紅燈籠為大家祈福，讓夥伴獲得正面效果。\\n\\n*讓夥伴抵抗持續傷害 （10秒）\\n*提升技能閃避機率30% （10秒）\\n*提升閃避機率30% （10秒）",
+        "en": "Raises a red lantern, wishing everyone happiness. Good effects on allies.\\n\\n*Makes allies resistant to continuous damage (10 sec)\\n*Skill Evade Rate +30% (10 sec)\\n*Evade Rate +30% (10 sec)",
+        "th": "ชูโคมแดงอธิษฐานขอพรให้ทุกคนมีความสุข\nสร้างผลลัพธ์ด้านบวกให้แก่พรรคพวก\\n\\n*ต่อต้านความเสียหายต่อเนื่องให้พรรคพวก (10 วินาที)\\n*เพิ่มอัตราการหลบทักษะ 30% (10 วินาที)\\n*เพิ่มอัตราการหลบหลีก 30% (10 วินาที)",
+        "jp": "紅灯を掲げてみんなの幸福を祈り、味方に良い効果を与える。\\n\\n*味方の持続ダメージ抵抗 (10秒)\\n*スキル回避率30%アップ (10秒)\\n*回避率30%アップ (10秒)"
+    },
+    {
+        "key": "SKILL:usk1662_brown_na_desc",
+        "zh_TW": "（終極進化限定技能）\\n\\n舉起紅燈籠為大家祈福，讓夥伴獲得正面效果。\\n\\n*讓夥伴抵抗持續傷害 （10秒）\\n*提升技能閃避機率30% （10秒）\\n*提升閃避機率30% （10秒）",
+        "en": "(Limited Ultimate Evolution Skills)\\n\\nRaises a red lantern, wishing everyone happiness. Good effects on allies.\\n\\n*Makes allies resistant to continuous damage (10 sec)\\n*Skill Evade Rate +30% (10 sec)\\n*Evade Rate +30% (10 sec)",
+        "th": "(ทักษะเฉพาะอัพเกรดขั้นสูงสุด)\\n\\nชูโคมแดงอธิษฐานขอพรให้ทุกคนมีความสุข\nสร้างผลลัพธ์ด้านบวกให้แก่พรรคพวก\\n\\n*ต่อต้านความเสียหายต่อเนื่องให้พรรคพวก (10 วินาที)\\n*เพิ่มอัตราการหลบทักษะ 30% (10 วินาที)\\n*เพิ่มอัตราการหลบหลีก 30% (10 วินาที)",
+        "jp": "(究極進化限定スキル)\\n\\n紅灯を掲げてみんなの幸福を祈り、味方に良い効果を与える。\\n\\n*味方の持続ダメージ抵抗 (10秒)\\n*スキル回避率30%アップ (10秒)\\n*回避率30%アップ (10秒)"
+    },
+    {
+        "key": "SKILL:usk1662_brown_nm",
+        "zh_TW": "繁榮的燈籠",
+        "en": "Prosperity Lantern",
+        "th": "โคมแห่งความเจริญรุ่งเรือง",
+        "jp": "繁栄の灯籠"
+    },
+    {
+        "key": "SKILL:usk1664_beans_desc",
+        "zh_TW": "豆豆們瞬間合而為一，撲向敵人攻擊。\\n\\n*使敵人的攻擊速度減少30% （12秒）\\n*每秒攻擊力×400%的範圍傷害 （12秒）\\n*攻擊力×3400%的範圍傷害",
+        "en": "All the Beans instantly merge into one and pounce on enemies to attack.\\n\\n*Enemy ATK Speed -30% (12 sec)\\n*ATK per sec x 400% Area Damage (12 sec)\\n*ATK x 3400% Area Damage",
+        "th": "เหล่าบีนส์รวมร่างเป็นก้อนใหญ่อย่างรวดเร็ว\nและพุ่งไปจู่โจมศัตรู\\n\\n*ลดความเร็วในการโจมตีของศัตรู 30% (12 วินาที)\\n*สร้างความเสียหาย 400% ของพลังโจมตีลงในพื้นที่ทุกวินาที (12 วินาที)\\n*สร้างความเสียหาย 3400% ของพลังโจมตีลงในพื้นที่",
+        "jp": "一瞬で一体化したビンスたちが、敵に飛び掛かり攻撃する。\\n\\n*敵の攻撃速度30%ダウン (12秒)\\n*毎秒の攻撃力×400%の範囲ダメージ (12秒)\\n*攻撃力×3400%の範囲ダメージ"
+    },
+    {
+        "key": "SKILL:usk1664_beans_na_desc",
+        "zh_TW": "（終極進化限定技能）\\n\\n豆豆們瞬間合而為一，撲向敵人攻擊。\\n\\n*使敵人的攻擊速度減少30% （12秒）\\n*每秒攻擊力×400%的範圍傷害 （12秒）\\n*攻擊力×3400%的範圍傷害",
+        "en": "(Limited Ultimate Evolution Skills)\\n\\nAll the Beans instantly merge into one and pounce on enemies to attack.\\n\\n*Enemy ATK Speed -30% (12 sec)\\n*ATK per sec x 400% Area Damage (12 sec)\\n*ATK x 3400% Area Damage",
+        "th": "(ทักษะเฉพาะอัพเกรดขั้นสูงสุด)\\n\\nเหล่าบีนส์รวมร่างเป็นก้อนใหญ่อย่างรวดเร็ว\nและพุ่งไปจู่โจมศัตรู\\n\\n*ลดความเร็วในการโจมตีของศัตรู 30% (12 วินาที)\\n*สร้างความเสียหาย 400% ของพลังโจมตีลงในพื้นที่ทุกวินาที (12 วินาที)\\n*สร้างความเสียหาย 3400% ของพลังโจมตีลงในพื้นที่",
+        "jp": "(究極進化限定スキル)\\n\\n一瞬で一体化したビンスたちが、敵に飛び掛かり攻撃する。\\n\\n*敵の攻撃速度30%ダウン (12秒)\\n*毎秒の攻撃力×400%の範囲ダメージ (12秒)\\n*攻撃力×3400%の範囲ダメージ"
+    },
+    {
+        "key": "SKILL:usk1664_beans_nm",
+        "zh_TW": "巨大鹽醬糰子",
+        "en": "Giant Salty Sauce Dango",
+        "th": "ดังโงะซอสเค็มก้อนยักษ์",
+        "jp": "巨大塩だれ団子"
     },
     {
         "key": "SKILL:usk2013_ben_desc",
@@ -100625,6 +100905,237 @@
         "jp": "お茶子(サンタ)"
     },
     {
+        "key": "UNIT:u1662e-brown_desc",
+        "zh_TW": "紅色的鯉魚熊大",
+        "en": "Red Koi Fish Brown",
+        "th": "Brown ปลาคาร์พแดง",
+        "jp": "赤い鯉ブラウン"
+    },
+    {
+        "key": "UNIT:u1662e-brown_nm",
+        "zh_TW": "鯉魚熊大",
+        "en": "Koi Fish Brown",
+        "th": "Brown ปลาคาร์พ",
+        "jp": "鯉ブラウン"
+    },
+    {
+        "key": "UNIT:u1662e-brown_snm",
+        "zh_TW": "熊大",
+        "en": "Brown",
+        "th": "Brown",
+        "jp": "ブラウン"
+    },
+    {
+        "key": "UNIT:u1662h-brown_desc",
+        "zh_TW": "祈求豐收的鯉魚和熊大",
+        "en": "Brown and koi fish hoping for a good harvest",
+        "th": "Brown กับปลาคาร์พที่อธิษฐาน\nเพื่อความอุดมสมบูรณ์",
+        "jp": "豊穣を祈願する鯉とブラウン"
+    },
+    {
+        "key": "UNIT:u1662h-brown_nm",
+        "zh_TW": "豐收鯉魚熊大",
+        "en": "Big Harvest Koi Fish Brown",
+        "th": "Brown ปลาคาร์พความอุดมสมบูรณ์",
+        "jp": "豊穣の鯉ブラウン"
+    },
+    {
+        "key": "UNIT:u1662h-brown_snm",
+        "zh_TW": "熊大",
+        "en": "Brown",
+        "th": "Brown",
+        "jp": "ブラウン"
+    },
+    {
+        "key": "UNIT:u1662u-brown_desc",
+        "zh_TW": "祈求繁榮的鯉魚和熊大",
+        "en": "Brown and koi fish hoping for prosperity",
+        "th": "Brown กับปลาคาร์พที่อธิษฐาน\nเพื่อความเจริญรุ่งเรือง",
+        "jp": "繁栄を祈願する鯉とブラウン"
+    },
+    {
+        "key": "UNIT:u1662u-brown_nm",
+        "zh_TW": "繁榮鯉魚熊大",
+        "en": "Prosperous Koi Fish Brown",
+        "th": "Brown ปลาคาร์พความรุ่งเรือง",
+        "jp": "繁栄の鯉ブラウン"
+    },
+    {
+        "key": "UNIT:u1662u-brown_snm",
+        "zh_TW": "熊大",
+        "en": "Brown",
+        "th": "Brown",
+        "jp": "ブラウン"
+    },
+    {
+        "key": "UNIT:u1663e-brown_desc",
+        "zh_TW": "祈求新年福氣的鯉魚和熊大",
+        "en": "Brown and koi fish hoping for good luck in the New Year",
+        "th": "Brown กับปลาคาร์พที่อธิษฐาน\nเพื่อโชคลาภในปีใหม่",
+        "jp": "新年の福を祈願する鯉とブラウン"
+    },
+    {
+        "key": "UNIT:u1663e-brown_nm",
+        "zh_TW": "新年鯉魚熊大",
+        "en": "New Year Koi Fish Brown",
+        "th": "Brown ปลาคาร์พปีใหม่",
+        "jp": "新年の鯉ブラウン"
+    },
+    {
+        "key": "UNIT:u1663e-brown_snm",
+        "zh_TW": "熊大",
+        "en": "Brown",
+        "th": "Brown",
+        "jp": "ブラウン"
+    },
+    {
+        "key": "UNIT:u1664e-beans_desc",
+        "zh_TW": "Q彈美味的糰子豆豆",
+        "en": "Yummy and chewy dango Beans",
+        "th": "บีนส์ดังโงะหนุบหนับแสนอร่อย",
+        "jp": "もちもち美味しい団子ビンス"
+    },
+    {
+        "key": "UNIT:u1664e-beans_nm",
+        "zh_TW": "糰子豆豆",
+        "en": "Dango Beans",
+        "th": "บีนส์ดังโงะ",
+        "jp": "団子ビンス"
+    },
+    {
+        "key": "UNIT:u1664e-beans_snm",
+        "zh_TW": "豆豆",
+        "en": "BEANS",
+        "th": "บีนส์",
+        "jp": "ビンス"
+    },
+    {
+        "key": "UNIT:u1664h-beans_desc",
+        "zh_TW": "包滿甜餡的糰子豆豆",
+        "en": "Extra sweet candied dango Beans",
+        "th": "บีนส์ดังโงะอัดแน่นด้วย\nไส้รสหวาน",
+        "jp": "甘い餡がたっぷりの団子ビンス"
+    },
+    {
+        "key": "UNIT:u1664h-beans_nm",
+        "zh_TW": "甜甜糰子豆豆",
+        "en": "Super Sweet Dango Beans",
+        "th": "บีนส์ดังโงะหวานอร่อย",
+        "jp": "甘々団子ビンス"
+    },
+    {
+        "key": "UNIT:u1664h-beans_snm",
+        "zh_TW": "豆豆",
+        "en": "BEANS",
+        "th": "บีนส์",
+        "jp": "ビンス"
+    },
+    {
+        "key": "UNIT:u1664u-beans_desc",
+        "zh_TW": "包滿鹹餡的糰子豆豆",
+        "en": "Dango Beans slathered in salty sweet bean paste",
+        "th": "บีนส์ดังโงะอัดแน่นด้วย\nไส้รสเค็ม",
+        "jp": "しょっぱい餡がたっぷりの団子ビンス"
+    },
+    {
+        "key": "UNIT:u1664u-beans_nm",
+        "zh_TW": "鹽醬糰子豆豆",
+        "en": "Salty Sauce Dango Beans",
+        "th": "บีนส์ดังโงะซอสเค็ม",
+        "jp": "塩だれ団子ビンス"
+    },
+    {
+        "key": "UNIT:u1664u-beans_snm",
+        "zh_TW": "豆豆",
+        "en": "BEANS",
+        "th": "บีนส์",
+        "jp": "ビンス"
+    },
+    {
+        "key": "UNIT:u1665e-beans_desc",
+        "zh_TW": "祈求新年闔家團圓的糰子豆豆",
+        "en": "Dango Beans wishing for a happy New Year's family reunion",
+        "th": "บีนส์ดังโงะอธิษฐานให้ครอบครัว\nมีความสุขพร้อมหน้าในปีใหม่",
+        "jp": "新年の一家団らんを祈願する団子ビンス"
+    },
+    {
+        "key": "UNIT:u1665e-beans_nm",
+        "zh_TW": "新年糰子豆豆",
+        "en": "New Year Dango Beans",
+        "th": "บีนส์ดังโงะปีใหม่",
+        "jp": "新年の団子ビンス"
+    },
+    {
+        "key": "UNIT:u1665e-beans_snm",
+        "zh_TW": "豆豆",
+        "en": "BEANS",
+        "th": "บีนส์",
+        "jp": "ビンス"
+    },
+    {
+        "key": "UNIT:u1666e-sally_desc",
+        "zh_TW": "和粉紅色毛線作伴的莎莉",
+        "en": "Sally with pink yarn",
+        "th": "Sally กับไหมพรมสีชมพู",
+        "jp": "ピンクの毛糸と一緒のサリー"
+    },
+    {
+        "key": "UNIT:u1666e-sally_nm",
+        "zh_TW": "毛線羊莎莉",
+        "en": "Yarn Sheep Sally",
+        "th": "Sally แกะไหมพรม",
+        "jp": "毛糸ひつじサリー"
+    },
+    {
+        "key": "UNIT:u1666e-sally_snm",
+        "zh_TW": "莎莉",
+        "en": "Sally",
+        "th": "Sally",
+        "jp": "サリー"
+    },
+    {
+        "key": "UNIT:u1666h-sally_desc",
+        "zh_TW": "和紅色毛線作伴的莎莉",
+        "en": "Sally with red yarn",
+        "th": "Sally กับไหมพรมสีแดง",
+        "jp": "赤い毛糸と一緒のサリー"
+    },
+    {
+        "key": "UNIT:u1666h-sally_nm",
+        "zh_TW": "紅毛線羊莎莉",
+        "en": "Red Yarn Sheep Sally",
+        "th": "Sally แกะไหมพรมแดง",
+        "jp": "赤毛糸ひつじサリー"
+    },
+    {
+        "key": "UNIT:u1666h-sally_snm",
+        "zh_TW": "莎莉",
+        "en": "Sally",
+        "th": "Sally",
+        "jp": "サリー"
+    },
+    {
+        "key": "UNIT:u1667e-sally_desc",
+        "zh_TW": "和混有金絲的毛線作伴的莎莉",
+        "en": "Sally with gold-tinged yarn",
+        "th": "Sally กับไหมพรมผสมดิ้นทอง",
+        "jp": "金糸が混ざった毛糸と一緒のサリー"
+    },
+    {
+        "key": "UNIT:u1667e-sally_nm",
+        "zh_TW": "閃亮毛線羊莎莉",
+        "en": "Sparkly Yarn Sheep Sally",
+        "th": "Sally แกะไหมพรมเรืองอร่าม",
+        "jp": "きらめき毛糸ひつじサリー"
+    },
+    {
+        "key": "UNIT:u1667e-sally_snm",
+        "zh_TW": "莎莉",
+        "en": "Sally",
+        "th": "Sally",
+        "jp": "サリー"
+    },
+    {
         "key": "UNIT:u166e-jessica_desc",
         "zh_TW": "把自己的故鄉打造成正義都市的英雄",
         "en": "This heroine builds her hometown into a City of Justice",
@@ -119455,6 +119966,48 @@
         "jp": "undefined"
     },
     {
+        "key": "SKILL:csk1108_desc",
+        "zh_TW": "undefined",
+        "en": "undefined",
+        "th": "undefined",
+        "jp": "undefined"
+    },
+    {
+        "key": "SKILL:csk1108_nm",
+        "zh_TW": "undefined",
+        "en": "undefined",
+        "th": "undefined",
+        "jp": "undefined"
+    },
+    {
+        "key": "SKILL:csk1111_desc",
+        "zh_TW": "undefined",
+        "en": "undefined",
+        "th": "undefined",
+        "jp": "undefined"
+    },
+    {
+        "key": "SKILL:csk1111_nm",
+        "zh_TW": "undefined",
+        "en": "undefined",
+        "th": "undefined",
+        "jp": "undefined"
+    },
+    {
+        "key": "SKILL:csk1112_desc",
+        "zh_TW": "undefined",
+        "en": "undefined",
+        "th": "undefined",
+        "jp": "undefined"
+    },
+    {
+        "key": "SKILL:csk1112_nm",
+        "zh_TW": "undefined",
+        "en": "undefined",
+        "th": "undefined",
+        "jp": "undefined"
+    },
+    {
         "key": "SKILL:csk1204_desc",
         "zh_TW": "undefined",
         "en": "undefined",
@@ -120338,6 +120891,13 @@
     },
     {
         "key": "SKILL:sk81032-kaku_desc",
+        "zh_TW": "undefined",
+        "en": "undefined",
+        "th": "undefined",
+        "jp": "undefined"
+    },
+    {
+        "key": "SKILL:sk81033-dumdum_desc",
         "zh_TW": "undefined",
         "en": "undefined",
         "th": "undefined",
@@ -121458,6 +122018,13 @@
     },
     {
         "key": "SKILL:usk81032-kaku_desc",
+        "zh_TW": "undefined",
+        "en": "undefined",
+        "th": "undefined",
+        "jp": "undefined"
+    },
+    {
+        "key": "SKILL:usk81033-dumdum_desc",
         "zh_TW": "undefined",
         "en": "undefined",
         "th": "undefined",
@@ -122718,6 +123285,13 @@
     },
     {
         "key": "UNIT:u81032-kaku_nm",
+        "zh_TW": "undefined",
+        "en": "undefined",
+        "th": "undefined",
+        "jp": "undefined"
+    },
+    {
+        "key": "UNIT:u81033-dumdum_nm",
         "zh_TW": "undefined",
         "en": "undefined",
         "th": "undefined",
@@ -124124,6 +124698,13 @@
         "jp": "undefined"
     },
     {
+        "key": "UNIT:u92006-izac_nm",
+        "zh_TW": "undefined",
+        "en": "undefined",
+        "th": "undefined",
+        "jp": "undefined"
+    },
+    {
         "key": "UNIT:u92007-abby_nm",
         "zh_TW": "undefined",
         "en": "undefined",
@@ -124132,6 +124713,13 @@
     },
     {
         "key": "UNIT:u92008-colo_nm",
+        "zh_TW": "undefined",
+        "en": "undefined",
+        "th": "undefined",
+        "jp": "undefined"
+    },
+    {
+        "key": "UNIT:u92009-vincent_nm",
         "zh_TW": "undefined",
         "en": "undefined",
         "th": "undefined",
@@ -124187,7 +124775,21 @@
         "jp": "undefined"
     },
     {
+        "key": "UNIT:u92017-jane_nm",
+        "zh_TW": "undefined",
+        "en": "undefined",
+        "th": "undefined",
+        "jp": "undefined"
+    },
+    {
         "key": "UNIT:u92018-aron_nm",
+        "zh_TW": "undefined",
+        "en": "undefined",
+        "th": "undefined",
+        "jp": "undefined"
+    },
+    {
+        "key": "UNIT:u92019-dave_nm",
         "zh_TW": "undefined",
         "en": "undefined",
         "th": "undefined",
@@ -124209,6 +124811,13 @@
     },
     {
         "key": "UNIT:u92022-thor_nm",
+        "zh_TW": "undefined",
+        "en": "undefined",
+        "th": "undefined",
+        "jp": "undefined"
+    },
+    {
+        "key": "UNIT:u92023-lukie_nm",
         "zh_TW": "undefined",
         "en": "undefined",
         "th": "undefined",
@@ -124243,6 +124852,13 @@
         "jp": "undefined"
     },
     {
+        "key": "UNIT:u92028-paul_nm",
+        "zh_TW": "undefined",
+        "en": "undefined",
+        "th": "undefined",
+        "jp": "undefined"
+    },
+    {
         "key": "UNIT:u92029-croc_nm",
         "zh_TW": "undefined",
         "en": "undefined",
@@ -124251,6 +124867,153 @@
     },
     {
         "key": "UNIT:u92030-baal_nm",
+        "zh_TW": "undefined",
+        "en": "undefined",
+        "th": "undefined",
+        "jp": "undefined"
+    },
+    {
+        "key": "UNIT:u92031-gerard_nm",
+        "zh_TW": "undefined",
+        "en": "undefined",
+        "th": "undefined",
+        "jp": "undefined"
+    },
+    {
+        "key": "UNIT:u92032-kaldi_nm",
+        "zh_TW": "undefined",
+        "en": "undefined",
+        "th": "undefined",
+        "jp": "undefined"
+    },
+    {
+        "key": "UNIT:u92033-cenovis_nm",
+        "zh_TW": "undefined",
+        "en": "undefined",
+        "th": "undefined",
+        "jp": "undefined"
+    },
+    {
+        "key": "UNIT:u92034-yena_nm",
+        "zh_TW": "undefined",
+        "en": "undefined",
+        "th": "undefined",
+        "jp": "undefined"
+    },
+    {
+        "key": "UNIT:u92035-kirara_nm",
+        "zh_TW": "undefined",
+        "en": "undefined",
+        "th": "undefined",
+        "jp": "undefined"
+    },
+    {
+        "key": "UNIT:u92036-mumu_nm",
+        "zh_TW": "undefined",
+        "en": "undefined",
+        "th": "undefined",
+        "jp": "undefined"
+    },
+    {
+        "key": "UNIT:u92037-kimura_nm",
+        "zh_TW": "undefined",
+        "en": "undefined",
+        "th": "undefined",
+        "jp": "undefined"
+    },
+    {
+        "key": "UNIT:u92038-tevez_nm",
+        "zh_TW": "undefined",
+        "en": "undefined",
+        "th": "undefined",
+        "jp": "undefined"
+    },
+    {
+        "key": "UNIT:u92039-adi_nm",
+        "zh_TW": "undefined",
+        "en": "undefined",
+        "th": "undefined",
+        "jp": "undefined"
+    },
+    {
+        "key": "UNIT:u92040-pookie_nm",
+        "zh_TW": "undefined",
+        "en": "undefined",
+        "th": "undefined",
+        "jp": "undefined"
+    },
+    {
+        "key": "UNIT:u92041-cheroki_nm",
+        "zh_TW": "undefined",
+        "en": "undefined",
+        "th": "undefined",
+        "jp": "undefined"
+    },
+    {
+        "key": "UNIT:u92042-poppi_nm",
+        "zh_TW": "undefined",
+        "en": "undefined",
+        "th": "undefined",
+        "jp": "undefined"
+    },
+    {
+        "key": "UNIT:u92043-ryoko_nm",
+        "zh_TW": "undefined",
+        "en": "undefined",
+        "th": "undefined",
+        "jp": "undefined"
+    },
+    {
+        "key": "UNIT:u92044-akira_nm",
+        "zh_TW": "undefined",
+        "en": "undefined",
+        "th": "undefined",
+        "jp": "undefined"
+    },
+    {
+        "key": "UNIT:u92052-ralph_nm",
+        "zh_TW": "undefined",
+        "en": "undefined",
+        "th": "undefined",
+        "jp": "undefined"
+    },
+    {
+        "key": "UNIT:u92053-guru_nm",
+        "zh_TW": "undefined",
+        "en": "undefined",
+        "th": "undefined",
+        "jp": "undefined"
+    },
+    {
+        "key": "UNIT:u92054-judy_nm",
+        "zh_TW": "undefined",
+        "en": "undefined",
+        "th": "undefined",
+        "jp": "undefined"
+    },
+    {
+        "key": "UNIT:u92055-eugene_nm",
+        "zh_TW": "undefined",
+        "en": "undefined",
+        "th": "undefined",
+        "jp": "undefined"
+    },
+    {
+        "key": "UNIT:u92056-tunga_nm",
+        "zh_TW": "undefined",
+        "en": "undefined",
+        "th": "undefined",
+        "jp": "undefined"
+    },
+    {
+        "key": "UNIT:u92057-koichi_nm",
+        "zh_TW": "undefined",
+        "en": "undefined",
+        "th": "undefined",
+        "jp": "undefined"
+    },
+    {
+        "key": "UNIT:u92058-hanabi_nm",
         "zh_TW": "undefined",
         "en": "undefined",
         "th": "undefined",

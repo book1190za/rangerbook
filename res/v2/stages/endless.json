@@ -80607,6 +80607,2571 @@
                     ]
                 }
             ]
+        },
+        {
+            "stageId": "endless-331",
+            "mode": "endless",
+            "environment": {
+                "mapLengthPoints": 980,
+                "featherCost": 10,
+                "timeLimitSeconds": 90,
+                "rescueTarget": 10,
+                "cageHp": 150000000
+            },
+            "battleTypeKey": "CUSTOM:ENDLESS_BATTLE_TYPE_TIMEATTACK",
+            "spawnWaves": [
+                {
+                    "when": {
+                        "kind": "STAGE_START"
+                    },
+                    "units": [
+                        {
+                            "unitCode": "u50039-enemy04",
+                            "initialDelaySeconds": 6,
+                            "repeatInterval": {
+                                "minSeconds": 2,
+                                "maxSeconds": 3
+                            },
+                            "maxUnits": 100,
+                            "combatStats": {
+                                "physicalAttack": 533674800,
+                                "magicalAttack": 59295600,
+                                "hp": 5742639540,
+                                "physicalDefense": 545000,
+                                "magicalDefense": 555000,
+                                "attackRangePoints": 188,
+                                "splashRangePoints": 0,
+                                "criticalChancePercent": 0.0,
+                                "criticalDamagePercent": 100.0,
+                                "dodgeChancePercent": 30.0,
+                                "skillDodgeChancePercent": 30.0,
+                                "skillResistancePercent": 30.0,
+                                "hitChancePercent": 50.0,
+                                "skillHitChancePercent": 50.0
+                            }
+                        },
+                        {
+                            "unitCode": "u80037-onyx",
+                            "initialDelaySeconds": 2,
+                            "repeatInterval": {
+                                "minSeconds": 2,
+                                "maxSeconds": 3
+                            },
+                            "maxUnits": 3,
+                            "combatStats": {
+                                "physicalAttack": 458269200,
+                                "magicalAttack": 50918400,
+                                "hp": 3843882900,
+                                "physicalDefense": 58500,
+                                "magicalDefense": 0,
+                                "attackRangePoints": 279,
+                                "splashRangePoints": 0,
+                                "criticalChancePercent": 413.0,
+                                "criticalDamagePercent": 300.0,
+                                "dodgeChancePercent": 30.0,
+                                "skillDodgeChancePercent": 30.0,
+                                "skillResistancePercent": 30.0,
+                                "hitChancePercent": 50.0,
+                                "skillHitChancePercent": 50.0
+                            }
+                        },
+                        {
+                            "unitCode": "u90097-grill",
+                            "initialDelaySeconds": 5,
+                            "repeatInterval": {
+                                "minSeconds": 2,
+                                "maxSeconds": 3
+                            },
+                            "maxUnits": 100,
+                            "combatStats": {
+                                "physicalAttack": 569439000,
+                                "magicalAttack": 63270000,
+                                "hp": 4421896380,
+                                "physicalDefense": 0,
+                                "magicalDefense": 0,
+                                "attackRangePoints": 207,
+                                "splashRangePoints": 250,
+                                "criticalChancePercent": 0.0,
+                                "criticalDamagePercent": 100.0,
+                                "dodgeChancePercent": 30.0,
+                                "skillDodgeChancePercent": 30.0,
+                                "skillResistancePercent": 30.0,
+                                "hitChancePercent": 50.0,
+                                "skillHitChancePercent": 50.0
+                            }
+                        },
+                        {
+                            "unitCode": "u80013-nikita",
+                            "initialDelaySeconds": 3,
+                            "repeatInterval": {
+                                "minSeconds": 2,
+                                "maxSeconds": 3
+                            },
+                            "maxUnits": 100,
+                            "combatStats": {
+                                "physicalAttack": 0,
+                                "magicalAttack": 1374735960,
+                                "hp": 6872096682,
+                                "physicalDefense": 100000,
+                                "magicalDefense": 27000,
+                                "attackRangePoints": 57,
+                                "splashRangePoints": 10,
+                                "criticalChancePercent": 10.0,
+                                "criticalDamagePercent": 300.0,
+                                "dodgeChancePercent": 75.0,
+                                "skillDodgeChancePercent": 50.0,
+                                "skillResistancePercent": 50.0,
+                                "hitChancePercent": 100.0,
+                                "skillHitChancePercent": 100.0
+                            }
+                        },
+                        {
+                            "unitCode": "u80030-mika",
+                            "initialDelaySeconds": 5,
+                            "repeatInterval": {
+                                "minSeconds": 2,
+                                "maxSeconds": 3
+                            },
+                            "maxUnits": 100,
+                            "combatStats": {
+                                "physicalAttack": 552965940,
+                                "magicalAttack": 552965940,
+                                "hp": 10548855702,
+                                "physicalDefense": 1000,
+                                "magicalDefense": 1000,
+                                "attackRangePoints": 87,
+                                "splashRangePoints": 150,
+                                "criticalChancePercent": 10.0,
+                                "criticalDamagePercent": 300.0,
+                                "dodgeChancePercent": 50.0,
+                                "skillDodgeChancePercent": 200.0,
+                                "skillResistancePercent": 95.0,
+                                "hitChancePercent": 400.0,
+                                "skillHitChancePercent": 1400.0
+                            }
+                        },
+                        {
+                            "unitCode": "u80038-dice",
+                            "initialDelaySeconds": 6,
+                            "repeatInterval": {
+                                "minSeconds": 3,
+                                "maxSeconds": 4
+                            },
+                            "maxUnits": 100,
+                            "combatStats": {
+                                "physicalAttack": 1798168140,
+                                "magicalAttack": 0,
+                                "hp": 3038720652,
+                                "physicalDefense": 1000,
+                                "magicalDefense": 1000,
+                                "attackRangePoints": 309,
+                                "splashRangePoints": 100,
+                                "criticalChancePercent": 70.0,
+                                "criticalDamagePercent": 1000.0,
+                                "dodgeChancePercent": 50.0,
+                                "skillDodgeChancePercent": 90.0,
+                                "skillResistancePercent": 30.0,
+                                "hitChancePercent": 1700.0,
+                                "skillHitChancePercent": 400.0
+                            }
+                        },
+                        {
+                            "unitCode": "u80019-isabel",
+                            "initialDelaySeconds": 20,
+                            "repeatInterval": {
+                                "minSeconds": 3,
+                                "maxSeconds": 5
+                            },
+                            "maxUnits": 100,
+                            "combatStats": {
+                                "physicalAttack": 2035662120,
+                                "magicalAttack": 2035662120,
+                                "hp": 20616289848,
+                                "physicalDefense": 27000,
+                                "magicalDefense": 3000,
+                                "attackRangePoints": 66,
+                                "splashRangePoints": 200,
+                                "criticalChancePercent": 50.0,
+                                "criticalDamagePercent": 700.0,
+                                "dodgeChancePercent": 30.0,
+                                "skillDodgeChancePercent": 200.0,
+                                "skillResistancePercent": 95.0,
+                                "hitChancePercent": 900.0,
+                                "skillHitChancePercent": 900.0
+                            }
+                        },
+                        {
+                            "unitCode": "u80024-pookie",
+                            "initialDelaySeconds": 2,
+                            "repeatInterval": {
+                                "minSeconds": 3,
+                                "maxSeconds": 5
+                            },
+                            "maxUnits": 10,
+                            "combatStats": {
+                                "physicalAttack": 3686439780,
+                                "magicalAttack": 3686439780,
+                                "hp": 1267891218,
+                                "physicalDefense": 1000,
+                                "magicalDefense": 1000,
+                                "attackRangePoints": 161,
+                                "splashRangePoints": 100,
+                                "criticalChancePercent": 10.0,
+                                "criticalDamagePercent": 300.0,
+                                "dodgeChancePercent": 0.0,
+                                "skillDodgeChancePercent": 0.0,
+                                "skillResistancePercent": 0.0,
+                                "hitChancePercent": 0.0,
+                                "skillHitChancePercent": 0.0
+                            }
+                        }
+                    ]
+                }
+            ],
+            "gimmicks": [
+                {
+                    "kind": "MINERAL_CAP_REDUCTION",
+                    "percent": 60.0,
+                    "descriptionKey": "CUSTOM:V2_ENDLESS_MINERAL_CAP_REDUCTION",
+                    "icon": "endless_gimmick_icon_mineralmax.png",
+                    "descriptionArgs": [
+                        60.0
+                    ]
+                },
+                {
+                    "kind": "MINERAL_REGEN_REDUCTION",
+                    "percent": 40.0,
+                    "descriptionKey": "CUSTOM:V2_ENDLESS_MINERAL_REGEN_REDUCTION",
+                    "icon": "endless_gimmick_icon_mineralregen.png",
+                    "descriptionArgs": [
+                        40.0
+                    ]
+                },
+                {
+                    "kind": "ELEMENT_BUFF",
+                    "percent": 300,
+                    "descriptionKey": "CUSTOM:V2_ENDLESS_ELEMENT_BUFF",
+                    "icon": "endless_gimmick_icon_elementup_fire.png",
+                    "elementType": "FIRE",
+                    "descriptionArgs": [
+                        {
+                            "key": "CUSTOM:ENDLESS_ELEMENT_fire"
+                        },
+                        300
+                    ]
+                }
+            ]
+        },
+        {
+            "stageId": "endless-332",
+            "mode": "endless",
+            "environment": {
+                "mapLengthPoints": 1100,
+                "featherCost": 10,
+                "timeLimitSeconds": 90,
+                "rescueTarget": 10,
+                "cageHp": 150000000
+            },
+            "battleTypeKey": "CUSTOM:ENDLESS_BATTLE_TYPE_TIMEATTACK",
+            "spawnWaves": [
+                {
+                    "when": {
+                        "kind": "STAGE_START"
+                    },
+                    "units": [
+                        {
+                            "unitCode": "u50039-enemy04",
+                            "initialDelaySeconds": 3,
+                            "repeatInterval": {
+                                "minSeconds": 2,
+                                "maxSeconds": 3
+                            },
+                            "maxUnits": 100,
+                            "combatStats": {
+                                "physicalAttack": 535485600,
+                                "magicalAttack": 59497200,
+                                "hp": 5937205800,
+                                "physicalDefense": 546800,
+                                "magicalDefense": 556800,
+                                "attackRangePoints": 188,
+                                "splashRangePoints": 0,
+                                "criticalChancePercent": 0.0,
+                                "criticalDamagePercent": 100.0,
+                                "dodgeChancePercent": 30.0,
+                                "skillDodgeChancePercent": 30.0,
+                                "skillResistancePercent": 30.0,
+                                "hitChancePercent": 50.0,
+                                "skillHitChancePercent": 50.0
+                            }
+                        },
+                        {
+                            "unitCode": "u80037-onyx",
+                            "initialDelaySeconds": 5,
+                            "repeatInterval": {
+                                "minSeconds": 2,
+                                "maxSeconds": 3
+                            },
+                            "maxUnits": 100,
+                            "combatStats": {
+                                "physicalAttack": 459824400,
+                                "magicalAttack": 51091200,
+                                "hp": 3974115840,
+                                "physicalDefense": 58680,
+                                "magicalDefense": 0,
+                                "attackRangePoints": 279,
+                                "splashRangePoints": 0,
+                                "criticalChancePercent": 415.0,
+                                "criticalDamagePercent": 300.0,
+                                "dodgeChancePercent": 30.0,
+                                "skillDodgeChancePercent": 30.0,
+                                "skillResistancePercent": 30.0,
+                                "hitChancePercent": 50.0,
+                                "skillHitChancePercent": 50.0
+                            }
+                        },
+                        {
+                            "unitCode": "u90097-grill",
+                            "initialDelaySeconds": 5,
+                            "repeatInterval": {
+                                "minSeconds": 2,
+                                "maxSeconds": 3
+                            },
+                            "maxUnits": 100,
+                            "combatStats": {
+                                "physicalAttack": 571370400,
+                                "magicalAttack": 63484200,
+                                "hp": 4571715480,
+                                "physicalDefense": 0,
+                                "magicalDefense": 0,
+                                "attackRangePoints": 207,
+                                "splashRangePoints": 250,
+                                "criticalChancePercent": 0.0,
+                                "criticalDamagePercent": 100.0,
+                                "dodgeChancePercent": 30.0,
+                                "skillDodgeChancePercent": 30.0,
+                                "skillResistancePercent": 30.0,
+                                "hitChancePercent": 50.0,
+                                "skillHitChancePercent": 50.0
+                            }
+                        },
+                        {
+                            "unitCode": "u80016-adi",
+                            "initialDelaySeconds": 3,
+                            "repeatInterval": {
+                                "minSeconds": 2,
+                                "maxSeconds": 3
+                            },
+                            "maxUnits": 100,
+                            "combatStats": {
+                                "physicalAttack": 282150180,
+                                "magicalAttack": 282150180,
+                                "hp": 7104929748,
+                                "physicalDefense": 27000,
+                                "magicalDefense": 1000,
+                                "attackRangePoints": 87,
+                                "splashRangePoints": 10,
+                                "criticalChancePercent": 10.0,
+                                "criticalDamagePercent": 300.0,
+                                "dodgeChancePercent": 50.0,
+                                "skillDodgeChancePercent": 200.0,
+                                "skillResistancePercent": 95.0,
+                                "hitChancePercent": 100.0,
+                                "skillHitChancePercent": 100.0
+                            }
+                        },
+                        {
+                            "unitCode": "u80014-dorby",
+                            "initialDelaySeconds": 5,
+                            "repeatInterval": {
+                                "minSeconds": 2,
+                                "maxSeconds": 3
+                            },
+                            "maxUnits": 100,
+                            "combatStats": {
+                                "physicalAttack": 2774211840,
+                                "magicalAttack": 0,
+                                "hp": 13632825912,
+                                "physicalDefense": 1000,
+                                "magicalDefense": 100000,
+                                "attackRangePoints": 64,
+                                "splashRangePoints": 10,
+                                "criticalChancePercent": 60.0,
+                                "criticalDamagePercent": 1000.0,
+                                "dodgeChancePercent": 75.0,
+                                "skillDodgeChancePercent": 90.0,
+                                "skillResistancePercent": 25.0,
+                                "hitChancePercent": 1400.0,
+                                "skillHitChancePercent": 400.0
+                            }
+                        },
+                        {
+                            "unitCode": "u80025-shuky",
+                            "initialDelaySeconds": 6,
+                            "repeatInterval": {
+                                "minSeconds": 3,
+                                "maxSeconds": 4
+                            },
+                            "maxUnits": 100,
+                            "combatStats": {
+                                "physicalAttack": 0,
+                                "magicalAttack": 2314912500,
+                                "hp": 4459151952,
+                                "physicalDefense": 1000,
+                                "magicalDefense": 1000,
+                                "attackRangePoints": 366,
+                                "splashRangePoints": 300,
+                                "criticalChancePercent": 40.0,
+                                "criticalDamagePercent": 700.0,
+                                "dodgeChancePercent": 50.0,
+                                "skillDodgeChancePercent": 90.0,
+                                "skillResistancePercent": 30.0,
+                                "hitChancePercent": 1700.0,
+                                "skillHitChancePercent": 400.0
+                            }
+                        },
+                        {
+                            "unitCode": "u80019-isabel",
+                            "initialDelaySeconds": 20,
+                            "repeatInterval": {
+                                "minSeconds": 3,
+                                "maxSeconds": 5
+                            },
+                            "maxUnits": 100,
+                            "combatStats": {
+                                "physicalAttack": 2042569800,
+                                "magicalAttack": 2042569800,
+                                "hp": 21314789040,
+                                "physicalDefense": 27000,
+                                "magicalDefense": 3000,
+                                "attackRangePoints": 66,
+                                "splashRangePoints": 200,
+                                "criticalChancePercent": 50.0,
+                                "criticalDamagePercent": 700.0,
+                                "dodgeChancePercent": 30.0,
+                                "skillDodgeChancePercent": 200.0,
+                                "skillResistancePercent": 95.0,
+                                "hitChancePercent": 900.0,
+                                "skillHitChancePercent": 900.0
+                            }
+                        },
+                        {
+                            "unitCode": "u80018-dounus",
+                            "initialDelaySeconds": 2,
+                            "repeatInterval": {
+                                "minSeconds": 3,
+                                "maxSeconds": 5
+                            },
+                            "maxUnits": 10,
+                            "combatStats": {
+                                "physicalAttack": 9247320,
+                                "magicalAttack": 9247320,
+                                "hp": 23595275460,
+                                "physicalDefense": 9000,
+                                "magicalDefense": 9000,
+                                "attackRangePoints": 85,
+                                "splashRangePoints": 100,
+                                "criticalChancePercent": 10.0,
+                                "criticalDamagePercent": 300.0,
+                                "dodgeChancePercent": 50.0,
+                                "skillDodgeChancePercent": 50.0,
+                                "skillResistancePercent": 30.0,
+                                "hitChancePercent": 50.0,
+                                "skillHitChancePercent": 50.0
+                            }
+                        }
+                    ]
+                }
+            ],
+            "gimmicks": [
+                {
+                    "kind": "MINERAL_CAP_REDUCTION",
+                    "percent": 40.0,
+                    "descriptionKey": "CUSTOM:V2_ENDLESS_MINERAL_CAP_REDUCTION",
+                    "icon": "endless_gimmick_icon_mineralmax.png",
+                    "descriptionArgs": [
+                        40.0
+                    ]
+                },
+                {
+                    "kind": "MINERAL_REGEN_REDUCTION",
+                    "percent": 60.0,
+                    "descriptionKey": "CUSTOM:V2_ENDLESS_MINERAL_REGEN_REDUCTION",
+                    "icon": "endless_gimmick_icon_mineralregen.png",
+                    "descriptionArgs": [
+                        60.0
+                    ]
+                },
+                {
+                    "kind": "ELEMENT_BUFF",
+                    "percent": 300,
+                    "descriptionKey": "CUSTOM:V2_ENDLESS_ELEMENT_BUFF",
+                    "icon": "endless_gimmick_icon_elementup_water.png",
+                    "elementType": "WATER",
+                    "descriptionArgs": [
+                        {
+                            "key": "CUSTOM:ENDLESS_ELEMENT_water"
+                        },
+                        300
+                    ]
+                }
+            ]
+        },
+        {
+            "stageId": "endless-333",
+            "mode": "endless",
+            "environment": {
+                "mapLengthPoints": 1125,
+                "featherCost": 10,
+                "rescueTarget": 10
+            },
+            "battleTypeKey": "CUSTOM:ENDLESS_BATTLE_TYPE_OFFENCE",
+            "spawnWaves": [
+                {
+                    "when": {
+                        "kind": "STAGE_START"
+                    },
+                    "units": [
+                        {
+                            "unitCode": "u50039-enemy04",
+                            "initialDelaySeconds": 6,
+                            "repeatInterval": {
+                                "minSeconds": 2,
+                                "maxSeconds": 3
+                            },
+                            "maxUnits": 100,
+                            "combatStats": {
+                                "physicalAttack": 596996000,
+                                "magicalAttack": 66332000,
+                                "hp": 7155144150,
+                                "physicalDefense": 548600,
+                                "magicalDefense": 558600,
+                                "attackRangePoints": 188,
+                                "splashRangePoints": 0,
+                                "criticalChancePercent": 0.0,
+                                "criticalDamagePercent": 100.0,
+                                "dodgeChancePercent": 30.0,
+                                "skillDodgeChancePercent": 30.0,
+                                "skillResistancePercent": 30.0,
+                                "hitChancePercent": 50.0,
+                                "skillHitChancePercent": 50.0
+                            }
+                        },
+                        {
+                            "unitCode": "u80037-onyx",
+                            "initialDelaySeconds": 2,
+                            "repeatInterval": {
+                                "minSeconds": 2,
+                                "maxSeconds": 3
+                            },
+                            "maxUnits": 3,
+                            "combatStats": {
+                                "physicalAttack": 512644000,
+                                "magicalAttack": 56960000,
+                                "hp": 4789353100,
+                                "physicalDefense": 58860,
+                                "magicalDefense": 0,
+                                "attackRangePoints": 279,
+                                "splashRangePoints": 0,
+                                "criticalChancePercent": 416.0,
+                                "criticalDamagePercent": 300.0,
+                                "dodgeChancePercent": 30.0,
+                                "skillDodgeChancePercent": 30.0,
+                                "skillResistancePercent": 30.0,
+                                "hitChancePercent": 50.0,
+                                "skillHitChancePercent": 50.0
+                            }
+                        },
+                        {
+                            "unitCode": "u90097-grill",
+                            "initialDelaySeconds": 5,
+                            "repeatInterval": {
+                                "minSeconds": 2,
+                                "maxSeconds": 3
+                            },
+                            "maxUnits": 100,
+                            "combatStats": {
+                                "physicalAttack": 637004000,
+                                "magicalAttack": 70778000,
+                                "hp": 5509540400,
+                                "physicalDefense": 0,
+                                "magicalDefense": 0,
+                                "attackRangePoints": 207,
+                                "splashRangePoints": 250,
+                                "criticalChancePercent": 0.0,
+                                "criticalDamagePercent": 100.0,
+                                "dodgeChancePercent": 30.0,
+                                "skillDodgeChancePercent": 30.0,
+                                "skillResistancePercent": 30.0,
+                                "hitChancePercent": 50.0,
+                                "skillHitChancePercent": 50.0
+                            }
+                        },
+                        {
+                            "unitCode": "u80015-jane",
+                            "initialDelaySeconds": 3,
+                            "repeatInterval": {
+                                "minSeconds": 2,
+                                "maxSeconds": 3
+                            },
+                            "maxUnits": 100,
+                            "combatStats": {
+                                "physicalAttack": 1076495400,
+                                "magicalAttack": 0,
+                                "hp": 8562410430,
+                                "physicalDefense": 1000,
+                                "magicalDefense": 100000,
+                                "attackRangePoints": 79,
+                                "splashRangePoints": 10,
+                                "criticalChancePercent": 10.0,
+                                "criticalDamagePercent": 300.0,
+                                "dodgeChancePercent": 50.0,
+                                "skillDodgeChancePercent": 90.0,
+                                "skillResistancePercent": 90.0,
+                                "hitChancePercent": 100.0,
+                                "skillHitChancePercent": 100.0
+                            }
+                        },
+                        {
+                            "unitCode": "u80020-obed",
+                            "initialDelaySeconds": 5,
+                            "repeatInterval": {
+                                "minSeconds": 2,
+                                "maxSeconds": 3
+                            },
+                            "maxUnits": 100,
+                            "combatStats": {
+                                "physicalAttack": 0,
+                                "magicalAttack": 3608362200,
+                                "hp": 16429417025,
+                                "physicalDefense": 100000,
+                                "magicalDefense": 1000,
+                                "attackRangePoints": 124,
+                                "splashRangePoints": 300,
+                                "criticalChancePercent": 35.0,
+                                "criticalDamagePercent": 700.0,
+                                "dodgeChancePercent": 75.0,
+                                "skillDodgeChancePercent": 90.0,
+                                "skillResistancePercent": 25.0,
+                                "hitChancePercent": 1400.0,
+                                "skillHitChancePercent": 400.0
+                            }
+                        },
+                        {
+                            "unitCode": "u80032-kirara",
+                            "initialDelaySeconds": 6,
+                            "repeatInterval": {
+                                "minSeconds": 3,
+                                "maxSeconds": 4
+                            },
+                            "maxUnits": 100,
+                            "combatStats": {
+                                "physicalAttack": 759065600,
+                                "magicalAttack": 759065600,
+                                "hp": 2931211115,
+                                "physicalDefense": 1000,
+                                "magicalDefense": 1000,
+                                "attackRangePoints": 271,
+                                "splashRangePoints": 200,
+                                "criticalChancePercent": 10.0,
+                                "criticalDamagePercent": 300.0,
+                                "dodgeChancePercent": 50.0,
+                                "skillDodgeChancePercent": 90.0,
+                                "skillResistancePercent": 30.0,
+                                "hitChancePercent": 400.0,
+                                "skillHitChancePercent": 1700.0
+                            }
+                        },
+                        {
+                            "unitCode": "u80019-isabel",
+                            "initialDelaySeconds": 20,
+                            "repeatInterval": {
+                                "minSeconds": 3,
+                                "maxSeconds": 5
+                            },
+                            "maxUnits": 100,
+                            "combatStats": {
+                                "physicalAttack": 2277197000,
+                                "magicalAttack": 2277197000,
+                                "hp": 25687231535,
+                                "physicalDefense": 27000,
+                                "magicalDefense": 3000,
+                                "attackRangePoints": 66,
+                                "splashRangePoints": 200,
+                                "criticalChancePercent": 50.0,
+                                "criticalDamagePercent": 700.0,
+                                "dodgeChancePercent": 30.0,
+                                "skillDodgeChancePercent": 200.0,
+                                "skillResistancePercent": 95.0,
+                                "hitChancePercent": 900.0,
+                                "skillHitChancePercent": 900.0
+                            }
+                        },
+                        {
+                            "unitCode": "u80018-dounus",
+                            "initialDelaySeconds": 22,
+                            "repeatInterval": {
+                                "minSeconds": 3,
+                                "maxSeconds": 5
+                            },
+                            "maxUnits": 100,
+                            "combatStats": {
+                                "physicalAttack": 10309600,
+                                "magicalAttack": 10309600,
+                                "hp": 28435529325,
+                                "physicalDefense": 9000,
+                                "magicalDefense": 9000,
+                                "attackRangePoints": 85,
+                                "splashRangePoints": 100,
+                                "criticalChancePercent": 10.0,
+                                "criticalDamagePercent": 300.0,
+                                "dodgeChancePercent": 50.0,
+                                "skillDodgeChancePercent": 50.0,
+                                "skillResistancePercent": 30.0,
+                                "hitChancePercent": 50.0,
+                                "skillHitChancePercent": 50.0
+                            }
+                        }
+                    ]
+                }
+            ],
+            "gimmicks": [
+                {
+                    "kind": "MINERAL_REGEN_REDUCTION",
+                    "percent": 40.0,
+                    "descriptionKey": "CUSTOM:V2_ENDLESS_MINERAL_REGEN_REDUCTION",
+                    "icon": "endless_gimmick_icon_mineralregen.png",
+                    "descriptionArgs": [
+                        40.0
+                    ]
+                },
+                {
+                    "kind": "UNIT_STAT_REDUCTION",
+                    "percent": 60.0,
+                    "descriptionKey": "CUSTOM:V2_ENDLESS_UNIT_STAT_REDUCTION",
+                    "icon": "endless_gimmick_icon_unitdebuff.png",
+                    "descriptionArgs": [
+                        60.0
+                    ]
+                },
+                {
+                    "kind": "ELEMENT_BUFF",
+                    "percent": 300,
+                    "descriptionKey": "CUSTOM:V2_ENDLESS_ELEMENT_BUFF",
+                    "icon": "endless_gimmick_icon_elementup_tree.png",
+                    "elementType": "TREE",
+                    "descriptionArgs": [
+                        {
+                            "key": "CUSTOM:ENDLESS_ELEMENT_tree"
+                        },
+                        300
+                    ]
+                }
+            ]
+        },
+        {
+            "stageId": "endless-334",
+            "mode": "endless",
+            "environment": {
+                "mapLengthPoints": 1150,
+                "featherCost": 10,
+                "rescueTarget": 10
+            },
+            "battleTypeKey": "CUSTOM:ENDLESS_BATTLE_TYPE_OFFENCE",
+            "spawnWaves": [
+                {
+                    "when": {
+                        "kind": "STAGE_START"
+                    },
+                    "units": [
+                        {
+                            "unitCode": "u50039-enemy04",
+                            "initialDelaySeconds": 6,
+                            "repeatInterval": {
+                                "minSeconds": 2,
+                                "maxSeconds": 3
+                            },
+                            "maxUnits": 100,
+                            "combatStats": {
+                                "physicalAttack": 599008000,
+                                "magicalAttack": 66556000,
+                                "hp": 7384958280,
+                                "physicalDefense": 550400,
+                                "magicalDefense": 560400,
+                                "attackRangePoints": 188,
+                                "splashRangePoints": 0,
+                                "criticalChancePercent": 0.0,
+                                "criticalDamagePercent": 100.0,
+                                "dodgeChancePercent": 40.0,
+                                "skillDodgeChancePercent": 40.0,
+                                "skillResistancePercent": 40.0,
+                                "hitChancePercent": 50.0,
+                                "skillHitChancePercent": 50.0
+                            }
+                        },
+                        {
+                            "unitCode": "u80037-onyx",
+                            "initialDelaySeconds": 5,
+                            "repeatInterval": {
+                                "minSeconds": 2,
+                                "maxSeconds": 3
+                            },
+                            "maxUnits": 100,
+                            "combatStats": {
+                                "physicalAttack": 514372000,
+                                "magicalAttack": 57152000,
+                                "hp": 4943181600,
+                                "physicalDefense": 59040,
+                                "magicalDefense": 0,
+                                "attackRangePoints": 279,
+                                "splashRangePoints": 0,
+                                "criticalChancePercent": 417.0,
+                                "criticalDamagePercent": 300.0,
+                                "dodgeChancePercent": 40.0,
+                                "skillDodgeChancePercent": 40.0,
+                                "skillResistancePercent": 40.0,
+                                "hitChancePercent": 50.0,
+                                "skillHitChancePercent": 50.0
+                            }
+                        },
+                        {
+                            "unitCode": "u90097-grill",
+                            "initialDelaySeconds": 3,
+                            "repeatInterval": {
+                                "minSeconds": 2,
+                                "maxSeconds": 3
+                            },
+                            "maxUnits": 100,
+                            "combatStats": {
+                                "physicalAttack": 639150000,
+                                "magicalAttack": 71016000,
+                                "hp": 5686500960,
+                                "physicalDefense": 0,
+                                "magicalDefense": 0,
+                                "attackRangePoints": 207,
+                                "splashRangePoints": 250,
+                                "criticalChancePercent": 0.0,
+                                "criticalDamagePercent": 100.0,
+                                "dodgeChancePercent": 40.0,
+                                "skillDodgeChancePercent": 40.0,
+                                "skillResistancePercent": 40.0,
+                                "hitChancePercent": 50.0,
+                                "skillHitChancePercent": 50.0
+                            }
+                        },
+                        {
+                            "unitCode": "u80013-nikita",
+                            "initialDelaySeconds": 3,
+                            "repeatInterval": {
+                                "minSeconds": 2,
+                                "maxSeconds": 3
+                            },
+                            "maxUnits": 100,
+                            "combatStats": {
+                                "physicalAttack": 0,
+                                "magicalAttack": 1543034000,
+                                "hp": 8837423784,
+                                "physicalDefense": 100000,
+                                "magicalDefense": 27000,
+                                "attackRangePoints": 57,
+                                "splashRangePoints": 10,
+                                "criticalChancePercent": 10.0,
+                                "criticalDamagePercent": 300.0,
+                                "dodgeChancePercent": 75.0,
+                                "skillDodgeChancePercent": 50.0,
+                                "skillResistancePercent": 50.0,
+                                "hitChancePercent": 100.0,
+                                "skillHitChancePercent": 100.0
+                            }
+                        },
+                        {
+                            "unitCode": "u80014-dorby",
+                            "initialDelaySeconds": 5,
+                            "repeatInterval": {
+                                "minSeconds": 2,
+                                "maxSeconds": 3
+                            },
+                            "maxUnits": 100,
+                            "combatStats": {
+                                "physicalAttack": 3103306400,
+                                "magicalAttack": 0,
+                                "hp": 16957108224,
+                                "physicalDefense": 1000,
+                                "magicalDefense": 100000,
+                                "attackRangePoints": 64,
+                                "splashRangePoints": 10,
+                                "criticalChancePercent": 60.0,
+                                "criticalDamagePercent": 1000.0,
+                                "dodgeChancePercent": 75.0,
+                                "skillDodgeChancePercent": 90.0,
+                                "skillResistancePercent": 25.0,
+                                "hitChancePercent": 1400.0,
+                                "skillHitChancePercent": 400.0
+                            }
+                        },
+                        {
+                            "unitCode": "u80038-dice",
+                            "initialDelaySeconds": 6,
+                            "repeatInterval": {
+                                "minSeconds": 3,
+                                "maxSeconds": 4
+                            },
+                            "maxUnits": 100,
+                            "combatStats": {
+                                "physicalAttack": 2018303800,
+                                "magicalAttack": 0,
+                                "hp": 3907753668,
+                                "physicalDefense": 1000,
+                                "magicalDefense": 1000,
+                                "attackRangePoints": 309,
+                                "splashRangePoints": 100,
+                                "criticalChancePercent": 70.0,
+                                "criticalDamagePercent": 1000.0,
+                                "dodgeChancePercent": 50.0,
+                                "skillDodgeChancePercent": 90.0,
+                                "skillResistancePercent": 30.0,
+                                "hitChancePercent": 1700.0,
+                                "skillHitChancePercent": 400.0
+                            }
+                        },
+                        {
+                            "unitCode": "u80019-isabel",
+                            "initialDelaySeconds": 20,
+                            "repeatInterval": {
+                                "minSeconds": 3,
+                                "maxSeconds": 5
+                            },
+                            "maxUnits": 100,
+                            "combatStats": {
+                                "physicalAttack": 2284872200,
+                                "magicalAttack": 2284872200,
+                                "hp": 26512271604,
+                                "physicalDefense": 27000,
+                                "magicalDefense": 3000,
+                                "attackRangePoints": 66,
+                                "splashRangePoints": 200,
+                                "criticalChancePercent": 50.0,
+                                "criticalDamagePercent": 700.0,
+                                "dodgeChancePercent": 30.0,
+                                "skillDodgeChancePercent": 200.0,
+                                "skillResistancePercent": 95.0,
+                                "hitChancePercent": 900.0,
+                                "skillHitChancePercent": 900.0
+                            }
+                        },
+                        {
+                            "unitCode": "u80024-pookie",
+                            "initialDelaySeconds": 22,
+                            "repeatInterval": {
+                                "minSeconds": 3,
+                                "maxSeconds": 5
+                            },
+                            "maxUnits": 100,
+                            "combatStats": {
+                                "physicalAttack": 4137741800,
+                                "magicalAttack": 4137741800,
+                                "hp": 1630491156,
+                                "physicalDefense": 1000,
+                                "magicalDefense": 1000,
+                                "attackRangePoints": 161,
+                                "splashRangePoints": 100,
+                                "criticalChancePercent": 10.0,
+                                "criticalDamagePercent": 300.0,
+                                "dodgeChancePercent": 0.0,
+                                "skillDodgeChancePercent": 0.0,
+                                "skillResistancePercent": 0.0,
+                                "hitChancePercent": 0.0,
+                                "skillHitChancePercent": 0.0
+                            }
+                        }
+                    ]
+                }
+            ],
+            "gimmicks": [
+                {
+                    "kind": "MINERAL_CAP_REDUCTION",
+                    "percent": 60.0,
+                    "descriptionKey": "CUSTOM:V2_ENDLESS_MINERAL_CAP_REDUCTION",
+                    "icon": "endless_gimmick_icon_mineralmax.png",
+                    "descriptionArgs": [
+                        60.0
+                    ]
+                },
+                {
+                    "kind": "MINERAL_REGEN_REDUCTION",
+                    "percent": 40.0,
+                    "descriptionKey": "CUSTOM:V2_ENDLESS_MINERAL_REGEN_REDUCTION",
+                    "icon": "endless_gimmick_icon_mineralregen.png",
+                    "descriptionArgs": [
+                        40.0
+                    ]
+                },
+                {
+                    "kind": "ELEMENT_DEBUFF",
+                    "percent": 90,
+                    "descriptionKey": "CUSTOM:V2_ENDLESS_ELEMENT_DEBUFF",
+                    "icon": "endless_gimmick_icon_elementdown_fire.png",
+                    "elementType": "FIRE",
+                    "descriptionArgs": [
+                        {
+                            "key": "CUSTOM:ENDLESS_ELEMENT_fire"
+                        },
+                        90
+                    ]
+                }
+            ]
+        },
+        {
+            "stageId": "endless-335",
+            "mode": "endless",
+            "environment": {
+                "mapLengthPoints": 1175,
+                "featherCost": 10,
+                "timeLimitSeconds": 90,
+                "rescueTarget": 10,
+                "cageHp": 250000000
+            },
+            "battleTypeKey": "CUSTOM:ENDLESS_BATTLE_TYPE_TIMEATTACK",
+            "spawnWaves": [
+                {
+                    "when": {
+                        "kind": "STAGE_START"
+                    },
+                    "units": [
+                        {
+                            "unitCode": "u50039-enemy04",
+                            "initialDelaySeconds": 6,
+                            "repeatInterval": {
+                                "minSeconds": 2,
+                                "maxSeconds": 3
+                            },
+                            "maxUnits": 100,
+                            "combatStats": {
+                                "physicalAttack": 601020000,
+                                "magicalAttack": 66780000,
+                                "hp": 7410339720,
+                                "physicalDefense": 552200,
+                                "magicalDefense": 562200,
+                                "attackRangePoints": 188,
+                                "splashRangePoints": 0,
+                                "criticalChancePercent": 0.0,
+                                "criticalDamagePercent": 100.0,
+                                "dodgeChancePercent": 40.0,
+                                "skillDodgeChancePercent": 40.0,
+                                "skillResistancePercent": 40.0,
+                                "hitChancePercent": 50.0,
+                                "skillHitChancePercent": 50.0
+                            }
+                        },
+                        {
+                            "unitCode": "u80037-onyx",
+                            "initialDelaySeconds": 5,
+                            "repeatInterval": {
+                                "minSeconds": 2,
+                                "maxSeconds": 3
+                            },
+                            "maxUnits": 100,
+                            "combatStats": {
+                                "physicalAttack": 516098000,
+                                "magicalAttack": 57344000,
+                                "hp": 4960171440,
+                                "physicalDefense": 59220,
+                                "magicalDefense": 0,
+                                "attackRangePoints": 279,
+                                "splashRangePoints": 0,
+                                "criticalChancePercent": 419.0,
+                                "criticalDamagePercent": 300.0,
+                                "dodgeChancePercent": 40.0,
+                                "skillDodgeChancePercent": 40.0,
+                                "skillResistancePercent": 40.0,
+                                "hitChancePercent": 50.0,
+                                "skillHitChancePercent": 50.0
+                            }
+                        },
+                        {
+                            "unitCode": "u90097-grill",
+                            "initialDelaySeconds": 3,
+                            "repeatInterval": {
+                                "minSeconds": 2,
+                                "maxSeconds": 3
+                            },
+                            "maxUnits": 100,
+                            "combatStats": {
+                                "physicalAttack": 641298000,
+                                "magicalAttack": 71254000,
+                                "hp": 5706043560,
+                                "physicalDefense": 0,
+                                "magicalDefense": 0,
+                                "attackRangePoints": 207,
+                                "splashRangePoints": 250,
+                                "criticalChancePercent": 0.0,
+                                "criticalDamagePercent": 100.0,
+                                "dodgeChancePercent": 40.0,
+                                "skillDodgeChancePercent": 40.0,
+                                "skillResistancePercent": 40.0,
+                                "hitChancePercent": 50.0,
+                                "skillHitChancePercent": 50.0
+                            }
+                        },
+                        {
+                            "unitCode": "u80016-adi",
+                            "initialDelaySeconds": 3,
+                            "repeatInterval": {
+                                "minSeconds": 2,
+                                "maxSeconds": 3
+                            },
+                            "maxUnits": 100,
+                            "combatStats": {
+                                "physicalAttack": 316680800,
+                                "magicalAttack": 316680800,
+                                "hp": 8867796840,
+                                "physicalDefense": 27000,
+                                "magicalDefense": 1000,
+                                "attackRangePoints": 87,
+                                "splashRangePoints": 10,
+                                "criticalChancePercent": 10.0,
+                                "criticalDamagePercent": 300.0,
+                                "dodgeChancePercent": 50.0,
+                                "skillDodgeChancePercent": 200.0,
+                                "skillResistancePercent": 95.0,
+                                "hitChancePercent": 100.0,
+                                "skillHitChancePercent": 100.0
+                            }
+                        },
+                        {
+                            "unitCode": "u80020-obed",
+                            "initialDelaySeconds": 5,
+                            "repeatInterval": {
+                                "minSeconds": 2,
+                                "maxSeconds": 3
+                            },
+                            "maxUnits": 100,
+                            "combatStats": {
+                                "physicalAttack": 0,
+                                "magicalAttack": 3632685800,
+                                "hp": 17015387508,
+                                "physicalDefense": 100000,
+                                "magicalDefense": 1000,
+                                "attackRangePoints": 124,
+                                "splashRangePoints": 300,
+                                "criticalChancePercent": 35.0,
+                                "criticalDamagePercent": 700.0,
+                                "dodgeChancePercent": 75.0,
+                                "skillDodgeChancePercent": 90.0,
+                                "skillResistancePercent": 25.0,
+                                "hitChancePercent": 1400.0,
+                                "skillHitChancePercent": 400.0
+                            }
+                        },
+                        {
+                            "unitCode": "u80025-shuky",
+                            "initialDelaySeconds": 5,
+                            "repeatInterval": {
+                                "minSeconds": 3,
+                                "maxSeconds": 4
+                            },
+                            "maxUnits": 100,
+                            "combatStats": {
+                                "physicalAttack": 0,
+                                "magicalAttack": 2598220400,
+                                "hp": 5565551796,
+                                "physicalDefense": 1000,
+                                "magicalDefense": 1000,
+                                "attackRangePoints": 366,
+                                "splashRangePoints": 300,
+                                "criticalChancePercent": 40.0,
+                                "criticalDamagePercent": 700.0,
+                                "dodgeChancePercent": 50.0,
+                                "skillDodgeChancePercent": 90.0,
+                                "skillResistancePercent": 30.0,
+                                "hitChancePercent": 1700.0,
+                                "skillHitChancePercent": 400.0
+                            }
+                        },
+                        {
+                            "unitCode": "u80019-isabel",
+                            "initialDelaySeconds": 20,
+                            "repeatInterval": {
+                                "minSeconds": 3,
+                                "maxSeconds": 5
+                            },
+                            "maxUnits": 100,
+                            "combatStats": {
+                                "physicalAttack": 2292547400,
+                                "magicalAttack": 2292547400,
+                                "hp": 26603390520,
+                                "physicalDefense": 27000,
+                                "magicalDefense": 3000,
+                                "attackRangePoints": 66,
+                                "splashRangePoints": 200,
+                                "criticalChancePercent": 50.0,
+                                "criticalDamagePercent": 700.0,
+                                "dodgeChancePercent": 30.0,
+                                "skillDodgeChancePercent": 200.0,
+                                "skillResistancePercent": 95.0,
+                                "hitChancePercent": 900.0,
+                                "skillHitChancePercent": 900.0
+                            }
+                        },
+                        {
+                            "unitCode": "u80018-dounus",
+                            "initialDelaySeconds": 2,
+                            "repeatInterval": {
+                                "minSeconds": 3,
+                                "maxSeconds": 5
+                            },
+                            "maxUnits": 10,
+                            "combatStats": {
+                                "physicalAttack": 10379200,
+                                "magicalAttack": 10379200,
+                                "hp": 29449708848,
+                                "physicalDefense": 9000,
+                                "magicalDefense": 9000,
+                                "attackRangePoints": 85,
+                                "splashRangePoints": 100,
+                                "criticalChancePercent": 10.0,
+                                "criticalDamagePercent": 300.0,
+                                "dodgeChancePercent": 50.0,
+                                "skillDodgeChancePercent": 50.0,
+                                "skillResistancePercent": 30.0,
+                                "hitChancePercent": 50.0,
+                                "skillHitChancePercent": 50.0
+                            }
+                        }
+                    ]
+                }
+            ],
+            "gimmicks": [
+                {
+                    "kind": "MINERAL_CAP_REDUCTION",
+                    "percent": 50.0,
+                    "descriptionKey": "CUSTOM:V2_ENDLESS_MINERAL_CAP_REDUCTION",
+                    "icon": "endless_gimmick_icon_mineralmax.png",
+                    "descriptionArgs": [
+                        50.0
+                    ]
+                },
+                {
+                    "kind": "MINERAL_REGEN_REDUCTION",
+                    "percent": 60.0,
+                    "descriptionKey": "CUSTOM:V2_ENDLESS_MINERAL_REGEN_REDUCTION",
+                    "icon": "endless_gimmick_icon_mineralregen.png",
+                    "descriptionArgs": [
+                        60.0
+                    ]
+                },
+                {
+                    "kind": "ELEMENT_DEBUFF",
+                    "percent": 90,
+                    "descriptionKey": "CUSTOM:V2_ENDLESS_ELEMENT_DEBUFF",
+                    "icon": "endless_gimmick_icon_elementdown_water.png",
+                    "elementType": "WATER",
+                    "descriptionArgs": [
+                        {
+                            "key": "CUSTOM:ENDLESS_ELEMENT_water"
+                        },
+                        90
+                    ]
+                }
+            ]
+        },
+        {
+            "stageId": "endless-336",
+            "mode": "endless",
+            "environment": {
+                "mapLengthPoints": 1200,
+                "featherCost": 10,
+                "rescueTarget": 10
+            },
+            "battleTypeKey": "CUSTOM:ENDLESS_BATTLE_TYPE_OFFENCE",
+            "spawnWaves": [
+                {
+                    "when": {
+                        "kind": "STAGE_START"
+                    },
+                    "units": [
+                        {
+                            "unitCode": "u50039-enemy04",
+                            "initialDelaySeconds": 2,
+                            "repeatInterval": {
+                                "minSeconds": 2,
+                                "maxSeconds": 3
+                            },
+                            "maxUnits": 3,
+                            "combatStats": {
+                                "physicalAttack": 603032000,
+                                "magicalAttack": 67002000,
+                                "hp": 8497967040,
+                                "physicalDefense": 554000,
+                                "magicalDefense": 564000,
+                                "attackRangePoints": 188,
+                                "splashRangePoints": 0,
+                                "criticalChancePercent": 0.0,
+                                "criticalDamagePercent": 100.0,
+                                "dodgeChancePercent": 40.0,
+                                "skillDodgeChancePercent": 40.0,
+                                "skillResistancePercent": 40.0,
+                                "hitChancePercent": 50.0,
+                                "skillHitChancePercent": 50.0
+                            }
+                        },
+                        {
+                            "unitCode": "u80037-onyx",
+                            "initialDelaySeconds": 5,
+                            "repeatInterval": {
+                                "minSeconds": 2,
+                                "maxSeconds": 3
+                            },
+                            "maxUnits": 100,
+                            "combatStats": {
+                                "physicalAttack": 517826000,
+                                "magicalAttack": 57536000,
+                                "hp": 5688181440,
+                                "physicalDefense": 59400,
+                                "magicalDefense": 0,
+                                "attackRangePoints": 279,
+                                "splashRangePoints": 0,
+                                "criticalChancePercent": 420.0,
+                                "criticalDamagePercent": 300.0,
+                                "dodgeChancePercent": 40.0,
+                                "skillDodgeChancePercent": 40.0,
+                                "skillResistancePercent": 40.0,
+                                "hitChancePercent": 50.0,
+                                "skillHitChancePercent": 50.0
+                            }
+                        },
+                        {
+                            "unitCode": "u90097-grill",
+                            "initialDelaySeconds": 5,
+                            "repeatInterval": {
+                                "minSeconds": 2,
+                                "maxSeconds": 3
+                            },
+                            "maxUnits": 100,
+                            "combatStats": {
+                                "physicalAttack": 643444000,
+                                "magicalAttack": 71494000,
+                                "hp": 6543527040,
+                                "physicalDefense": 0,
+                                "magicalDefense": 0,
+                                "attackRangePoints": 207,
+                                "splashRangePoints": 250,
+                                "criticalChancePercent": 0.0,
+                                "criticalDamagePercent": 100.0,
+                                "dodgeChancePercent": 40.0,
+                                "skillDodgeChancePercent": 40.0,
+                                "skillResistancePercent": 40.0,
+                                "hitChancePercent": 50.0,
+                                "skillHitChancePercent": 50.0
+                            }
+                        },
+                        {
+                            "unitCode": "u80016-adi",
+                            "initialDelaySeconds": 3,
+                            "repeatInterval": {
+                                "minSeconds": 2,
+                                "maxSeconds": 3
+                            },
+                            "maxUnits": 100,
+                            "combatStats": {
+                                "physicalAttack": 317741000,
+                                "magicalAttack": 317741000,
+                                "hp": 10169337024,
+                                "physicalDefense": 27000,
+                                "magicalDefense": 1000,
+                                "attackRangePoints": 87,
+                                "splashRangePoints": 10,
+                                "criticalChancePercent": 10.0,
+                                "criticalDamagePercent": 300.0,
+                                "dodgeChancePercent": 50.0,
+                                "skillDodgeChancePercent": 200.0,
+                                "skillResistancePercent": 95.0,
+                                "hitChancePercent": 100.0,
+                                "skillHitChancePercent": 100.0
+                            }
+                        },
+                        {
+                            "unitCode": "u80014-dorby",
+                            "initialDelaySeconds": 5,
+                            "repeatInterval": {
+                                "minSeconds": 2,
+                                "maxSeconds": 3
+                            },
+                            "maxUnits": 100,
+                            "combatStats": {
+                                "physicalAttack": 3124155200,
+                                "magicalAttack": 0,
+                                "hp": 19512761760,
+                                "physicalDefense": 1000,
+                                "magicalDefense": 100000,
+                                "attackRangePoints": 64,
+                                "splashRangePoints": 10,
+                                "criticalChancePercent": 60.0,
+                                "criticalDamagePercent": 1000.0,
+                                "dodgeChancePercent": 75.0,
+                                "skillDodgeChancePercent": 90.0,
+                                "skillResistancePercent": 25.0,
+                                "hitChancePercent": 1400.0,
+                                "skillHitChancePercent": 400.0
+                            }
+                        },
+                        {
+                            "unitCode": "u80038-dice",
+                            "initialDelaySeconds": 5,
+                            "repeatInterval": {
+                                "minSeconds": 3,
+                                "maxSeconds": 4
+                            },
+                            "maxUnits": 100,
+                            "combatStats": {
+                                "physicalAttack": 2031863200,
+                                "magicalAttack": 0,
+                                "hp": 4496702400,
+                                "physicalDefense": 1000,
+                                "magicalDefense": 1000,
+                                "attackRangePoints": 309,
+                                "splashRangePoints": 100,
+                                "criticalChancePercent": 70.0,
+                                "criticalDamagePercent": 1000.0,
+                                "dodgeChancePercent": 50.0,
+                                "skillDodgeChancePercent": 90.0,
+                                "skillResistancePercent": 30.0,
+                                "hitChancePercent": 1700.0,
+                                "skillHitChancePercent": 400.0
+                            }
+                        },
+                        {
+                            "unitCode": "u80019-isabel",
+                            "initialDelaySeconds": 15,
+                            "repeatInterval": {
+                                "minSeconds": 3,
+                                "maxSeconds": 5
+                            },
+                            "maxUnits": 100,
+                            "combatStats": {
+                                "physicalAttack": 2300222600,
+                                "magicalAttack": 2300222600,
+                                "hp": 30508011072,
+                                "physicalDefense": 27000,
+                                "magicalDefense": 3000,
+                                "attackRangePoints": 66,
+                                "splashRangePoints": 200,
+                                "criticalChancePercent": 50.0,
+                                "criticalDamagePercent": 700.0,
+                                "dodgeChancePercent": 30.0,
+                                "skillDodgeChancePercent": 200.0,
+                                "skillResistancePercent": 95.0,
+                                "hitChancePercent": 900.0,
+                                "skillHitChancePercent": 900.0
+                            }
+                        },
+                        {
+                            "unitCode": "u80018-dounus",
+                            "initialDelaySeconds": 22,
+                            "repeatInterval": {
+                                "minSeconds": 3,
+                                "maxSeconds": 5
+                            },
+                            "maxUnits": 100,
+                            "combatStats": {
+                                "physicalAttack": 10413800,
+                                "magicalAttack": 10413800,
+                                "hp": 33772087872,
+                                "physicalDefense": 9000,
+                                "magicalDefense": 9000,
+                                "attackRangePoints": 85,
+                                "splashRangePoints": 100,
+                                "criticalChancePercent": 10.0,
+                                "criticalDamagePercent": 300.0,
+                                "dodgeChancePercent": 50.0,
+                                "skillDodgeChancePercent": 50.0,
+                                "skillResistancePercent": 30.0,
+                                "hitChancePercent": 50.0,
+                                "skillHitChancePercent": 50.0
+                            }
+                        }
+                    ]
+                }
+            ],
+            "gimmicks": [
+                {
+                    "kind": "MINERAL_REGEN_REDUCTION",
+                    "percent": 50.0,
+                    "descriptionKey": "CUSTOM:V2_ENDLESS_MINERAL_REGEN_REDUCTION",
+                    "icon": "endless_gimmick_icon_mineralregen.png",
+                    "descriptionArgs": [
+                        50.0
+                    ]
+                },
+                {
+                    "kind": "UNIT_STAT_REDUCTION",
+                    "percent": 60.0,
+                    "descriptionKey": "CUSTOM:V2_ENDLESS_UNIT_STAT_REDUCTION",
+                    "icon": "endless_gimmick_icon_unitdebuff.png",
+                    "descriptionArgs": [
+                        60.0
+                    ]
+                },
+                {
+                    "kind": "ELEMENT_DEBUFF",
+                    "percent": 90,
+                    "descriptionKey": "CUSTOM:V2_ENDLESS_ELEMENT_DEBUFF",
+                    "icon": "endless_gimmick_icon_elementdown_tree.png",
+                    "elementType": "TREE",
+                    "descriptionArgs": [
+                        {
+                            "key": "CUSTOM:ENDLESS_ELEMENT_tree"
+                        },
+                        90
+                    ]
+                }
+            ]
+        },
+        {
+            "stageId": "endless-337",
+            "mode": "endless",
+            "environment": {
+                "mapLengthPoints": 1225,
+                "featherCost": 10,
+                "rescueTarget": 10
+            },
+            "battleTypeKey": "CUSTOM:ENDLESS_BATTLE_TYPE_OFFENCE",
+            "spawnWaves": [
+                {
+                    "when": {
+                        "kind": "STAGE_START"
+                    },
+                    "units": [
+                        {
+                            "unitCode": "u50039-enemy04",
+                            "initialDelaySeconds": 6,
+                            "repeatInterval": {
+                                "minSeconds": 2,
+                                "maxSeconds": 3
+                            },
+                            "maxUnits": 100,
+                            "combatStats": {
+                                "physicalAttack": 605044000,
+                                "magicalAttack": 67226000,
+                                "hp": 7668352860,
+                                "physicalDefense": 555800,
+                                "magicalDefense": 565800,
+                                "attackRangePoints": 188,
+                                "splashRangePoints": 10,
+                                "criticalChancePercent": 0.0,
+                                "criticalDamagePercent": 100.0,
+                                "dodgeChancePercent": 50.0,
+                                "skillDodgeChancePercent": 50.0,
+                                "skillResistancePercent": 50.0,
+                                "hitChancePercent": 50.0,
+                                "skillHitChancePercent": 50.0
+                            }
+                        },
+                        {
+                            "unitCode": "u80037-onyx",
+                            "initialDelaySeconds": 2,
+                            "repeatInterval": {
+                                "minSeconds": 2,
+                                "maxSeconds": 3
+                            },
+                            "maxUnits": 3,
+                            "combatStats": {
+                                "physicalAttack": 519554000,
+                                "magicalAttack": 57728000,
+                                "hp": 5132874950,
+                                "physicalDefense": 59580,
+                                "magicalDefense": 0,
+                                "attackRangePoints": 279,
+                                "splashRangePoints": 300,
+                                "criticalChancePercent": 421.0,
+                                "criticalDamagePercent": 300.0,
+                                "dodgeChancePercent": 50.0,
+                                "skillDodgeChancePercent": 50.0,
+                                "skillResistancePercent": 50.0,
+                                "hitChancePercent": 50.0,
+                                "skillHitChancePercent": 50.0
+                            }
+                        },
+                        {
+                            "unitCode": "u90097-grill",
+                            "initialDelaySeconds": 5,
+                            "repeatInterval": {
+                                "minSeconds": 2,
+                                "maxSeconds": 3
+                            },
+                            "maxUnits": 100,
+                            "combatStats": {
+                                "physicalAttack": 645592000,
+                                "magicalAttack": 71732000,
+                                "hp": 5904718260,
+                                "physicalDefense": 0,
+                                "magicalDefense": 0,
+                                "attackRangePoints": 207,
+                                "splashRangePoints": 100,
+                                "criticalChancePercent": 0.0,
+                                "criticalDamagePercent": 100.0,
+                                "dodgeChancePercent": 50.0,
+                                "skillDodgeChancePercent": 50.0,
+                                "skillResistancePercent": 50.0,
+                                "hitChancePercent": 50.0,
+                                "skillHitChancePercent": 50.0
+                            }
+                        },
+                        {
+                            "unitCode": "u80013-nikita",
+                            "initialDelaySeconds": 3,
+                            "repeatInterval": {
+                                "minSeconds": 2,
+                                "maxSeconds": 3
+                            },
+                            "maxUnits": 100,
+                            "combatStats": {
+                                "physicalAttack": 0,
+                                "magicalAttack": 1558583600,
+                                "hp": 9176558034,
+                                "physicalDefense": 100000,
+                                "magicalDefense": 27000,
+                                "attackRangePoints": 57,
+                                "splashRangePoints": 10,
+                                "criticalChancePercent": 10.0,
+                                "criticalDamagePercent": 300.0,
+                                "dodgeChancePercent": 75.0,
+                                "skillDodgeChancePercent": 50.0,
+                                "skillResistancePercent": 50.0,
+                                "hitChancePercent": 100.0,
+                                "skillHitChancePercent": 100.0
+                            }
+                        },
+                        {
+                            "unitCode": "u80020-obed",
+                            "initialDelaySeconds": 5,
+                            "repeatInterval": {
+                                "minSeconds": 2,
+                                "maxSeconds": 3
+                            },
+                            "maxUnits": 100,
+                            "combatStats": {
+                                "physicalAttack": 0,
+                                "magicalAttack": 3657009400,
+                                "hp": 17607833208,
+                                "physicalDefense": 100000,
+                                "magicalDefense": 1000,
+                                "attackRangePoints": 124,
+                                "splashRangePoints": 300,
+                                "criticalChancePercent": 35.0,
+                                "criticalDamagePercent": 700.0,
+                                "dodgeChancePercent": 75.0,
+                                "skillDodgeChancePercent": 90.0,
+                                "skillResistancePercent": 25.0,
+                                "hitChancePercent": 1400.0,
+                                "skillHitChancePercent": 400.0
+                            }
+                        },
+                        {
+                            "unitCode": "u80025-shuky",
+                            "initialDelaySeconds": 5,
+                            "repeatInterval": {
+                                "minSeconds": 3,
+                                "maxSeconds": 4
+                            },
+                            "maxUnits": 100,
+                            "combatStats": {
+                                "physicalAttack": 0,
+                                "magicalAttack": 2615617400,
+                                "hp": 5759334567,
+                                "physicalDefense": 1000,
+                                "magicalDefense": 1000,
+                                "attackRangePoints": 366,
+                                "splashRangePoints": 300,
+                                "criticalChancePercent": 40.0,
+                                "criticalDamagePercent": 700.0,
+                                "dodgeChancePercent": 50.0,
+                                "skillDodgeChancePercent": 90.0,
+                                "skillResistancePercent": 30.0,
+                                "hitChancePercent": 1700.0,
+                                "skillHitChancePercent": 400.0
+                            }
+                        },
+                        {
+                            "unitCode": "u80019-isabel",
+                            "initialDelaySeconds": 15,
+                            "repeatInterval": {
+                                "minSeconds": 3,
+                                "maxSeconds": 5
+                            },
+                            "maxUnits": 100,
+                            "combatStats": {
+                                "physicalAttack": 2307897600,
+                                "magicalAttack": 2307897600,
+                                "hp": 27529674102,
+                                "physicalDefense": 27000,
+                                "magicalDefense": 3000,
+                                "attackRangePoints": 66,
+                                "splashRangePoints": 200,
+                                "criticalChancePercent": 50.0,
+                                "criticalDamagePercent": 700.0,
+                                "dodgeChancePercent": 30.0,
+                                "skillDodgeChancePercent": 200.0,
+                                "skillResistancePercent": 95.0,
+                                "hitChancePercent": 900.0,
+                                "skillHitChancePercent": 900.0
+                            }
+                        },
+                        {
+                            "unitCode": "u80018-dounus",
+                            "initialDelaySeconds": 22,
+                            "repeatInterval": {
+                                "minSeconds": 3,
+                                "maxSeconds": 5
+                            },
+                            "maxUnits": 100,
+                            "combatStats": {
+                                "physicalAttack": 10448600,
+                                "magicalAttack": 10448600,
+                                "hp": 30475096176,
+                                "physicalDefense": 9000,
+                                "magicalDefense": 9000,
+                                "attackRangePoints": 85,
+                                "splashRangePoints": 100,
+                                "criticalChancePercent": 10.0,
+                                "criticalDamagePercent": 300.0,
+                                "dodgeChancePercent": 50.0,
+                                "skillDodgeChancePercent": 50.0,
+                                "skillResistancePercent": 30.0,
+                                "hitChancePercent": 50.0,
+                                "skillHitChancePercent": 50.0
+                            }
+                        }
+                    ]
+                }
+            ],
+            "gimmicks": [
+                {
+                    "kind": "MINERAL_CAP_REDUCTION",
+                    "percent": 60.0,
+                    "descriptionKey": "CUSTOM:V2_ENDLESS_MINERAL_CAP_REDUCTION",
+                    "icon": "endless_gimmick_icon_mineralmax.png",
+                    "descriptionArgs": [
+                        60.0
+                    ]
+                },
+                {
+                    "kind": "MINERAL_REGEN_REDUCTION",
+                    "percent": 60.0,
+                    "descriptionKey": "CUSTOM:V2_ENDLESS_MINERAL_REGEN_REDUCTION",
+                    "icon": "endless_gimmick_icon_mineralregen.png",
+                    "descriptionArgs": [
+                        60.0
+                    ]
+                },
+                {
+                    "kind": "UNIT_STAT_REDUCTION",
+                    "percent": 60.0,
+                    "descriptionKey": "CUSTOM:V2_ENDLESS_UNIT_STAT_REDUCTION",
+                    "icon": "endless_gimmick_icon_unitdebuff.png",
+                    "descriptionArgs": [
+                        60.0
+                    ]
+                },
+                {
+                    "kind": "ELEMENT_BUFF",
+                    "percent": 300,
+                    "descriptionKey": "CUSTOM:V2_ENDLESS_ELEMENT_BUFF",
+                    "icon": "endless_gimmick_icon_elementup_light.png",
+                    "elementType": "LIGHT",
+                    "descriptionArgs": [
+                        {
+                            "key": "CUSTOM:ENDLESS_ELEMENT_light"
+                        },
+                        300
+                    ]
+                }
+            ]
+        },
+        {
+            "stageId": "endless-338",
+            "mode": "endless",
+            "environment": {
+                "mapLengthPoints": 1250,
+                "featherCost": 10,
+                "timeLimitSeconds": 180,
+                "towerHp": 1990000000
+            },
+            "battleTypeKey": "CUSTOM:ENDLESS_BATTLE_TYPE_SIEGE",
+            "spawnWaves": [
+                {
+                    "when": {
+                        "kind": "STAGE_START"
+                    },
+                    "units": [
+                        {
+                            "unitCode": "u50039-enemy04",
+                            "initialDelaySeconds": 6,
+                            "repeatInterval": {
+                                "minSeconds": 2,
+                                "maxSeconds": 3
+                            },
+                            "maxUnits": 100,
+                            "combatStats": {
+                                "physicalAttack": 728467200,
+                                "magicalAttack": 80940000,
+                                "hp": 9031311040,
+                                "physicalDefense": 557600,
+                                "magicalDefense": 567600,
+                                "attackRangePoints": 188,
+                                "splashRangePoints": 0,
+                                "criticalChancePercent": 0.0,
+                                "criticalDamagePercent": 100.0,
+                                "dodgeChancePercent": 50.0,
+                                "skillDodgeChancePercent": 50.0,
+                                "skillResistancePercent": 50.0,
+                                "hitChancePercent": 50.0,
+                                "skillHitChancePercent": 50.0
+                            }
+                        },
+                        {
+                            "unitCode": "u80037-onyx",
+                            "initialDelaySeconds": 5,
+                            "repeatInterval": {
+                                "minSeconds": 2,
+                                "maxSeconds": 3
+                            },
+                            "maxUnits": 100,
+                            "combatStats": {
+                                "physicalAttack": 625538400,
+                                "magicalAttack": 69504000,
+                                "hp": 6045182880,
+                                "physicalDefense": 59760,
+                                "magicalDefense": 0,
+                                "attackRangePoints": 279,
+                                "splashRangePoints": 0,
+                                "criticalChancePercent": 423.0,
+                                "criticalDamagePercent": 300.0,
+                                "dodgeChancePercent": 50.0,
+                                "skillDodgeChancePercent": 50.0,
+                                "skillResistancePercent": 50.0,
+                                "hitChancePercent": 50.0,
+                                "skillHitChancePercent": 50.0
+                            }
+                        },
+                        {
+                            "unitCode": "u90097-grill",
+                            "initialDelaySeconds": 2,
+                            "repeatInterval": {
+                                "minSeconds": 2,
+                                "maxSeconds": 3
+                            },
+                            "maxUnits": 3,
+                            "combatStats": {
+                                "physicalAttack": 777285600,
+                                "magicalAttack": 86364000,
+                                "hp": 6954209760,
+                                "physicalDefense": 0,
+                                "magicalDefense": 0,
+                                "attackRangePoints": 207,
+                                "splashRangePoints": 250,
+                                "criticalChancePercent": 0.0,
+                                "criticalDamagePercent": 100.0,
+                                "dodgeChancePercent": 50.0,
+                                "skillDodgeChancePercent": 50.0,
+                                "skillResistancePercent": 50.0,
+                                "hitChancePercent": 50.0,
+                                "skillHitChancePercent": 50.0
+                            }
+                        },
+                        {
+                            "unitCode": "u80015-jane",
+                            "initialDelaySeconds": 3,
+                            "repeatInterval": {
+                                "minSeconds": 2,
+                                "maxSeconds": 3
+                            },
+                            "maxUnits": 100,
+                            "combatStats": {
+                                "physicalAttack": 1313564160,
+                                "magicalAttack": 0,
+                                "hp": 10807581216,
+                                "physicalDefense": 1000,
+                                "magicalDefense": 100000,
+                                "attackRangePoints": 79,
+                                "splashRangePoints": 10,
+                                "criticalChancePercent": 10.0,
+                                "criticalDamagePercent": 300.0,
+                                "dodgeChancePercent": 50.0,
+                                "skillDodgeChancePercent": 90.0,
+                                "skillResistancePercent": 90.0,
+                                "hitChancePercent": 100.0,
+                                "skillHitChancePercent": 100.0
+                            }
+                        },
+                        {
+                            "unitCode": "u80030-mika",
+                            "initialDelaySeconds": 5,
+                            "repeatInterval": {
+                                "minSeconds": 2,
+                                "maxSeconds": 3
+                            },
+                            "maxUnits": 100,
+                            "combatStats": {
+                                "physicalAttack": 754800960,
+                                "magicalAttack": 754800960,
+                                "hp": 16589931472,
+                                "physicalDefense": 1000,
+                                "magicalDefense": 1000,
+                                "attackRangePoints": 87,
+                                "splashRangePoints": 150,
+                                "criticalChancePercent": 10.0,
+                                "criticalDamagePercent": 300.0,
+                                "dodgeChancePercent": 50.0,
+                                "skillDodgeChancePercent": 200.0,
+                                "skillResistancePercent": 95.0,
+                                "hitChancePercent": 400.0,
+                                "skillHitChancePercent": 1400.0
+                            }
+                        },
+                        {
+                            "unitCode": "u80032-kirara",
+                            "initialDelaySeconds": 5,
+                            "repeatInterval": {
+                                "minSeconds": 3,
+                                "maxSeconds": 4
+                            },
+                            "maxUnits": 100,
+                            "combatStats": {
+                                "physicalAttack": 926229120,
+                                "magicalAttack": 926229120,
+                                "hp": 3699811024,
+                                "physicalDefense": 1000,
+                                "magicalDefense": 1000,
+                                "attackRangePoints": 271,
+                                "splashRangePoints": 200,
+                                "criticalChancePercent": 10.0,
+                                "criticalDamagePercent": 300.0,
+                                "dodgeChancePercent": 50.0,
+                                "skillDodgeChancePercent": 90.0,
+                                "skillResistancePercent": 30.0,
+                                "hitChancePercent": 400.0,
+                                "skillHitChancePercent": 1700.0
+                            }
+                        },
+                        {
+                            "unitCode": "u80019-isabel",
+                            "initialDelaySeconds": 15,
+                            "repeatInterval": {
+                                "minSeconds": 3,
+                                "maxSeconds": 5
+                            },
+                            "maxUnits": 100,
+                            "combatStats": {
+                                "physicalAttack": 2778687360,
+                                "magicalAttack": 2778687360,
+                                "hp": 32422743344,
+                                "physicalDefense": 27000,
+                                "magicalDefense": 3000,
+                                "attackRangePoints": 66,
+                                "splashRangePoints": 200,
+                                "criticalChancePercent": 50.0,
+                                "criticalDamagePercent": 700.0,
+                                "dodgeChancePercent": 30.0,
+                                "skillDodgeChancePercent": 200.0,
+                                "skillResistancePercent": 95.0,
+                                "hitChancePercent": 900.0,
+                                "skillHitChancePercent": 900.0
+                            }
+                        },
+                        {
+                            "unitCode": "u80024-pookie",
+                            "initialDelaySeconds": 2,
+                            "repeatInterval": {
+                                "minSeconds": 3,
+                                "maxSeconds": 5
+                            },
+                            "maxUnits": 10,
+                            "combatStats": {
+                                "physicalAttack": 5032006320,
+                                "magicalAttack": 5032006320,
+                                "hp": 1993982208,
+                                "physicalDefense": 1000,
+                                "magicalDefense": 1000,
+                                "attackRangePoints": 161,
+                                "splashRangePoints": 100,
+                                "criticalChancePercent": 10.0,
+                                "criticalDamagePercent": 300.0,
+                                "dodgeChancePercent": 0.0,
+                                "skillDodgeChancePercent": 0.0,
+                                "skillResistancePercent": 0.0,
+                                "hitChancePercent": 0.0,
+                                "skillHitChancePercent": 0.0
+                            }
+                        }
+                    ]
+                }
+            ],
+            "gimmicks": [
+                {
+                    "kind": "MINERAL_CAP_REDUCTION",
+                    "percent": 60.0,
+                    "descriptionKey": "CUSTOM:V2_ENDLESS_MINERAL_CAP_REDUCTION",
+                    "icon": "endless_gimmick_icon_mineralmax.png",
+                    "descriptionArgs": [
+                        60.0
+                    ]
+                },
+                {
+                    "kind": "MINERAL_REGEN_REDUCTION",
+                    "percent": 60.0,
+                    "descriptionKey": "CUSTOM:V2_ENDLESS_MINERAL_REGEN_REDUCTION",
+                    "icon": "endless_gimmick_icon_mineralregen.png",
+                    "descriptionArgs": [
+                        60.0
+                    ]
+                },
+                {
+                    "kind": "UNIT_STAT_REDUCTION",
+                    "percent": 60.0,
+                    "descriptionKey": "CUSTOM:V2_ENDLESS_UNIT_STAT_REDUCTION",
+                    "icon": "endless_gimmick_icon_unitdebuff.png",
+                    "descriptionArgs": [
+                        60.0
+                    ]
+                },
+                {
+                    "kind": "ELEMENT_BUFF",
+                    "percent": 300,
+                    "descriptionKey": "CUSTOM:V2_ENDLESS_ELEMENT_BUFF",
+                    "icon": "endless_gimmick_icon_elementup_dark.png",
+                    "elementType": "DARK",
+                    "descriptionArgs": [
+                        {
+                            "key": "CUSTOM:ENDLESS_ELEMENT_dark"
+                        },
+                        300
+                    ]
+                }
+            ]
+        },
+        {
+            "stageId": "endless-339",
+            "mode": "endless",
+            "environment": {
+                "mapLengthPoints": 1250,
+                "featherCost": 10,
+                "timeLimitSeconds": 70,
+                "rescueTarget": 10,
+                "cageHp": 400000000
+            },
+            "battleTypeKey": "CUSTOM:ENDLESS_BATTLE_TYPE_TIMEATTACK",
+            "spawnWaves": [
+                {
+                    "when": {
+                        "kind": "STAGE_START"
+                    },
+                    "units": [
+                        {
+                            "unitCode": "u50039-enemy04",
+                            "initialDelaySeconds": 2,
+                            "repeatInterval": {
+                                "minSeconds": 2,
+                                "maxSeconds": 3
+                            },
+                            "maxUnits": 3,
+                            "combatStats": {
+                                "physicalAttack": 730881600,
+                                "magicalAttack": 81208800,
+                                "hp": 9300401760,
+                                "physicalDefense": 559400,
+                                "magicalDefense": 569400,
+                                "attackRangePoints": 188,
+                                "splashRangePoints": 300,
+                                "criticalChancePercent": 0.0,
+                                "criticalDamagePercent": 100.0,
+                                "dodgeChancePercent": 50.0,
+                                "skillDodgeChancePercent": 50.0,
+                                "skillResistancePercent": 50.0,
+                                "hitChancePercent": 50.0,
+                                "skillHitChancePercent": 50.0
+                            }
+                        },
+                        {
+                            "unitCode": "u80037-onyx",
+                            "initialDelaySeconds": 5,
+                            "repeatInterval": {
+                                "minSeconds": 2,
+                                "maxSeconds": 3
+                            },
+                            "maxUnits": 100,
+                            "combatStats": {
+                                "physicalAttack": 627612000,
+                                "magicalAttack": 69734400,
+                                "hp": 6225298560,
+                                "physicalDefense": 59940,
+                                "magicalDefense": 0,
+                                "attackRangePoints": 279,
+                                "splashRangePoints": 0,
+                                "criticalChancePercent": 424.0,
+                                "criticalDamagePercent": 300.0,
+                                "dodgeChancePercent": 50.0,
+                                "skillDodgeChancePercent": 50.0,
+                                "skillResistancePercent": 50.0,
+                                "hitChancePercent": 0.0,
+                                "skillHitChancePercent": 0.0
+                            }
+                        },
+                        {
+                            "unitCode": "u90097-grill",
+                            "initialDelaySeconds": 5,
+                            "repeatInterval": {
+                                "minSeconds": 2,
+                                "maxSeconds": 3
+                            },
+                            "maxUnits": 100,
+                            "combatStats": {
+                                "physicalAttack": 779863200,
+                                "magicalAttack": 86649600,
+                                "hp": 7161414000,
+                                "physicalDefense": 0,
+                                "magicalDefense": 0,
+                                "attackRangePoints": 207,
+                                "splashRangePoints": 320,
+                                "criticalChancePercent": 0.0,
+                                "criticalDamagePercent": 100.0,
+                                "dodgeChancePercent": 50.0,
+                                "skillDodgeChancePercent": 50.0,
+                                "skillResistancePercent": 50.0,
+                                "hitChancePercent": 0.0,
+                                "skillHitChancePercent": 0.0
+                            }
+                        },
+                        {
+                            "unitCode": "u80015-jane",
+                            "initialDelaySeconds": 3,
+                            "repeatInterval": {
+                                "minSeconds": 2,
+                                "maxSeconds": 3
+                            },
+                            "maxUnits": 100,
+                            "combatStats": {
+                                "physicalAttack": 1317918000,
+                                "magicalAttack": 0,
+                                "hp": 11129595984,
+                                "physicalDefense": 1000,
+                                "magicalDefense": 100000,
+                                "attackRangePoints": 79,
+                                "splashRangePoints": 180,
+                                "criticalChancePercent": 10.0,
+                                "criticalDamagePercent": 300.0,
+                                "dodgeChancePercent": 50.0,
+                                "skillDodgeChancePercent": 90.0,
+                                "skillResistancePercent": 90.0,
+                                "hitChancePercent": 100.0,
+                                "skillHitChancePercent": 100.0
+                            }
+                        },
+                        {
+                            "unitCode": "u80020-obed",
+                            "initialDelaySeconds": 5,
+                            "repeatInterval": {
+                                "minSeconds": 2,
+                                "maxSeconds": 3
+                            },
+                            "maxUnits": 100,
+                            "combatStats": {
+                                "physicalAttack": 0,
+                                "magicalAttack": 4417599600,
+                                "hp": 21355291152,
+                                "physicalDefense": 100000,
+                                "magicalDefense": 1000,
+                                "attackRangePoints": 124,
+                                "splashRangePoints": 50,
+                                "criticalChancePercent": 35.0,
+                                "criticalDamagePercent": 700.0,
+                                "dodgeChancePercent": 75.0,
+                                "skillDodgeChancePercent": 90.0,
+                                "skillResistancePercent": 25.0,
+                                "hitChancePercent": 1400.0,
+                                "skillHitChancePercent": 400.0
+                            }
+                        },
+                        {
+                            "unitCode": "u80025-shuky",
+                            "initialDelaySeconds": 5,
+                            "repeatInterval": {
+                                "minSeconds": 3,
+                                "maxSeconds": 4
+                            },
+                            "maxUnits": 100,
+                            "combatStats": {
+                                "physicalAttack": 0,
+                                "magicalAttack": 3159617520,
+                                "hp": 6985088136,
+                                "physicalDefense": 1000,
+                                "magicalDefense": 1000,
+                                "attackRangePoints": 366,
+                                "splashRangePoints": 70,
+                                "criticalChancePercent": 40.0,
+                                "criticalDamagePercent": 700.0,
+                                "dodgeChancePercent": 50.0,
+                                "skillDodgeChancePercent": 90.0,
+                                "skillResistancePercent": 30.0,
+                                "hitChancePercent": 1700.0,
+                                "skillHitChancePercent": 400.0
+                            }
+                        },
+                        {
+                            "unitCode": "u80019-isabel",
+                            "initialDelaySeconds": 10,
+                            "repeatInterval": {
+                                "minSeconds": 3,
+                                "maxSeconds": 5
+                            },
+                            "maxUnits": 100,
+                            "combatStats": {
+                                "physicalAttack": 2787897840,
+                                "magicalAttack": 2787897840,
+                                "hp": 33388787640,
+                                "physicalDefense": 27000,
+                                "magicalDefense": 3000,
+                                "attackRangePoints": 66,
+                                "splashRangePoints": 70,
+                                "criticalChancePercent": 50.0,
+                                "criticalDamagePercent": 700.0,
+                                "dodgeChancePercent": 30.0,
+                                "skillDodgeChancePercent": 200.0,
+                                "skillResistancePercent": 95.0,
+                                "hitChancePercent": 900.0,
+                                "skillHitChancePercent": 900.0
+                            }
+                        },
+                        {
+                            "unitCode": "u80018-dounus",
+                            "initialDelaySeconds": 2,
+                            "repeatInterval": {
+                                "minSeconds": 3,
+                                "maxSeconds": 5
+                            },
+                            "maxUnits": 10,
+                            "combatStats": {
+                                "physicalAttack": 12621600,
+                                "magicalAttack": 12621600,
+                                "hp": 36961080936,
+                                "physicalDefense": 9000,
+                                "magicalDefense": 9000,
+                                "attackRangePoints": 85,
+                                "splashRangePoints": 70,
+                                "criticalChancePercent": 10.0,
+                                "criticalDamagePercent": 300.0,
+                                "dodgeChancePercent": 50.0,
+                                "skillDodgeChancePercent": 50.0,
+                                "skillResistancePercent": 30.0,
+                                "hitChancePercent": 50.0,
+                                "skillHitChancePercent": 50.0
+                            }
+                        }
+                    ]
+                }
+            ],
+            "gimmicks": [
+                {
+                    "kind": "MINERAL_CAP_REDUCTION",
+                    "percent": 60.0,
+                    "descriptionKey": "CUSTOM:V2_ENDLESS_MINERAL_CAP_REDUCTION",
+                    "icon": "endless_gimmick_icon_mineralmax.png",
+                    "descriptionArgs": [
+                        60.0
+                    ]
+                },
+                {
+                    "kind": "MINERAL_REGEN_REDUCTION",
+                    "percent": 60.0,
+                    "descriptionKey": "CUSTOM:V2_ENDLESS_MINERAL_REGEN_REDUCTION",
+                    "icon": "endless_gimmick_icon_mineralregen.png",
+                    "descriptionArgs": [
+                        60.0
+                    ]
+                },
+                {
+                    "kind": "UNIT_STAT_REDUCTION",
+                    "percent": 60.0,
+                    "descriptionKey": "CUSTOM:V2_ENDLESS_UNIT_STAT_REDUCTION",
+                    "icon": "endless_gimmick_icon_unitdebuff.png",
+                    "descriptionArgs": [
+                        60.0
+                    ]
+                },
+                {
+                    "kind": "ELEMENT_DEBUFF",
+                    "percent": 90,
+                    "descriptionKey": "CUSTOM:V2_ENDLESS_ELEMENT_DEBUFF",
+                    "icon": "endless_gimmick_icon_elementdown_light.png",
+                    "elementType": "LIGHT",
+                    "descriptionArgs": [
+                        {
+                            "key": "CUSTOM:ENDLESS_ELEMENT_light"
+                        },
+                        90
+                    ]
+                }
+            ]
+        },
+        {
+            "stageId": "endless-340",
+            "mode": "endless",
+            "environment": {
+                "mapLengthPoints": 1200,
+                "featherCost": 10,
+                "timeLimitSeconds": 300
+            },
+            "battleTypeKey": "CUSTOM:ENDLESS_BATTLE_TYPE_BOSS",
+            "spawnWaves": [
+                {
+                    "when": {
+                        "kind": "STAGE_START"
+                    },
+                    "units": [
+                        {
+                            "unitCode": "u81033-dumdum",
+                            "initialDelaySeconds": 6,
+                            "repeatInterval": {
+                                "minSeconds": 5,
+                                "maxSeconds": 5
+                            },
+                            "maxUnits": 1,
+                            "combatStats": {
+                                "physicalAttack": 1760000000,
+                                "magicalAttack": 1760000000,
+                                "hp": 10560000000,
+                                "physicalDefense": 120000,
+                                "magicalDefense": 120000,
+                                "attackRangePoints": 280,
+                                "splashRangePoints": 300,
+                                "criticalChancePercent": 50.0,
+                                "criticalDamagePercent": 300.0,
+                                "dodgeChancePercent": 85.0,
+                                "skillDodgeChancePercent": 200.0,
+                                "skillResistancePercent": 95.0,
+                                "hitChancePercent": 1900.0,
+                                "skillHitChancePercent": 1900.0
+                            }
+                        },
+                        {
+                            "unitCode": "u80037-onyx",
+                            "initialDelaySeconds": 5,
+                            "repeatInterval": {
+                                "minSeconds": 5,
+                                "maxSeconds": 5
+                            },
+                            "maxUnits": 100,
+                            "combatStats": {
+                                "physicalAttack": 419790400,
+                                "magicalAttack": 46643200,
+                                "hp": 4004060000,
+                                "physicalDefense": 60120,
+                                "magicalDefense": 0,
+                                "attackRangePoints": 279,
+                                "splashRangePoints": 0,
+                                "criticalChancePercent": 425.0,
+                                "criticalDamagePercent": 300.0,
+                                "dodgeChancePercent": 50.0,
+                                "skillDodgeChancePercent": 50.0,
+                                "skillResistancePercent": 50.0,
+                                "hitChancePercent": 0.0,
+                                "skillHitChancePercent": 0.0
+                            }
+                        },
+                        {
+                            "unitCode": "u90097-grill",
+                            "initialDelaySeconds": 5,
+                            "repeatInterval": {
+                                "minSeconds": 5,
+                                "maxSeconds": 5
+                            },
+                            "maxUnits": 100,
+                            "combatStats": {
+                                "physicalAttack": 521625600,
+                                "magicalAttack": 57958400,
+                                "hp": 4606160000,
+                                "physicalDefense": 0,
+                                "magicalDefense": 0,
+                                "attackRangePoints": 207,
+                                "splashRangePoints": 320,
+                                "criticalChancePercent": 0.0,
+                                "criticalDamagePercent": 100.0,
+                                "dodgeChancePercent": 50.0,
+                                "skillDodgeChancePercent": 50.0,
+                                "skillResistancePercent": 50.0,
+                                "hitChancePercent": 0.0,
+                                "skillHitChancePercent": 0.0
+                            }
+                        },
+                        {
+                            "unitCode": "u80015-jane",
+                            "initialDelaySeconds": 3,
+                            "repeatInterval": {
+                                "minSeconds": 5,
+                                "maxSeconds": 5
+                            },
+                            "maxUnits": 100,
+                            "combatStats": {
+                                "physicalAttack": 881514720,
+                                "magicalAttack": 0,
+                                "hp": 7158461800,
+                                "physicalDefense": 1000,
+                                "magicalDefense": 100000,
+                                "attackRangePoints": 79,
+                                "splashRangePoints": 180,
+                                "criticalChancePercent": 10.0,
+                                "criticalDamagePercent": 300.0,
+                                "dodgeChancePercent": 50.0,
+                                "skillDodgeChancePercent": 90.0,
+                                "skillResistancePercent": 90.0,
+                                "hitChancePercent": 100.0,
+                                "skillHitChancePercent": 100.0
+                            }
+                        },
+                        {
+                            "unitCode": "u80020-obed",
+                            "initialDelaySeconds": 5,
+                            "repeatInterval": {
+                                "minSeconds": 5,
+                                "maxSeconds": 5
+                            },
+                            "maxUnits": 100,
+                            "combatStats": {
+                                "physicalAttack": 0,
+                                "magicalAttack": 2954795840,
+                                "hp": 13735542600,
+                                "physicalDefense": 100000,
+                                "magicalDefense": 1000,
+                                "attackRangePoints": 124,
+                                "splashRangePoints": 50,
+                                "criticalChancePercent": 35.0,
+                                "criticalDamagePercent": 700.0,
+                                "dodgeChancePercent": 75.0,
+                                "skillDodgeChancePercent": 90.0,
+                                "skillResistancePercent": 25.0,
+                                "hitChancePercent": 1400.0,
+                                "skillHitChancePercent": 400.0
+                            }
+                        },
+                        {
+                            "unitCode": "u80025-shuky",
+                            "initialDelaySeconds": 7,
+                            "repeatInterval": {
+                                "minSeconds": 5,
+                                "maxSeconds": 5
+                            },
+                            "maxUnits": 100,
+                            "combatStats": {
+                                "physicalAttack": 0,
+                                "magicalAttack": 2113370400,
+                                "hp": 4492749600,
+                                "physicalDefense": 1000,
+                                "magicalDefense": 1000,
+                                "attackRangePoints": 366,
+                                "splashRangePoints": 70,
+                                "criticalChancePercent": 40.0,
+                                "criticalDamagePercent": 700.0,
+                                "dodgeChancePercent": 50.0,
+                                "skillDodgeChancePercent": 90.0,
+                                "skillResistancePercent": 30.0,
+                                "hitChancePercent": 1700.0,
+                                "skillHitChancePercent": 400.0
+                            }
+                        },
+                        {
+                            "unitCode": "u80019-isabel",
+                            "initialDelaySeconds": 25,
+                            "repeatInterval": {
+                                "minSeconds": 25,
+                                "maxSeconds": 25
+                            },
+                            "maxUnits": 100,
+                            "combatStats": {
+                                "physicalAttack": 1864738560,
+                                "magicalAttack": 1864738560,
+                                "hp": 21475385600,
+                                "physicalDefense": 27000,
+                                "magicalDefense": 3000,
+                                "attackRangePoints": 66,
+                                "splashRangePoints": 70,
+                                "criticalChancePercent": 50.0,
+                                "criticalDamagePercent": 700.0,
+                                "dodgeChancePercent": 30.0,
+                                "skillDodgeChancePercent": 200.0,
+                                "skillResistancePercent": 95.0,
+                                "hitChancePercent": 900.0,
+                                "skillHitChancePercent": 900.0
+                            }
+                        },
+                        {
+                            "unitCode": "u80024-pookie",
+                            "initialDelaySeconds": 27,
+                            "repeatInterval": {
+                                "minSeconds": 25,
+                                "maxSeconds": 25
+                            },
+                            "maxUnits": 100,
+                            "combatStats": {
+                                "physicalAttack": 3376909440,
+                                "magicalAttack": 3376909440,
+                                "hp": 1320725200,
+                                "physicalDefense": 1000,
+                                "magicalDefense": 1000,
+                                "attackRangePoints": 161,
+                                "splashRangePoints": 70,
+                                "criticalChancePercent": 10.0,
+                                "criticalDamagePercent": 300.0,
+                                "dodgeChancePercent": 0.0,
+                                "skillDodgeChancePercent": 0.0,
+                                "skillResistancePercent": 0.0,
+                                "hitChancePercent": 0.0,
+                                "skillHitChancePercent": 0.0
+                            }
+                        }
+                    ]
+                }
+            ],
+            "gimmicks": [
+                {
+                    "kind": "MINERAL_CAP_REDUCTION",
+                    "percent": 60.0,
+                    "descriptionKey": "CUSTOM:V2_ENDLESS_MINERAL_CAP_REDUCTION",
+                    "icon": "endless_gimmick_icon_mineralmax.png",
+                    "descriptionArgs": [
+                        60.0
+                    ]
+                },
+                {
+                    "kind": "MINERAL_REGEN_REDUCTION",
+                    "percent": 60.0,
+                    "descriptionKey": "CUSTOM:V2_ENDLESS_MINERAL_REGEN_REDUCTION",
+                    "icon": "endless_gimmick_icon_mineralregen.png",
+                    "descriptionArgs": [
+                        60.0
+                    ]
+                },
+                {
+                    "kind": "UNIT_STAT_REDUCTION",
+                    "percent": 60.0,
+                    "descriptionKey": "CUSTOM:V2_ENDLESS_UNIT_STAT_REDUCTION",
+                    "icon": "endless_gimmick_icon_unitdebuff.png",
+                    "descriptionArgs": [
+                        60.0
+                    ]
+                },
+                {
+                    "kind": "ELEMENT_DEBUFF",
+                    "percent": 90,
+                    "descriptionKey": "CUSTOM:V2_ENDLESS_ELEMENT_DEBUFF",
+                    "icon": "endless_gimmick_icon_elementdown_dark.png",
+                    "elementType": "DARK",
+                    "descriptionArgs": [
+                        {
+                            "key": "CUSTOM:ENDLESS_ELEMENT_dark"
+                        },
+                        90
+                    ]
+                }
+            ]
         }
     ]
 }

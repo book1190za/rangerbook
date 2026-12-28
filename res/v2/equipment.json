@@ -38085,6 +38085,765 @@
             }
         },
         {
+            "equipCode": "eq_2701_acc_29",
+            "nameKey": "EQUIP:eq_2701_acc_29_nm",
+            "starGrade": 9,
+            "equipType": "ACC",
+            "normalOptions": [
+                {
+                    "optionKey": "EQUIP:GEAR_FILTER_SKLPNT_PROB_MUL_nm",
+                    "range": {
+                        "min": 3.4,
+                        "max": 3.4,
+                        "unit": "PERCENT"
+                    }
+                },
+                {
+                    "optionKey": "EQUIP:GEAR_FILTER_SKL_PROB_MUL_nm",
+                    "range": {
+                        "min": 8.4,
+                        "max": 8.4,
+                        "unit": "PERCENT"
+                    }
+                },
+                {
+                    "optionKey": "EQUIP:GEAR_FILTER_SUMMON_ENGY_MUL_nm",
+                    "range": {
+                        "min": -5.0,
+                        "max": -5.0,
+                        "unit": "PERCENT"
+                    }
+                }
+            ],
+            "highLevelOptions": {
+                "targetCondition": {
+                    "kind": "rangerType",
+                    "value": "INT"
+                },
+                "defaultOption": {
+                    "optionKey": "EQUIP:GEAR_FILTER_ANTI_SILENCE_MUL_nm",
+                    "range": {
+                        "min": 22.0,
+                        "max": 40.0,
+                        "unit": "PERCENT"
+                    },
+                    "valueGrades": 10
+                },
+                "switchOptions": [
+                    {
+                        "optionKey": "EQUIP:GEAR_FILTER_SATK_MUL_nm",
+                        "range": {
+                            "min": 105.0,
+                            "max": 150.0,
+                            "unit": "PERCENT"
+                        },
+                        "valueGrades": 10,
+                        "upgradeStep": 50
+                    },
+                    {
+                        "optionKey": "EQUIP:GEAR_FILTER_SKL_PROB_MUL_nm",
+                        "range": {
+                            "min": 11.0,
+                            "max": 20.0,
+                            "unit": "PERCENT"
+                        },
+                        "valueGrades": 10,
+                        "upgradeStep": 4
+                    },
+                    {
+                        "optionKey": "EQUIP:GEAR_FILTER_GDEF_ADD_nm",
+                        "range": {
+                            "min": 23100.0,
+                            "max": 33000.0,
+                            "unit": "FLAT"
+                        },
+                        "valueGrades": 10,
+                        "upgradeStep": 7200
+                    },
+                    {
+                        "optionKey": "EQUIP:GEAR_FILTER_SDEF_ADD_nm",
+                        "range": {
+                            "min": 23100.0,
+                            "max": 33000.0,
+                            "unit": "FLAT"
+                        },
+                        "valueGrades": 10,
+                        "upgradeStep": 7200
+                    },
+                    {
+                        "optionKey": "EQUIP:GEAR_FILTER_AVD_PROB_MUL_nm",
+                        "range": {
+                            "min": 11.0,
+                            "max": 20.0,
+                            "unit": "PERCENT"
+                        },
+                        "valueGrades": 10,
+                        "upgradeStep": 4
+                    },
+                    {
+                        "optionKey": "EQUIP:GEAR_FILTER_SKLAVD_PROB_MUL_nm",
+                        "range": {
+                            "min": 11.0,
+                            "max": 20.0,
+                            "unit": "PERCENT"
+                        },
+                        "valueGrades": 10,
+                        "upgradeStep": 4
+                    },
+                    {
+                        "optionKey": "EQUIP:GEAR_FILTER_ANTI_KNOCKBACK_MUL_nm",
+                        "range": {
+                            "min": 22.0,
+                            "max": 40.0,
+                            "unit": "PERCENT"
+                        },
+                        "valueGrades": 10,
+                        "upgradeStep": 10
+                    },
+                    {
+                        "optionKey": "EQUIP:GEAR_FILTER_ANTI_STUN_MUL_nm",
+                        "range": {
+                            "min": 22.0,
+                            "max": 40.0,
+                            "unit": "PERCENT"
+                        },
+                        "valueGrades": 10,
+                        "upgradeStep": 10
+                    },
+                    {
+                        "optionKey": "EQUIP:GEAR_FILTER_ANTI_SILENCE_MUL_nm",
+                        "range": {
+                            "min": 22.0,
+                            "max": 40.0,
+                            "unit": "PERCENT"
+                        },
+                        "valueGrades": 10,
+                        "upgradeStep": 10
+                    },
+                    {
+                        "optionKey": "EQUIP:GEAR_FILTER_SPE_ADD_nm",
+                        "range": {
+                            "min": 6.0,
+                            "max": 15.0,
+                            "unit": "FLAT"
+                        },
+                        "valueGrades": 10,
+                        "upgradeStep": 3
+                    },
+                    {
+                        "optionKey": "EQUIP:GEAR_FILTER_ATK_RNGE_MUL_nm",
+                        "range": {
+                            "min": 6.2,
+                            "max": 8.0,
+                            "unit": "PERCENT"
+                        },
+                        "valueGrades": 10,
+                        "upgradeStep": 2
+                    },
+                    {
+                        "optionKey": "EQUIP:GEAR_FILTER_SUMMON_ENGY_MUL_nm",
+                        "range": {
+                            "min": -6.2,
+                            "max": -8.0,
+                            "unit": "PERCENT"
+                        },
+                        "valueGrades": 10,
+                        "upgradeStep": -2
+                    }
+                ]
+            },
+            "skillPlus": [
+                {
+                    "effectCode": "SKILLEFF_UNBEAT",
+                    "dimension": "DURATION",
+                    "range": {
+                        "min": 1.0,
+                        "max": 1.5,
+                        "unit": "SECOND"
+                    },
+                    "upgradeStep": 0.3,
+                    "valueGrades": 10
+                }
+            ],
+            "specPlus": {
+                "nameKey": "EQUIP:SPC_acc_0014_nm",
+                "basicOptions": [
+                    {
+                        "optionKey": "EQUIP:GEAR_FILTER_DOUBLE_SKL_PROB_MUL_nm",
+                        "valueRange": {
+                            "min": 7.0,
+                            "max": 10.0,
+                            "unit": "PERCENT"
+                        },
+                        "valueGrades": 10,
+                        "upgradeStep": 1
+                    }
+                ],
+                "specialOptions": [
+                    {
+                        "valueGrades": 10,
+                        "descriptionKey": "EQUIP:SPC_acc_0014_desc2",
+                        "descriptionBindings": {
+                            "$3p": {
+                                "min": 500,
+                                "max": 600,
+                                "unit": "PERCENT"
+                            }
+                        },
+                        "triggerChance": {
+                            "min": 100,
+                            "max": 100,
+                            "unit": "PERCENT"
+                        },
+                        "conditionKeys": [
+                            {
+                                "templateKey": "CUSTOM:TALENT_TEXT_TLT_SKILL_BUFF_COUNT",
+                                "args": [
+                                    1
+                                ]
+                            }
+                        ],
+                        "conditions": [],
+                        "triggerAbilityCode": "eq_tlt_acc_0014",
+                        "effect": {
+                            "nameKey": "CUSTOM:SKILLEFF_DMG_SKILL",
+                            "effectCode": "SKILLEFF_DMG_SKILL",
+                            "effectAction": "BUFF",
+                            "abilityCode": "eq_tlt_acc_0014_a",
+                            "chance": {
+                                "min": 100,
+                                "max": 100,
+                                "unit": "PERCENT"
+                            },
+                            "chanceUpgrade": 0,
+                            "magnitudeRange": {
+                                "min": 500,
+                                "max": 600,
+                                "unit": "PERCENT"
+                            },
+                            "magnitudeUpgrade": 60,
+                            "durationRange": {
+                                "min": 5,
+                                "max": 5,
+                                "unit": "SECOND"
+                            },
+                            "durationUpgradeSeconds": 0
+                        }
+                    }
+                ]
+            }
+        },
+        {
+            "equipCode": "eq_2701_amr_19",
+            "nameKey": "EQUIP:eq_2701_amr_19_nm",
+            "starGrade": 9,
+            "equipType": "ARMOR",
+            "normalOptions": [
+                {
+                    "optionKey": "EQUIP:GEAR_FILTER_SKLAVD_PROB_MUL_nm",
+                    "range": {
+                        "min": 8.4,
+                        "max": 8.4,
+                        "unit": "PERCENT"
+                    }
+                },
+                {
+                    "optionKey": "EQUIP:GEAR_FILTER_FIX_SKLAVD_PROB_MUL_nm",
+                    "range": {
+                        "min": 4.0,
+                        "max": 4.0,
+                        "unit": "PERCENT"
+                    }
+                },
+                {
+                    "optionKey": "EQUIP:GEAR_FILTER_SUMMON_ENGY_MUL_nm",
+                    "range": {
+                        "min": -5.0,
+                        "max": -5.0,
+                        "unit": "PERCENT"
+                    }
+                }
+            ],
+            "highLevelOptions": {
+                "targetCondition": {
+                    "kind": "rangerType",
+                    "value": "STR"
+                },
+                "defaultOption": {
+                    "optionKey": "EQUIP:GEAR_FILTER_ATK_SPE_MUL_nm",
+                    "range": {
+                        "min": 11.0,
+                        "max": 20.0,
+                        "unit": "PERCENT"
+                    },
+                    "valueGrades": 10
+                },
+                "switchOptions": [
+                    {
+                        "optionKey": "EQUIP:GEAR_FILTER_ANTI_AVD_PROB_MUL_nm",
+                        "range": {
+                            "min": 11.0,
+                            "max": 20.0,
+                            "unit": "PERCENT"
+                        },
+                        "valueGrades": 10,
+                        "upgradeStep": 4
+                    },
+                    {
+                        "optionKey": "EQUIP:GEAR_FILTER_ANTI_SKLAVD_PROB_MUL_nm",
+                        "range": {
+                            "min": 11.0,
+                            "max": 20.0,
+                            "unit": "PERCENT"
+                        },
+                        "valueGrades": 10,
+                        "upgradeStep": 4
+                    },
+                    {
+                        "optionKey": "EQUIP:GEAR_FILTER_ATK_SPE_MUL_nm",
+                        "range": {
+                            "min": 11.0,
+                            "max": 20.0,
+                            "unit": "PERCENT"
+                        },
+                        "valueGrades": 10,
+                        "upgradeStep": 4
+                    },
+                    {
+                        "optionKey": "EQUIP:GEAR_FILTER_HP_MUL_nm",
+                        "range": {
+                            "min": 105.0,
+                            "max": 150.0,
+                            "unit": "PERCENT"
+                        },
+                        "valueGrades": 10,
+                        "upgradeStep": 50
+                    },
+                    {
+                        "optionKey": "EQUIP:GEAR_FILTER_AVD_PROB_MUL_nm",
+                        "range": {
+                            "min": 11.0,
+                            "max": 20.0,
+                            "unit": "PERCENT"
+                        },
+                        "valueGrades": 10,
+                        "upgradeStep": 4
+                    },
+                    {
+                        "optionKey": "EQUIP:GEAR_FILTER_SKLAVD_PROB_MUL_nm",
+                        "range": {
+                            "min": 11.0,
+                            "max": 20.0,
+                            "unit": "PERCENT"
+                        },
+                        "valueGrades": 10,
+                        "upgradeStep": 4
+                    },
+                    {
+                        "optionKey": "EQUIP:GEAR_FILTER_SKLRE_PROB_MUL_nm",
+                        "range": {
+                            "min": 11.0,
+                            "max": 20.0,
+                            "unit": "PERCENT"
+                        },
+                        "valueGrades": 10,
+                        "upgradeStep": 4
+                    },
+                    {
+                        "optionKey": "EQUIP:GEAR_FILTER_MIR_PHY_MUL_nm",
+                        "range": {
+                            "min": 11.0,
+                            "max": 20.0,
+                            "unit": "PERCENT"
+                        },
+                        "valueGrades": 10,
+                        "upgradeStep": 16
+                    },
+                    {
+                        "optionKey": "EQUIP:GEAR_FILTER_MIR_MAG_MUL_nm",
+                        "range": {
+                            "min": 11.0,
+                            "max": 20.0,
+                            "unit": "PERCENT"
+                        },
+                        "valueGrades": 10,
+                        "upgradeStep": 16
+                    },
+                    {
+                        "optionKey": "EQUIP:GEAR_FILTER_SPE_ADD_nm",
+                        "range": {
+                            "min": 6.0,
+                            "max": 15.0,
+                            "unit": "FLAT"
+                        },
+                        "valueGrades": 10,
+                        "upgradeStep": 3
+                    },
+                    {
+                        "optionKey": "EQUIP:GEAR_FILTER_SUMMON_ENGY_MUL_nm",
+                        "range": {
+                            "min": -6.2,
+                            "max": -8.0,
+                            "unit": "PERCENT"
+                        },
+                        "valueGrades": 10,
+                        "upgradeStep": -2
+                    },
+                    {
+                        "optionKey": "EQUIP:GEAR_FILTER_PRD_SPE_MUL_nm",
+                        "range": {
+                            "min": -6.2,
+                            "max": -8.0,
+                            "unit": "PERCENT"
+                        },
+                        "valueGrades": 10,
+                        "upgradeStep": -2
+                    }
+                ]
+            },
+            "skillPlus": [
+                {
+                    "effectCode": "SKILLEFF_BUFF-HP",
+                    "dimension": "MAGNITUDE",
+                    "range": {
+                        "min": 13.0,
+                        "max": 29.0,
+                        "unit": "PERCENT"
+                    },
+                    "upgradeStep": 10.2,
+                    "valueGrades": 10
+                }
+            ],
+            "specPlus": {
+                "nameKey": "EQUIP:SPC_amr_0010_nm",
+                "basicOptions": [
+                    {
+                        "optionKey": "EQUIP:GEAR_FILTER_HP_MUL_nm",
+                        "valueRange": {
+                            "min": 80.0,
+                            "max": 100.0,
+                            "unit": "PERCENT"
+                        },
+                        "valueGrades": 10,
+                        "upgradeStep": 12
+                    }
+                ],
+                "specialOptions": [
+                    {
+                        "valueGrades": 10,
+                        "descriptionKey": "EQUIP:SPC_amr_0010_desc2",
+                        "descriptionBindings": {
+                            "$3p": {
+                                "min": 40,
+                                "max": 50,
+                                "unit": "PERCENT"
+                            }
+                        },
+                        "triggerChance": {
+                            "min": 100,
+                            "max": 100,
+                            "unit": "PERCENT"
+                        },
+                        "conditionKeys": [
+                            {
+                                "templateKey": "CUSTOM:TALENT_TEXT_TLT_SKILLHIT_ATKRANGE_FAR",
+                                "args": [
+                                    0
+                                ]
+                            }
+                        ],
+                        "conditions": [
+                            {
+                                "kind": "ELEMENT",
+                                "value": "water",
+                                "join": "AND",
+                                "secondaryKind": "CATEGORY",
+                                "secondaryValue": "INT"
+                            }
+                        ],
+                        "triggerAbilityCode": "eq_tlt_amr_0010",
+                        "effect": {
+                            "nameKey": "CUSTOM:SKILLEFF_SKILL_IGNORE",
+                            "effectCode": "SKILLEFF_SKILL_IGNORE",
+                            "effectAction": "BUFF",
+                            "abilityCode": "eq_tlt_amr_0010_a",
+                            "chance": {
+                                "min": 40,
+                                "max": 50,
+                                "unit": "PERCENT"
+                            },
+                            "chanceUpgrade": 4,
+                            "magnitudeRange": {
+                                "min": 40,
+                                "max": 50,
+                                "unit": "PERCENT"
+                            },
+                            "magnitudeUpgrade": 4,
+                            "durationRange": null,
+                            "durationUpgradeSeconds": 0
+                        }
+                    }
+                ]
+            }
+        },
+        {
+            "equipCode": "eq_2701_wpn_09",
+            "nameKey": "EQUIP:eq_2701_wpn_09_nm",
+            "starGrade": 9,
+            "equipType": "WEAPON",
+            "normalOptions": [
+                {
+                    "optionKey": "EQUIP:GEAR_FILTER_ALL_ATK_MUL_nm",
+                    "range": {
+                        "min": 74.0,
+                        "max": 74.0,
+                        "unit": "PERCENT"
+                    }
+                },
+                {
+                    "optionKey": "EQUIP:GEAR_FILTER_CLN_SKLAVD_PROB_MUL_nm",
+                    "range": {
+                        "min": 4.0,
+                        "max": 4.0,
+                        "unit": "PERCENT"
+                    }
+                },
+                {
+                    "optionKey": "EQUIP:GEAR_FILTER_PRD_SPE_MUL_nm",
+                    "range": {
+                        "min": -5.0,
+                        "max": -5.0,
+                        "unit": "PERCENT"
+                    }
+                }
+            ],
+            "highLevelOptions": {
+                "targetCondition": {
+                    "kind": "rangerType",
+                    "value": "AGI"
+                },
+                "defaultOption": {
+                    "optionKey": "EQUIP:GEAR_FILTER_ANTI_KNOCKBACK_MUL_nm",
+                    "range": {
+                        "min": 22.0,
+                        "max": 40.0,
+                        "unit": "PERCENT"
+                    },
+                    "valueGrades": 10
+                },
+                "switchOptions": [
+                    {
+                        "optionKey": "EQUIP:GEAR_FILTER_GATK_MUL_nm",
+                        "range": {
+                            "min": 105.0,
+                            "max": 150.0,
+                            "unit": "PERCENT"
+                        },
+                        "valueGrades": 10,
+                        "upgradeStep": 50
+                    },
+                    {
+                        "optionKey": "EQUIP:GEAR_FILTER_ANTI_AVD_PROB_MUL_nm",
+                        "range": {
+                            "min": 11.0,
+                            "max": 20.0,
+                            "unit": "PERCENT"
+                        },
+                        "valueGrades": 10,
+                        "upgradeStep": 4
+                    },
+                    {
+                        "optionKey": "EQUIP:GEAR_FILTER_SKL_PROB_MUL_nm",
+                        "range": {
+                            "min": 11.0,
+                            "max": 20.0,
+                            "unit": "PERCENT"
+                        },
+                        "valueGrades": 10,
+                        "upgradeStep": 4
+                    },
+                    {
+                        "optionKey": "EQUIP:GEAR_FILTER_ANTI_SKLAVD_PROB_MUL_nm",
+                        "range": {
+                            "min": 11.0,
+                            "max": 20.0,
+                            "unit": "PERCENT"
+                        },
+                        "valueGrades": 10,
+                        "upgradeStep": 4
+                    },
+                    {
+                        "optionKey": "EQUIP:GEAR_FILTER_ATK_SPE_MUL_nm",
+                        "range": {
+                            "min": 11.0,
+                            "max": 20.0,
+                            "unit": "PERCENT"
+                        },
+                        "valueGrades": 10,
+                        "upgradeStep": 4
+                    },
+                    {
+                        "optionKey": "EQUIP:GEAR_FILTER_HP_MUL_nm",
+                        "range": {
+                            "min": 105.0,
+                            "max": 150.0,
+                            "unit": "PERCENT"
+                        },
+                        "valueGrades": 10,
+                        "upgradeStep": 50
+                    },
+                    {
+                        "optionKey": "EQUIP:GEAR_FILTER_SKLRE_PROB_MUL_nm",
+                        "range": {
+                            "min": 11.0,
+                            "max": 20.0,
+                            "unit": "PERCENT"
+                        },
+                        "valueGrades": 10,
+                        "upgradeStep": 4
+                    },
+                    {
+                        "optionKey": "EQUIP:GEAR_FILTER_ANTI_KNOCKBACK_MUL_nm",
+                        "range": {
+                            "min": 22.0,
+                            "max": 40.0,
+                            "unit": "PERCENT"
+                        },
+                        "valueGrades": 10,
+                        "upgradeStep": 10
+                    },
+                    {
+                        "optionKey": "EQUIP:GEAR_FILTER_ANTI_STUN_MUL_nm",
+                        "range": {
+                            "min": 22.0,
+                            "max": 40.0,
+                            "unit": "PERCENT"
+                        },
+                        "valueGrades": 10,
+                        "upgradeStep": 10
+                    },
+                    {
+                        "optionKey": "EQUIP:GEAR_FILTER_ANTI_SILENCE_MUL_nm",
+                        "range": {
+                            "min": 22.0,
+                            "max": 40.0,
+                            "unit": "PERCENT"
+                        },
+                        "valueGrades": 10,
+                        "upgradeStep": 10
+                    },
+                    {
+                        "optionKey": "EQUIP:GEAR_FILTER_ATK_RNGE_MUL_nm",
+                        "range": {
+                            "min": 6.2,
+                            "max": 8.0,
+                            "unit": "PERCENT"
+                        },
+                        "valueGrades": 10,
+                        "upgradeStep": 2
+                    },
+                    {
+                        "optionKey": "EQUIP:GEAR_FILTER_PRD_SPE_MUL_nm",
+                        "range": {
+                            "min": -6.2,
+                            "max": -8.0,
+                            "unit": "PERCENT"
+                        },
+                        "valueGrades": 10,
+                        "upgradeStep": -2
+                    }
+                ]
+            },
+            "skillPlus": [
+                {
+                    "effectCode": "SKILLEFF_BUFF-SKILL_CHANCE",
+                    "dimension": "MAGNITUDE",
+                    "range": {
+                        "min": 7.0,
+                        "max": 10.0,
+                        "unit": "PERCENT"
+                    },
+                    "upgradeStep": 1.6,
+                    "valueGrades": 10
+                }
+            ],
+            "specPlus": {
+                "nameKey": "EQUIP:SPC_wpn_0014_nm",
+                "basicOptions": [
+                    {
+                        "optionKey": "EQUIP:GEAR_FILTER_GATK_MUL_nm",
+                        "valueRange": {
+                            "min": 80.0,
+                            "max": 100.0,
+                            "unit": "PERCENT"
+                        },
+                        "valueGrades": 10,
+                        "upgradeStep": 12
+                    }
+                ],
+                "specialOptions": [
+                    {
+                        "valueGrades": 10,
+                        "descriptionKey": "EQUIP:SPC_wpn_0014_desc2",
+                        "descriptionBindings": {
+                            "$3p": {
+                                "min": 15,
+                                "max": 20,
+                                "unit": "PERCENT"
+                            }
+                        },
+                        "triggerChance": {
+                            "min": 50,
+                            "max": 50,
+                            "unit": "PERCENT"
+                        },
+                        "conditionKeys": [
+                            {
+                                "templateKey": "CUSTOM:TALENT_TEXT_TLT_SKILLATTACK_HP_OVER",
+                                "args": [
+                                    0
+                                ]
+                            }
+                        ],
+                        "conditions": [
+                            {
+                                "kind": "CATEGORY",
+                                "value": "STR",
+                                "join": "AND",
+                                "secondaryKind": "ELEMENT",
+                                "secondaryValue": "light"
+                            }
+                        ],
+                        "triggerAbilityCode": "eq_tlt_wpn_0014",
+                        "effect": {
+                            "nameKey": "CUSTOM:SKILLEFF_DEBUFF-SKILL_RESIST",
+                            "effectCode": "SKILLEFF_DEBUFF-SKILL_RESIST",
+                            "effectAction": "DEBUFF",
+                            "abilityCode": "eq_tlt_wpn_0014_a",
+                            "chance": {
+                                "min": 100,
+                                "max": 100,
+                                "unit": "PERCENT"
+                            },
+                            "chanceUpgrade": 0,
+                            "magnitudeRange": {
+                                "min": 15,
+                                "max": 20,
+                                "unit": "PERCENT"
+                            },
+                            "magnitudeUpgrade": 2,
+                            "durationRange": {
+                                "min": 5,
+                                "max": 5,
+                                "unit": "SECOND"
+                            },
+                            "durationUpgradeSeconds": 0
+                        }
+                    }
+                ]
+            }
+        },
+        {
             "equipCode": "eq_7s_acc_06",
             "nameKey": "EQUIP:eq_7s_acc_06_nm",
             "starGrade": 6,
@@ -56975,6 +57734,261 @@
                 }
             ],
             "specPlus": null
+        },
+        {
+            "equipCode": "eq_amr_est_09",
+            "nameKey": "EQUIP:eq_amr_est_09_nm",
+            "starGrade": 9,
+            "equipType": "ARMOR",
+            "normalOptions": [
+                {
+                    "optionKey": "EQUIP:GEAR_FILTER_FIX_SKLAVD_PROB_MUL_nm",
+                    "range": {
+                        "min": 4.0,
+                        "max": 4.0,
+                        "unit": "PERCENT"
+                    }
+                },
+                {
+                    "optionKey": "EQUIP:GEAR_FILTER_RE_DMG_MUL_nm",
+                    "range": {
+                        "min": 4.2,
+                        "max": 4.2,
+                        "unit": "PERCENT"
+                    }
+                },
+                {
+                    "optionKey": "EQUIP:GEAR_FILTER_SUMMON_ENGY_MUL_nm",
+                    "range": {
+                        "min": -5.0,
+                        "max": -5.0,
+                        "unit": "PERCENT"
+                    }
+                }
+            ],
+            "highLevelOptions": {
+                "targetCondition": {
+                    "kind": "rangerType",
+                    "value": "DARK"
+                },
+                "defaultOption": {
+                    "optionKey": "EQUIP:GEAR_FILTER_AVD_PROB_MUL_nm",
+                    "range": {
+                        "min": 11.0,
+                        "max": 20.0,
+                        "unit": "PERCENT"
+                    },
+                    "valueGrades": 10
+                },
+                "switchOptions": [
+                    {
+                        "optionKey": "EQUIP:GEAR_FILTER_ANTI_AVD_PROB_MUL_nm",
+                        "range": {
+                            "min": 11.0,
+                            "max": 20.0,
+                            "unit": "PERCENT"
+                        },
+                        "valueGrades": 10,
+                        "upgradeStep": 4
+                    },
+                    {
+                        "optionKey": "EQUIP:GEAR_FILTER_ANTI_SKLAVD_PROB_MUL_nm",
+                        "range": {
+                            "min": 11.0,
+                            "max": 20.0,
+                            "unit": "PERCENT"
+                        },
+                        "valueGrades": 10,
+                        "upgradeStep": 4
+                    },
+                    {
+                        "optionKey": "EQUIP:GEAR_FILTER_ATK_SPE_MUL_nm",
+                        "range": {
+                            "min": 11.0,
+                            "max": 20.0,
+                            "unit": "PERCENT"
+                        },
+                        "valueGrades": 10,
+                        "upgradeStep": 4
+                    },
+                    {
+                        "optionKey": "EQUIP:GEAR_FILTER_HP_MUL_nm",
+                        "range": {
+                            "min": 105.0,
+                            "max": 150.0,
+                            "unit": "PERCENT"
+                        },
+                        "valueGrades": 10,
+                        "upgradeStep": 50
+                    },
+                    {
+                        "optionKey": "EQUIP:GEAR_FILTER_AVD_PROB_MUL_nm",
+                        "range": {
+                            "min": 11.0,
+                            "max": 20.0,
+                            "unit": "PERCENT"
+                        },
+                        "valueGrades": 10,
+                        "upgradeStep": 4
+                    },
+                    {
+                        "optionKey": "EQUIP:GEAR_FILTER_SKLAVD_PROB_MUL_nm",
+                        "range": {
+                            "min": 11.0,
+                            "max": 20.0,
+                            "unit": "PERCENT"
+                        },
+                        "valueGrades": 10,
+                        "upgradeStep": 4
+                    },
+                    {
+                        "optionKey": "EQUIP:GEAR_FILTER_SKLRE_PROB_MUL_nm",
+                        "range": {
+                            "min": 11.0,
+                            "max": 20.0,
+                            "unit": "PERCENT"
+                        },
+                        "valueGrades": 10,
+                        "upgradeStep": 4
+                    },
+                    {
+                        "optionKey": "EQUIP:GEAR_FILTER_SPE_ADD_nm",
+                        "range": {
+                            "min": 6.0,
+                            "max": 15.0,
+                            "unit": "FLAT"
+                        },
+                        "valueGrades": 10,
+                        "upgradeStep": 3
+                    },
+                    {
+                        "optionKey": "EQUIP:GEAR_FILTER_SUMMON_ENGY_MUL_nm",
+                        "range": {
+                            "min": -6.2,
+                            "max": -8.0,
+                            "unit": "PERCENT"
+                        },
+                        "valueGrades": 10,
+                        "upgradeStep": -2
+                    },
+                    {
+                        "optionKey": "EQUIP:GEAR_FILTER_PRD_SPE_MUL_nm",
+                        "range": {
+                            "min": -6.2,
+                            "max": -8.0,
+                            "unit": "PERCENT"
+                        },
+                        "valueGrades": 10,
+                        "upgradeStep": -2
+                    },
+                    {
+                        "optionKey": "EQUIP:GEAR_FILTER_EATK_MUL_nm",
+                        "range": {
+                            "min": 55.0,
+                            "max": 100.0,
+                            "unit": "PERCENT"
+                        },
+                        "valueGrades": 10,
+                        "upgradeStep": 30
+                    },
+                    {
+                        "optionKey": "EQUIP:GEAR_FILTER_EHIT_MUL_nm",
+                        "range": {
+                            "min": 12.0,
+                            "max": 30.0,
+                            "unit": "PERCENT"
+                        },
+                        "valueGrades": 10,
+                        "upgradeStep": 10
+                    }
+                ]
+            },
+            "skillPlus": [
+                {
+                    "effectCode": "SKILLEFF_BUFF-ANTI_SK_AVOID_PROB",
+                    "dimension": "MAGNITUDE",
+                    "range": {
+                        "min": 7.0,
+                        "max": 10.0,
+                        "unit": "PERCENT"
+                    },
+                    "upgradeStep": 1.6,
+                    "valueGrades": 10
+                }
+            ],
+            "specPlus": {
+                "nameKey": "EQUIP:SPC_amr_0011_nm",
+                "basicOptions": [
+                    {
+                        "optionKey": "EQUIP:GEAR_FILTER_RE_DMG_MUL_nm",
+                        "valueRange": {
+                            "min": 10.0,
+                            "max": 15.0,
+                            "unit": "PERCENT"
+                        },
+                        "valueGrades": 10,
+                        "upgradeStep": 2
+                    }
+                ],
+                "specialOptions": [
+                    {
+                        "valueGrades": 10,
+                        "descriptionKey": "EQUIP:SPC_amr_0011_desc2",
+                        "descriptionBindings": {
+                            "$3p": {
+                                "min": 15,
+                                "max": 20,
+                                "unit": "PERCENT"
+                            }
+                        },
+                        "triggerChance": {
+                            "min": 50,
+                            "max": 100,
+                            "unit": "PERCENT"
+                        },
+                        "conditionKeys": [
+                            {
+                                "templateKey": "CUSTOM:TALENT_TEXT_TLT_SKILLREALHIT_ATKRANGE_FAR",
+                                "args": []
+                            }
+                        ],
+                        "conditions": [
+                            {
+                                "kind": "ELEMENT",
+                                "value": "light",
+                                "join": "NONE",
+                                "secondaryKind": "NONE",
+                                "secondaryValue": "NONE"
+                            }
+                        ],
+                        "triggerAbilityCode": "eq_tlt_amr_0011",
+                        "effect": {
+                            "nameKey": "CUSTOM:SKILLEFF_BUFF-SKILL_RESIST",
+                            "effectCode": "SKILLEFF_BUFF-SKILL_RESIST",
+                            "effectAction": "BUFF",
+                            "abilityCode": "eq_tlt_amr_0011_a",
+                            "chance": {
+                                "min": 100,
+                                "max": 100,
+                                "unit": "PERCENT"
+                            },
+                            "chanceUpgrade": 0,
+                            "magnitudeRange": {
+                                "min": 15,
+                                "max": 20,
+                                "unit": "PERCENT"
+                            },
+                            "magnitudeUpgrade": 2,
+                            "durationRange": {
+                                "min": 5,
+                                "max": 5,
+                                "unit": "SECOND"
+                            },
+                            "durationUpgradeSeconds": 0
+                        }
+                    }
+                ]
+            }
         },
         {
             "equipCode": "eq_amr_est_18",

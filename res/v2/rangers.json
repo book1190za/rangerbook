@@ -324976,6 +324976,2949 @@
             "releaseDateSource": "v2_author_record"
         },
         {
+            "rangerCode": "u1662e-brown",
+            "nameKey": "UNIT:u1662e-brown_nm",
+            "descriptionKey": "UNIT:u1662e-brown_desc",
+            "starGrade": 8,
+            "evolutionTargets": [
+                {
+                    "rangerCode": "u1662u-brown",
+                    "kind": "ULTRA"
+                },
+                {
+                    "rangerCode": "u1662h-brown",
+                    "kind": "HYPER"
+                }
+            ],
+            "evolution": "NORMAL",
+            "roleType": "AGI",
+            "elementType": "WATER",
+            "releaseDate": "2026-12-28",
+            "stats": {
+                "hp": 51500,
+                "attack": {
+                    "physical": 21270,
+                    "magical": 0
+                },
+                "defense": {
+                    "physical": 700,
+                    "magical": 0
+                },
+                "mineralCost": 910,
+                "respawnSeconds": 18,
+                "attackRange": 280,
+                "splashRange": 0,
+                "moveSpeed": {
+                    "pointsPerSecond": 105,
+                    "rating": "FAST"
+                },
+                "attackSpeed": {
+                    "secondsPerAttack": 2.4,
+                    "rating": "NORMAL"
+                },
+                "criticalChancePercent": 20.0,
+                "criticalDamagePercent": 300,
+                "dodgeChancePercent": 20.0,
+                "skillDodgeChancePercent": 20.0,
+                "skillResistancePercent": 0,
+                "hitChancePercent": 10.0,
+                "skillHitChancePercent": 10.0
+            },
+            "skillSet": [
+                {
+                    "skillCode": "sk1662_brown",
+                    "nameKey": "SKILL:sk1662_brown_nm",
+                    "descriptionKey": "SKILL:sk1662_brown_desc",
+                    "trigger": {
+                        "type": "SEARCH"
+                    },
+                    "activationRate": 30.0,
+                    "cooldownSeconds": 9.0,
+                    "icon": "skill_icon_sk1662_brown.png",
+                    "effects": [
+                        {
+                            "effectCode": "SKILLEFF_DEBUFF-ATK",
+                            "magnitude": {
+                                "kind": "percent",
+                                "direction": "DECREASE",
+                                "value": 40.0
+                            },
+                            "effectTrigger": null,
+                            "targetLimit": null,
+                            "duration": {
+                                "kind": "fixed",
+                                "seconds": 7.0
+                            },
+                            "rangePoints": 310.0,
+                            "availableIn": {
+                                "events": true,
+                                "guardian": false,
+                                "colossus": true
+                            }
+                        },
+                        {
+                            "effectCode": "SKILLEFF_DMG",
+                            "magnitude": {
+                                "kind": "statPercent",
+                                "stat": "ATK",
+                                "operator": "MULTIPLY",
+                                "percent": 3500.0
+                            },
+                            "effectTrigger": null,
+                            "targetLimit": null,
+                            "duration": null,
+                            "rangePoints": 310.0,
+                            "availableIn": {
+                                "events": true,
+                                "guardian": true,
+                                "colossus": true
+                            }
+                        },
+                        {
+                            "effectCode": "SKILLEFF_KNOCKBACK",
+                            "magnitude": null,
+                            "effectTrigger": null,
+                            "targetLimit": null,
+                            "duration": null,
+                            "rangePoints": 310.0,
+                            "availableIn": {
+                                "events": true,
+                                "guardian": false,
+                                "colossus": false
+                            }
+                        }
+                    ]
+                }
+            ],
+            "abilityCodes": [
+                "ab104_souleye"
+            ],
+            "tags": {
+                "nft": false,
+                "advent": false
+            },
+            "awakeningAbilities": [],
+            "talents": {
+                "major": {
+                    "talentCode": "tlnt_mjr_1662",
+                    "talentStep": 1,
+                    "abilityCode": "ab_tlt_1662",
+                    "descriptionKey": "ABILITY:ab_tlt_1662_desc",
+                    "activationChancePercent": 100,
+                    "activationConditionCode": "TLT_SKILLATTACK_HP_OVER",
+                    "additionalConditions": [],
+                    "activationConditionKey": {
+                        "templateKey": "CUSTOM:TALENT_TEXT_TLT_SKILLATTACK_HP_OVER",
+                        "args": [
+                            70.0
+                        ]
+                    },
+                    "effects": [
+                        {
+                            "abilityCode": "ab_tlt_1662_a",
+                            "descriptionKey": null,
+                            "effectCode": "DMG_SKILL",
+                            "effectType": "BUFF",
+                            "factor": 5,
+                            "durationSeconds": 0.1,
+                            "activationChancePercent": 100,
+                            "localizedEffect": {
+                                "templateKey": "CUSTOM:TALENT_TEXT_DMG_SKILL",
+                                "args": [
+                                    500
+                                ]
+                            }
+                        }
+                    ]
+                },
+                "enhancements": [
+                    {
+                        "talentCode": "tlnt_ehnc_agi_2",
+                        "talentStep": 2,
+                        "effectCode": "SKLAVD_PROB_MUL",
+                        "value": 0.2,
+                        "unit": "PERCENT_FACTOR",
+                        "localizedEffect": {
+                            "templateKey": "CUSTOM:ENHANCE_TALENT_TEXT_SKLAVD_PROB_MUL",
+                            "args": [
+                                20.0
+                            ]
+                        }
+                    },
+                    {
+                        "talentCode": "tlnt_ehnc_agi_3",
+                        "talentStep": 3,
+                        "effectCode": "HP_MUL",
+                        "value": 3,
+                        "unit": "PERCENT_FACTOR",
+                        "localizedEffect": {
+                            "templateKey": "CUSTOM:ENHANCE_TALENT_TEXT_HP_MUL",
+                            "args": [
+                                300
+                            ]
+                        }
+                    },
+                    {
+                        "talentCode": "tlnt_ehnc_agi_4",
+                        "talentStep": 4,
+                        "effectCode": "GATK_MUL",
+                        "value": 4,
+                        "unit": "PERCENT_FACTOR",
+                        "localizedEffect": {
+                            "templateKey": "CUSTOM:ENHANCE_TALENT_TEXT_GATK_MUL",
+                            "args": [
+                                400
+                            ]
+                        }
+                    }
+                ]
+            },
+            "rankUpStatIncrease": {
+                "hpIncreaseAmount": 6440,
+                "attackIncreaseAmount": 2660,
+                "specialAttackDelta": 0,
+                "generalDefenceDelta": 90,
+                "specialDefenceDelta": 0
+            },
+            "rankUpStatIncreaseMax": {
+                "hpIncreaseAmount": 8380,
+                "attackIncreaseAmount": 3460,
+                "specialAttackDelta": 0,
+                "generalDefenceDelta": 120,
+                "specialDefenceDelta": 0
+            },
+            "releaseDateSource": "v2_author_record"
+        },
+        {
+            "rangerCode": "u1662h-brown",
+            "nameKey": "UNIT:u1662h-brown_nm",
+            "descriptionKey": "UNIT:u1662h-brown_desc",
+            "starGrade": 8,
+            "evolutionTargets": [
+                {
+                    "rangerCode": "u1663e-brown",
+                    "kind": "NORMAL"
+                }
+            ],
+            "evolution": "HYPER",
+            "roleType": "AGI",
+            "elementType": "WATER",
+            "releaseDate": "2026-12-28",
+            "stats": {
+                "hp": 123600,
+                "attack": {
+                    "physical": 44870,
+                    "magical": 0
+                },
+                "defense": {
+                    "physical": 1400,
+                    "magical": 0
+                },
+                "mineralCost": 1010,
+                "respawnSeconds": 13,
+                "attackRange": 280,
+                "splashRange": 0,
+                "moveSpeed": {
+                    "pointsPerSecond": 105,
+                    "rating": "FAST"
+                },
+                "attackSpeed": {
+                    "secondsPerAttack": 2.4,
+                    "rating": "NORMAL"
+                },
+                "criticalChancePercent": 30.0,
+                "criticalDamagePercent": 300,
+                "dodgeChancePercent": 30.0,
+                "skillDodgeChancePercent": 30.0,
+                "skillResistancePercent": 0,
+                "hitChancePercent": 20.0,
+                "skillHitChancePercent": 20.0
+            },
+            "skillSet": [
+                {
+                    "skillCode": "sk1662_brown",
+                    "nameKey": "SKILL:sk1662_brown_nm",
+                    "descriptionKey": "SKILL:sk1662_brown_desc",
+                    "trigger": {
+                        "type": "SEARCH"
+                    },
+                    "activationRate": 30.0,
+                    "cooldownSeconds": 9.0,
+                    "icon": "skill_icon_sk1662_brown.png",
+                    "effects": [
+                        {
+                            "effectCode": "SKILLEFF_DEBUFF-ATK",
+                            "magnitude": {
+                                "kind": "percent",
+                                "direction": "DECREASE",
+                                "value": 40.0
+                            },
+                            "effectTrigger": null,
+                            "targetLimit": null,
+                            "duration": {
+                                "kind": "fixed",
+                                "seconds": 7.0
+                            },
+                            "rangePoints": 310.0,
+                            "availableIn": {
+                                "events": true,
+                                "guardian": false,
+                                "colossus": true
+                            }
+                        },
+                        {
+                            "effectCode": "SKILLEFF_DMG",
+                            "magnitude": {
+                                "kind": "statPercent",
+                                "stat": "ATK",
+                                "operator": "MULTIPLY",
+                                "percent": 3500.0
+                            },
+                            "effectTrigger": null,
+                            "targetLimit": null,
+                            "duration": null,
+                            "rangePoints": 310.0,
+                            "availableIn": {
+                                "events": true,
+                                "guardian": true,
+                                "colossus": true
+                            }
+                        },
+                        {
+                            "effectCode": "SKILLEFF_KNOCKBACK",
+                            "magnitude": null,
+                            "effectTrigger": null,
+                            "targetLimit": null,
+                            "duration": null,
+                            "rangePoints": 310.0,
+                            "availableIn": {
+                                "events": true,
+                                "guardian": false,
+                                "colossus": false
+                            }
+                        }
+                    ]
+                },
+                {
+                    "skillCode": "hsk1662_brown",
+                    "nameKey": "SKILL:hsk1662_brown_nm",
+                    "descriptionKey": "SKILL:hsk1662_brown_desc",
+                    "trigger": {
+                        "type": "SELF"
+                    },
+                    "activationRate": 30.0,
+                    "cooldownSeconds": 9.0,
+                    "icon": "skill_icon_hsk1662_brown.png",
+                    "effects": [
+                        {
+                            "effectCode": "SKILLEFF_CLEANING_POISON",
+                            "magnitude": null,
+                            "effectTrigger": null,
+                            "targetLimit": null,
+                            "duration": {
+                                "kind": "fixed",
+                                "seconds": 7.0
+                            },
+                            "rangePoints": 350.0,
+                            "availableIn": {
+                                "events": true,
+                                "guardian": true,
+                                "colossus": true
+                            }
+                        },
+                        {
+                            "effectCode": "SKILLEFF_BUFF-SKILL_AVOID_CHANCE",
+                            "magnitude": {
+                                "kind": "percent",
+                                "direction": "INCREASE",
+                                "value": 50.0
+                            },
+                            "effectTrigger": null,
+                            "targetLimit": null,
+                            "duration": {
+                                "kind": "fixed",
+                                "seconds": 7.0
+                            },
+                            "rangePoints": 350.0,
+                            "availableIn": {
+                                "events": true,
+                                "guardian": true,
+                                "colossus": true
+                            }
+                        },
+                        {
+                            "effectCode": "SKILLEFF_BUFF-AVOID_CHANCE",
+                            "magnitude": {
+                                "kind": "percent",
+                                "direction": "INCREASE",
+                                "value": 50.0
+                            },
+                            "effectTrigger": null,
+                            "targetLimit": null,
+                            "duration": {
+                                "kind": "fixed",
+                                "seconds": 7.0
+                            },
+                            "rangePoints": 350.0,
+                            "availableIn": {
+                                "events": true,
+                                "guardian": true,
+                                "colossus": true
+                            }
+                        }
+                    ]
+                }
+            ],
+            "abilityCodes": [
+                "ab104_souleye",
+                "ab220_waterghost2"
+            ],
+            "tags": {
+                "nft": false,
+                "advent": false
+            },
+            "awakeningAbilities": [],
+            "talents": {
+                "major": {
+                    "talentCode": "tlnt_mjr_1662",
+                    "talentStep": 1,
+                    "abilityCode": "ab_tlt_1662",
+                    "descriptionKey": "ABILITY:ab_tlt_1662_desc",
+                    "activationChancePercent": 100,
+                    "activationConditionCode": "TLT_SKILLATTACK_HP_OVER",
+                    "additionalConditions": [],
+                    "activationConditionKey": {
+                        "templateKey": "CUSTOM:TALENT_TEXT_TLT_SKILLATTACK_HP_OVER",
+                        "args": [
+                            70.0
+                        ]
+                    },
+                    "effects": [
+                        {
+                            "abilityCode": "ab_tlt_1662_a",
+                            "descriptionKey": null,
+                            "effectCode": "DMG_SKILL",
+                            "effectType": "BUFF",
+                            "factor": 5,
+                            "durationSeconds": 0.1,
+                            "activationChancePercent": 100,
+                            "localizedEffect": {
+                                "templateKey": "CUSTOM:TALENT_TEXT_DMG_SKILL",
+                                "args": [
+                                    500
+                                ]
+                            }
+                        }
+                    ]
+                },
+                "enhancements": [
+                    {
+                        "talentCode": "tlnt_ehnc_agi_2",
+                        "talentStep": 2,
+                        "effectCode": "SKLAVD_PROB_MUL",
+                        "value": 0.2,
+                        "unit": "PERCENT_FACTOR",
+                        "localizedEffect": {
+                            "templateKey": "CUSTOM:ENHANCE_TALENT_TEXT_SKLAVD_PROB_MUL",
+                            "args": [
+                                20.0
+                            ]
+                        }
+                    },
+                    {
+                        "talentCode": "tlnt_ehnc_agi_3",
+                        "talentStep": 3,
+                        "effectCode": "HP_MUL",
+                        "value": 3,
+                        "unit": "PERCENT_FACTOR",
+                        "localizedEffect": {
+                            "templateKey": "CUSTOM:ENHANCE_TALENT_TEXT_HP_MUL",
+                            "args": [
+                                300
+                            ]
+                        }
+                    },
+                    {
+                        "talentCode": "tlnt_ehnc_agi_4",
+                        "talentStep": 4,
+                        "effectCode": "GATK_MUL",
+                        "value": 4,
+                        "unit": "PERCENT_FACTOR",
+                        "localizedEffect": {
+                            "templateKey": "CUSTOM:ENHANCE_TALENT_TEXT_GATK_MUL",
+                            "args": [
+                                400
+                            ]
+                        }
+                    }
+                ]
+            },
+            "rankUpStatIncrease": {
+                "hpIncreaseAmount": 15450,
+                "attackIncreaseAmount": 5610,
+                "specialAttackDelta": 0,
+                "generalDefenceDelta": 180,
+                "specialDefenceDelta": 0
+            },
+            "rankUpStatIncreaseMax": {
+                "hpIncreaseAmount": 20090,
+                "attackIncreaseAmount": 7300,
+                "specialAttackDelta": 0,
+                "generalDefenceDelta": 240,
+                "specialDefenceDelta": 0
+            },
+            "releaseDateSource": "v2_author_record"
+        },
+        {
+            "rangerCode": "u1662u-brown",
+            "nameKey": "UNIT:u1662u-brown_nm",
+            "descriptionKey": "UNIT:u1662u-brown_desc",
+            "starGrade": 8,
+            "evolutionTargets": [
+                {
+                    "rangerCode": "u1663e-brown",
+                    "kind": "NORMAL"
+                }
+            ],
+            "evolution": "ULTRA",
+            "roleType": "AGI",
+            "elementType": "WATER",
+            "releaseDate": "2026-12-28",
+            "stats": {
+                "hp": 123900,
+                "attack": {
+                    "physical": 44420,
+                    "magical": 0
+                },
+                "defense": {
+                    "physical": 1400,
+                    "magical": 0
+                },
+                "mineralCost": 1100,
+                "respawnSeconds": 9,
+                "attackRange": 280,
+                "splashRange": 0,
+                "moveSpeed": {
+                    "pointsPerSecond": 105,
+                    "rating": "FAST"
+                },
+                "attackSpeed": {
+                    "secondsPerAttack": 2.4,
+                    "rating": "NORMAL"
+                },
+                "criticalChancePercent": 30.0,
+                "criticalDamagePercent": 300,
+                "dodgeChancePercent": 30.0,
+                "skillDodgeChancePercent": 30.0,
+                "skillResistancePercent": 0,
+                "hitChancePercent": 20.0,
+                "skillHitChancePercent": 20.0
+            },
+            "skillSet": [
+                {
+                    "skillCode": "sk1662_brown",
+                    "nameKey": "SKILL:sk1662_brown_nm",
+                    "descriptionKey": "SKILL:sk1662_brown_desc",
+                    "trigger": {
+                        "type": "SEARCH"
+                    },
+                    "activationRate": 30.0,
+                    "cooldownSeconds": 9.0,
+                    "icon": "skill_icon_sk1662_brown.png",
+                    "effects": [
+                        {
+                            "effectCode": "SKILLEFF_DEBUFF-ATK",
+                            "magnitude": {
+                                "kind": "percent",
+                                "direction": "DECREASE",
+                                "value": 40.0
+                            },
+                            "effectTrigger": null,
+                            "targetLimit": null,
+                            "duration": {
+                                "kind": "fixed",
+                                "seconds": 7.0
+                            },
+                            "rangePoints": 310.0,
+                            "availableIn": {
+                                "events": true,
+                                "guardian": false,
+                                "colossus": true
+                            }
+                        },
+                        {
+                            "effectCode": "SKILLEFF_DMG",
+                            "magnitude": {
+                                "kind": "statPercent",
+                                "stat": "ATK",
+                                "operator": "MULTIPLY",
+                                "percent": 3500.0
+                            },
+                            "effectTrigger": null,
+                            "targetLimit": null,
+                            "duration": null,
+                            "rangePoints": 310.0,
+                            "availableIn": {
+                                "events": true,
+                                "guardian": true,
+                                "colossus": true
+                            }
+                        },
+                        {
+                            "effectCode": "SKILLEFF_KNOCKBACK",
+                            "magnitude": null,
+                            "effectTrigger": null,
+                            "targetLimit": null,
+                            "duration": null,
+                            "rangePoints": 310.0,
+                            "availableIn": {
+                                "events": true,
+                                "guardian": false,
+                                "colossus": false
+                            }
+                        }
+                    ]
+                },
+                {
+                    "skillCode": "usk1662_brown",
+                    "nameKey": "SKILL:usk1662_brown_nm",
+                    "descriptionKey": "SKILL:usk1662_brown_desc",
+                    "trigger": {
+                        "type": "SELF"
+                    },
+                    "activationRate": 30.0,
+                    "cooldownSeconds": 12.0,
+                    "icon": "skill_icon_hsk1662_brown.png",
+                    "effects": [
+                        {
+                            "effectCode": "SKILLEFF_CLEANING_POISON",
+                            "magnitude": null,
+                            "effectTrigger": null,
+                            "targetLimit": null,
+                            "duration": {
+                                "kind": "fixed",
+                                "seconds": 10.0
+                            },
+                            "rangePoints": 350.0,
+                            "availableIn": {
+                                "events": true,
+                                "guardian": true,
+                                "colossus": true
+                            }
+                        },
+                        {
+                            "effectCode": "SKILLEFF_BUFF-SKILL_AVOID_CHANCE",
+                            "magnitude": {
+                                "kind": "percent",
+                                "direction": "INCREASE",
+                                "value": 30.0
+                            },
+                            "effectTrigger": null,
+                            "targetLimit": null,
+                            "duration": {
+                                "kind": "fixed",
+                                "seconds": 10.0
+                            },
+                            "rangePoints": 350.0,
+                            "availableIn": {
+                                "events": true,
+                                "guardian": true,
+                                "colossus": true
+                            }
+                        },
+                        {
+                            "effectCode": "SKILLEFF_BUFF-AVOID_CHANCE",
+                            "magnitude": {
+                                "kind": "percent",
+                                "direction": "INCREASE",
+                                "value": 30.0
+                            },
+                            "effectTrigger": null,
+                            "targetLimit": null,
+                            "duration": {
+                                "kind": "fixed",
+                                "seconds": 10.0
+                            },
+                            "rangePoints": 350.0,
+                            "availableIn": {
+                                "events": true,
+                                "guardian": true,
+                                "colossus": true
+                            }
+                        }
+                    ]
+                }
+            ],
+            "abilityCodes": [
+                "ab104_souleye"
+            ],
+            "tags": {
+                "nft": false,
+                "advent": false
+            },
+            "awakeningAbilities": [],
+            "talents": {
+                "major": {
+                    "talentCode": "tlnt_mjr_1662",
+                    "talentStep": 1,
+                    "abilityCode": "ab_tlt_1662",
+                    "descriptionKey": "ABILITY:ab_tlt_1662_desc",
+                    "activationChancePercent": 100,
+                    "activationConditionCode": "TLT_SKILLATTACK_HP_OVER",
+                    "additionalConditions": [],
+                    "activationConditionKey": {
+                        "templateKey": "CUSTOM:TALENT_TEXT_TLT_SKILLATTACK_HP_OVER",
+                        "args": [
+                            70.0
+                        ]
+                    },
+                    "effects": [
+                        {
+                            "abilityCode": "ab_tlt_1662_a",
+                            "descriptionKey": null,
+                            "effectCode": "DMG_SKILL",
+                            "effectType": "BUFF",
+                            "factor": 5,
+                            "durationSeconds": 0.1,
+                            "activationChancePercent": 100,
+                            "localizedEffect": {
+                                "templateKey": "CUSTOM:TALENT_TEXT_DMG_SKILL",
+                                "args": [
+                                    500
+                                ]
+                            }
+                        }
+                    ]
+                },
+                "enhancements": [
+                    {
+                        "talentCode": "tlnt_ehnc_agi_2",
+                        "talentStep": 2,
+                        "effectCode": "SKLAVD_PROB_MUL",
+                        "value": 0.2,
+                        "unit": "PERCENT_FACTOR",
+                        "localizedEffect": {
+                            "templateKey": "CUSTOM:ENHANCE_TALENT_TEXT_SKLAVD_PROB_MUL",
+                            "args": [
+                                20.0
+                            ]
+                        }
+                    },
+                    {
+                        "talentCode": "tlnt_ehnc_agi_3",
+                        "talentStep": 3,
+                        "effectCode": "HP_MUL",
+                        "value": 3,
+                        "unit": "PERCENT_FACTOR",
+                        "localizedEffect": {
+                            "templateKey": "CUSTOM:ENHANCE_TALENT_TEXT_HP_MUL",
+                            "args": [
+                                300
+                            ]
+                        }
+                    },
+                    {
+                        "talentCode": "tlnt_ehnc_agi_4",
+                        "talentStep": 4,
+                        "effectCode": "GATK_MUL",
+                        "value": 4,
+                        "unit": "PERCENT_FACTOR",
+                        "localizedEffect": {
+                            "templateKey": "CUSTOM:ENHANCE_TALENT_TEXT_GATK_MUL",
+                            "args": [
+                                400
+                            ]
+                        }
+                    }
+                ]
+            },
+            "rankUpStatIncrease": {
+                "hpIncreaseAmount": 15490,
+                "attackIncreaseAmount": 5560,
+                "specialAttackDelta": 0,
+                "generalDefenceDelta": 180,
+                "specialDefenceDelta": 0
+            },
+            "rankUpStatIncreaseMax": {
+                "hpIncreaseAmount": 20140,
+                "attackIncreaseAmount": 7230,
+                "specialAttackDelta": 0,
+                "generalDefenceDelta": 240,
+                "specialDefenceDelta": 0
+            },
+            "releaseDateSource": "v2_author_record"
+        },
+        {
+            "rangerCode": "u1663e-brown",
+            "nameKey": "UNIT:u1663e-brown_nm",
+            "descriptionKey": "UNIT:u1663e-brown_desc",
+            "starGrade": 9,
+            "evolutionTargets": [],
+            "evolution": "NORMAL",
+            "roleType": "AGI",
+            "elementType": "WATER",
+            "releaseDate": "2026-12-28",
+            "stats": {
+                "hp": 220600,
+                "attack": {
+                    "physical": 80370,
+                    "magical": 0
+                },
+                "defense": {
+                    "physical": 2800,
+                    "magical": 0
+                },
+                "mineralCost": 1190,
+                "respawnSeconds": 7,
+                "attackRange": 280,
+                "splashRange": 0,
+                "moveSpeed": {
+                    "pointsPerSecond": 105,
+                    "rating": "FAST"
+                },
+                "attackSpeed": {
+                    "secondsPerAttack": 2.4,
+                    "rating": "NORMAL"
+                },
+                "criticalChancePercent": 30.0,
+                "criticalDamagePercent": 300,
+                "dodgeChancePercent": 30.0,
+                "skillDodgeChancePercent": 30.0,
+                "skillResistancePercent": 0,
+                "hitChancePercent": 30.0,
+                "skillHitChancePercent": 30.0
+            },
+            "skillSet": [
+                {
+                    "skillCode": "sk1662_brown",
+                    "nameKey": "SKILL:sk1662_brown_nm",
+                    "descriptionKey": "SKILL:sk1662_brown_desc",
+                    "trigger": {
+                        "type": "SEARCH"
+                    },
+                    "activationRate": 30.0,
+                    "cooldownSeconds": 9.0,
+                    "icon": "skill_icon_sk1662_brown.png",
+                    "effects": [
+                        {
+                            "effectCode": "SKILLEFF_DEBUFF-ATK",
+                            "magnitude": {
+                                "kind": "percent",
+                                "direction": "DECREASE",
+                                "value": 40.0
+                            },
+                            "effectTrigger": null,
+                            "targetLimit": null,
+                            "duration": {
+                                "kind": "fixed",
+                                "seconds": 7.0
+                            },
+                            "rangePoints": 310.0,
+                            "availableIn": {
+                                "events": true,
+                                "guardian": false,
+                                "colossus": true
+                            }
+                        },
+                        {
+                            "effectCode": "SKILLEFF_DMG",
+                            "magnitude": {
+                                "kind": "statPercent",
+                                "stat": "ATK",
+                                "operator": "MULTIPLY",
+                                "percent": 3500.0
+                            },
+                            "effectTrigger": null,
+                            "targetLimit": null,
+                            "duration": null,
+                            "rangePoints": 310.0,
+                            "availableIn": {
+                                "events": true,
+                                "guardian": true,
+                                "colossus": true
+                            }
+                        },
+                        {
+                            "effectCode": "SKILLEFF_KNOCKBACK",
+                            "magnitude": null,
+                            "effectTrigger": null,
+                            "targetLimit": null,
+                            "duration": null,
+                            "rangePoints": 310.0,
+                            "availableIn": {
+                                "events": true,
+                                "guardian": false,
+                                "colossus": false
+                            }
+                        }
+                    ]
+                },
+                {
+                    "skillCode": "hsk1662_brown",
+                    "nameKey": "SKILL:hsk1662_brown_nm",
+                    "descriptionKey": "SKILL:hsk1662_brown_desc",
+                    "trigger": {
+                        "type": "SELF"
+                    },
+                    "activationRate": 30.0,
+                    "cooldownSeconds": 9.0,
+                    "icon": "skill_icon_hsk1662_brown.png",
+                    "effects": [
+                        {
+                            "effectCode": "SKILLEFF_CLEANING_POISON",
+                            "magnitude": null,
+                            "effectTrigger": null,
+                            "targetLimit": null,
+                            "duration": {
+                                "kind": "fixed",
+                                "seconds": 7.0
+                            },
+                            "rangePoints": 350.0,
+                            "availableIn": {
+                                "events": true,
+                                "guardian": true,
+                                "colossus": true
+                            }
+                        },
+                        {
+                            "effectCode": "SKILLEFF_BUFF-SKILL_AVOID_CHANCE",
+                            "magnitude": {
+                                "kind": "percent",
+                                "direction": "INCREASE",
+                                "value": 50.0
+                            },
+                            "effectTrigger": null,
+                            "targetLimit": null,
+                            "duration": {
+                                "kind": "fixed",
+                                "seconds": 7.0
+                            },
+                            "rangePoints": 350.0,
+                            "availableIn": {
+                                "events": true,
+                                "guardian": true,
+                                "colossus": true
+                            }
+                        },
+                        {
+                            "effectCode": "SKILLEFF_BUFF-AVOID_CHANCE",
+                            "magnitude": {
+                                "kind": "percent",
+                                "direction": "INCREASE",
+                                "value": 50.0
+                            },
+                            "effectTrigger": null,
+                            "targetLimit": null,
+                            "duration": {
+                                "kind": "fixed",
+                                "seconds": 7.0
+                            },
+                            "rangePoints": 350.0,
+                            "availableIn": {
+                                "events": true,
+                                "guardian": true,
+                                "colossus": true
+                            }
+                        }
+                    ]
+                }
+            ],
+            "abilityCodes": [
+                "ab104_souleye",
+                "ab220_waterghost2"
+            ],
+            "tags": {
+                "nft": false,
+                "advent": false
+            },
+            "awakeningAbilities": [
+                {
+                    "abilityCode": "aab224_cooltimeadd",
+                    "icon": "ab224_cooltimeadd_icon.png",
+                    "chancePercent": 10
+                },
+                {
+                    "abilityCode": "aab222_aPolymorph",
+                    "icon": "ab222_apolymorph_icon.png",
+                    "chancePercent": 10
+                },
+                {
+                    "abilityCode": "aab601_clone",
+                    "icon": "ab213_2generate_icon.png",
+                    "chancePercent": 10
+                }
+            ],
+            "talents": {
+                "major": {
+                    "talentCode": "tlnt_mjr_1662",
+                    "talentStep": 1,
+                    "abilityCode": "ab_tlt_1662",
+                    "descriptionKey": "ABILITY:ab_tlt_1662_desc",
+                    "activationChancePercent": 100,
+                    "activationConditionCode": "TLT_SKILLATTACK_HP_OVER",
+                    "additionalConditions": [],
+                    "activationConditionKey": {
+                        "templateKey": "CUSTOM:TALENT_TEXT_TLT_SKILLATTACK_HP_OVER",
+                        "args": [
+                            70.0
+                        ]
+                    },
+                    "effects": [
+                        {
+                            "abilityCode": "ab_tlt_1662_a",
+                            "descriptionKey": null,
+                            "effectCode": "DMG_SKILL",
+                            "effectType": "BUFF",
+                            "factor": 5,
+                            "durationSeconds": 0.1,
+                            "activationChancePercent": 100,
+                            "localizedEffect": {
+                                "templateKey": "CUSTOM:TALENT_TEXT_DMG_SKILL",
+                                "args": [
+                                    500
+                                ]
+                            }
+                        }
+                    ]
+                },
+                "enhancements": [
+                    {
+                        "talentCode": "tlnt_ehnc_agi_2",
+                        "talentStep": 2,
+                        "effectCode": "SKLAVD_PROB_MUL",
+                        "value": 0.2,
+                        "unit": "PERCENT_FACTOR",
+                        "localizedEffect": {
+                            "templateKey": "CUSTOM:ENHANCE_TALENT_TEXT_SKLAVD_PROB_MUL",
+                            "args": [
+                                20.0
+                            ]
+                        }
+                    },
+                    {
+                        "talentCode": "tlnt_ehnc_agi_3",
+                        "talentStep": 3,
+                        "effectCode": "HP_MUL",
+                        "value": 3,
+                        "unit": "PERCENT_FACTOR",
+                        "localizedEffect": {
+                            "templateKey": "CUSTOM:ENHANCE_TALENT_TEXT_HP_MUL",
+                            "args": [
+                                300
+                            ]
+                        }
+                    },
+                    {
+                        "talentCode": "tlnt_ehnc_agi_4",
+                        "talentStep": 4,
+                        "effectCode": "GATK_MUL",
+                        "value": 4,
+                        "unit": "PERCENT_FACTOR",
+                        "localizedEffect": {
+                            "templateKey": "CUSTOM:ENHANCE_TALENT_TEXT_GATK_MUL",
+                            "args": [
+                                400
+                            ]
+                        }
+                    }
+                ]
+            },
+            "rankUpStatIncrease": {
+                "hpIncreaseAmount": 27580,
+                "attackIncreaseAmount": 10050,
+                "specialAttackDelta": 0,
+                "generalDefenceDelta": 350,
+                "specialDefenceDelta": 0
+            },
+            "rankUpStatIncreaseMax": {
+                "hpIncreaseAmount": 110320,
+                "attackIncreaseAmount": 40200,
+                "specialAttackDelta": 0,
+                "generalDefenceDelta": 1400,
+                "specialDefenceDelta": 0
+            },
+            "releaseDateSource": "v2_author_record"
+        },
+        {
+            "rangerCode": "u1664e-beans",
+            "nameKey": "UNIT:u1664e-beans_nm",
+            "descriptionKey": "UNIT:u1664e-beans_desc",
+            "starGrade": 8,
+            "evolutionTargets": [
+                {
+                    "rangerCode": "u1664u-beans",
+                    "kind": "ULTRA"
+                },
+                {
+                    "rangerCode": "u1664h-beans",
+                    "kind": "HYPER"
+                }
+            ],
+            "evolution": "NORMAL",
+            "roleType": "INT",
+            "elementType": "WATER",
+            "releaseDate": "2026-12-28",
+            "stats": {
+                "hp": 62800,
+                "attack": {
+                    "physical": 4410,
+                    "magical": 39700
+                },
+                "defense": {
+                    "physical": 0,
+                    "magical": 700
+                },
+                "mineralCost": 1160,
+                "respawnSeconds": 18,
+                "attackRange": 320,
+                "splashRange": 150,
+                "moveSpeed": {
+                    "pointsPerSecond": 80,
+                    "rating": "NORMAL"
+                },
+                "attackSpeed": {
+                    "secondsPerAttack": 3.3,
+                    "rating": "SLOW"
+                },
+                "criticalChancePercent": 0,
+                "criticalDamagePercent": 100,
+                "dodgeChancePercent": 0,
+                "skillDodgeChancePercent": 0,
+                "skillResistancePercent": 20.0,
+                "hitChancePercent": 10.0,
+                "skillHitChancePercent": 10.0
+            },
+            "skillSet": [
+                {
+                    "skillCode": "sk1664_beans",
+                    "nameKey": "SKILL:sk1664_beans_nm",
+                    "descriptionKey": "SKILL:sk1664_beans_desc",
+                    "trigger": {
+                        "type": "SELF"
+                    },
+                    "activationRate": 30.0,
+                    "cooldownSeconds": 12.0,
+                    "icon": "skill_icon_sk1664_beans.png",
+                    "effects": [
+                        {
+                            "effectCode": "SKILLEFF_BUFF-SKILL_CHANCE",
+                            "magnitude": {
+                                "kind": "percent",
+                                "direction": "INCREASE",
+                                "value": 30.0
+                            },
+                            "effectTrigger": null,
+                            "targetLimit": null,
+                            "duration": {
+                                "kind": "fixed",
+                                "seconds": 10.0
+                            },
+                            "rangePoints": 370.0,
+                            "availableIn": {
+                                "events": true,
+                                "guardian": true,
+                                "colossus": true
+                            }
+                        },
+                        {
+                            "effectCode": "SKILLEFF_BUFF-SKILL_RESIST",
+                            "magnitude": {
+                                "kind": "percent",
+                                "direction": "INCREASE",
+                                "value": 30.0
+                            },
+                            "effectTrigger": null,
+                            "targetLimit": null,
+                            "duration": {
+                                "kind": "fixed",
+                                "seconds": 10.0
+                            },
+                            "rangePoints": 370.0,
+                            "availableIn": {
+                                "events": true,
+                                "guardian": true,
+                                "colossus": true
+                            }
+                        },
+                        {
+                            "effectCode": "SKILLEFF_DOTHEAL",
+                            "magnitude": {
+                                "kind": "statPercent",
+                                "stat": "HP",
+                                "operator": "MULTIPLY",
+                                "percent": 50.0
+                            },
+                            "effectTrigger": null,
+                            "targetLimit": null,
+                            "duration": {
+                                "kind": "fixed",
+                                "seconds": 10.0
+                            },
+                            "rangePoints": 370.0,
+                            "availableIn": {
+                                "events": true,
+                                "guardian": true,
+                                "colossus": false
+                            }
+                        }
+                    ]
+                }
+            ],
+            "abilityCodes": [
+                "ab104_souleye"
+            ],
+            "tags": {
+                "nft": false,
+                "advent": false
+            },
+            "awakeningAbilities": [],
+            "talents": {
+                "major": {
+                    "talentCode": "tlnt_mjr_1664",
+                    "talentStep": 1,
+                    "abilityCode": "ab_tlt_1664",
+                    "descriptionKey": "ABILITY:ab_tlt_1664_desc",
+                    "activationChancePercent": 100,
+                    "activationConditionCode": "TLT_NO_CONDITION",
+                    "additionalConditions": [],
+                    "activationConditionKey": {
+                        "templateKey": "CUSTOM:TALENT_TEXT_TLT_NO_CONDITION",
+                        "args": []
+                    },
+                    "effects": [
+                        {
+                            "abilityCode": "ab_tlt_1664_a",
+                            "descriptionKey": null,
+                            "effectCode": "ALL_SKILL_COOLDOWN",
+                            "effectType": "BUFF",
+                            "factor": 1,
+                            "durationSeconds": -1,
+                            "activationChancePercent": 100,
+                            "localizedEffect": {
+                                "templateKey": "CUSTOM:TALENT_TEXT_ALL_SKILL_COOLDOWN",
+                                "args": [
+                                    1
+                                ]
+                            }
+                        }
+                    ]
+                },
+                "enhancements": [
+                    {
+                        "talentCode": "tlnt_ehnc_int_2",
+                        "talentStep": 2,
+                        "effectCode": "SKL_PROB_MUL",
+                        "value": 0.2,
+                        "unit": "PERCENT_FACTOR",
+                        "localizedEffect": {
+                            "templateKey": "CUSTOM:ENHANCE_TALENT_TEXT_SKL_PROB_MUL",
+                            "args": [
+                                20.0
+                            ]
+                        }
+                    },
+                    {
+                        "talentCode": "tlnt_ehnc_int_3",
+                        "talentStep": 3,
+                        "effectCode": "HP_MUL",
+                        "value": 3,
+                        "unit": "PERCENT_FACTOR",
+                        "localizedEffect": {
+                            "templateKey": "CUSTOM:ENHANCE_TALENT_TEXT_HP_MUL",
+                            "args": [
+                                300
+                            ]
+                        }
+                    },
+                    {
+                        "talentCode": "tlnt_ehnc_int_4",
+                        "talentStep": 4,
+                        "effectCode": "SATK_MUL",
+                        "value": 4,
+                        "unit": "PERCENT_FACTOR",
+                        "localizedEffect": {
+                            "templateKey": "CUSTOM:ENHANCE_TALENT_TEXT_SATK_MUL",
+                            "args": [
+                                400
+                            ]
+                        }
+                    }
+                ]
+            },
+            "rankUpStatIncrease": {
+                "hpIncreaseAmount": 7850,
+                "attackIncreaseAmount": 630,
+                "specialAttackDelta": 3970,
+                "generalDefenceDelta": 0,
+                "specialDefenceDelta": 80
+            },
+            "rankUpStatIncreaseMax": {
+                "hpIncreaseAmount": 10210,
+                "attackIncreaseAmount": 820,
+                "specialAttackDelta": 5170,
+                "generalDefenceDelta": 0,
+                "specialDefenceDelta": 110
+            },
+            "releaseDateSource": "v2_author_record"
+        },
+        {
+            "rangerCode": "u1664h-beans",
+            "nameKey": "UNIT:u1664h-beans_nm",
+            "descriptionKey": "UNIT:u1664h-beans_desc",
+            "starGrade": 8,
+            "evolutionTargets": [
+                {
+                    "rangerCode": "u1665e-beans",
+                    "kind": "NORMAL"
+                }
+            ],
+            "evolution": "HYPER",
+            "roleType": "INT",
+            "elementType": "WATER",
+            "releaseDate": "2026-12-28",
+            "stats": {
+                "hp": 149700,
+                "attack": {
+                    "physical": 9270,
+                    "magical": 83400
+                },
+                "defense": {
+                    "physical": 0,
+                    "magical": 1400
+                },
+                "mineralCost": 1280,
+                "respawnSeconds": 13,
+                "attackRange": 320,
+                "splashRange": 150,
+                "moveSpeed": {
+                    "pointsPerSecond": 80,
+                    "rating": "NORMAL"
+                },
+                "attackSpeed": {
+                    "secondsPerAttack": 3.3,
+                    "rating": "SLOW"
+                },
+                "criticalChancePercent": 0,
+                "criticalDamagePercent": 100,
+                "dodgeChancePercent": 0,
+                "skillDodgeChancePercent": 0,
+                "skillResistancePercent": 20.0,
+                "hitChancePercent": 20.0,
+                "skillHitChancePercent": 20.0
+            },
+            "skillSet": [
+                {
+                    "skillCode": "sk1664_beans",
+                    "nameKey": "SKILL:sk1664_beans_nm",
+                    "descriptionKey": "SKILL:sk1664_beans_desc",
+                    "trigger": {
+                        "type": "SELF"
+                    },
+                    "activationRate": 30.0,
+                    "cooldownSeconds": 12.0,
+                    "icon": "skill_icon_sk1664_beans.png",
+                    "effects": [
+                        {
+                            "effectCode": "SKILLEFF_BUFF-SKILL_CHANCE",
+                            "magnitude": {
+                                "kind": "percent",
+                                "direction": "INCREASE",
+                                "value": 30.0
+                            },
+                            "effectTrigger": null,
+                            "targetLimit": null,
+                            "duration": {
+                                "kind": "fixed",
+                                "seconds": 10.0
+                            },
+                            "rangePoints": 370.0,
+                            "availableIn": {
+                                "events": true,
+                                "guardian": true,
+                                "colossus": true
+                            }
+                        },
+                        {
+                            "effectCode": "SKILLEFF_BUFF-SKILL_RESIST",
+                            "magnitude": {
+                                "kind": "percent",
+                                "direction": "INCREASE",
+                                "value": 30.0
+                            },
+                            "effectTrigger": null,
+                            "targetLimit": null,
+                            "duration": {
+                                "kind": "fixed",
+                                "seconds": 10.0
+                            },
+                            "rangePoints": 370.0,
+                            "availableIn": {
+                                "events": true,
+                                "guardian": true,
+                                "colossus": true
+                            }
+                        },
+                        {
+                            "effectCode": "SKILLEFF_DOTHEAL",
+                            "magnitude": {
+                                "kind": "statPercent",
+                                "stat": "HP",
+                                "operator": "MULTIPLY",
+                                "percent": 50.0
+                            },
+                            "effectTrigger": null,
+                            "targetLimit": null,
+                            "duration": {
+                                "kind": "fixed",
+                                "seconds": 10.0
+                            },
+                            "rangePoints": 370.0,
+                            "availableIn": {
+                                "events": true,
+                                "guardian": true,
+                                "colossus": false
+                            }
+                        }
+                    ]
+                },
+                {
+                    "skillCode": "hsk1664_beans",
+                    "nameKey": "SKILL:hsk1664_beans_nm",
+                    "descriptionKey": "SKILL:hsk1664_beans_desc",
+                    "trigger": {
+                        "type": "SEARCH"
+                    },
+                    "activationRate": 30.0,
+                    "cooldownSeconds": 10.0,
+                    "icon": "skill_icon_hsk1664_beans.png",
+                    "effects": [
+                        {
+                            "effectCode": "SKILLEFF_DEBUFF-ATKSPD",
+                            "magnitude": {
+                                "kind": "percent",
+                                "direction": "DECREASE",
+                                "value": 50.0
+                            },
+                            "effectTrigger": null,
+                            "targetLimit": null,
+                            "duration": {
+                                "kind": "fixed",
+                                "seconds": 10.0
+                            },
+                            "rangePoints": 340.0,
+                            "availableIn": {
+                                "events": true,
+                                "guardian": false,
+                                "colossus": true
+                            }
+                        },
+                        {
+                            "effectCode": "SKILLEFF_DOT",
+                            "magnitude": {
+                                "kind": "statPercent",
+                                "stat": "ATK",
+                                "operator": "MULTIPLY",
+                                "percent": 500.0
+                            },
+                            "effectTrigger": null,
+                            "targetLimit": null,
+                            "duration": {
+                                "kind": "fixed",
+                                "seconds": 10.0
+                            },
+                            "rangePoints": 340.0,
+                            "availableIn": {
+                                "events": true,
+                                "guardian": true,
+                                "colossus": true
+                            }
+                        },
+                        {
+                            "effectCode": "SKILLEFF_DMG",
+                            "magnitude": {
+                                "kind": "statPercent",
+                                "stat": "ATK",
+                                "operator": "MULTIPLY",
+                                "percent": 3700.0
+                            },
+                            "effectTrigger": null,
+                            "targetLimit": null,
+                            "duration": null,
+                            "rangePoints": 340.0,
+                            "availableIn": {
+                                "events": true,
+                                "guardian": true,
+                                "colossus": true
+                            }
+                        }
+                    ]
+                }
+            ],
+            "abilityCodes": [
+                "ab104_souleye",
+                "ab220_waterghost2"
+            ],
+            "tags": {
+                "nft": false,
+                "advent": false
+            },
+            "awakeningAbilities": [],
+            "talents": {
+                "major": {
+                    "talentCode": "tlnt_mjr_1664",
+                    "talentStep": 1,
+                    "abilityCode": "ab_tlt_1664",
+                    "descriptionKey": "ABILITY:ab_tlt_1664_desc",
+                    "activationChancePercent": 100,
+                    "activationConditionCode": "TLT_NO_CONDITION",
+                    "additionalConditions": [],
+                    "activationConditionKey": {
+                        "templateKey": "CUSTOM:TALENT_TEXT_TLT_NO_CONDITION",
+                        "args": []
+                    },
+                    "effects": [
+                        {
+                            "abilityCode": "ab_tlt_1664_a",
+                            "descriptionKey": null,
+                            "effectCode": "ALL_SKILL_COOLDOWN",
+                            "effectType": "BUFF",
+                            "factor": 1,
+                            "durationSeconds": -1,
+                            "activationChancePercent": 100,
+                            "localizedEffect": {
+                                "templateKey": "CUSTOM:TALENT_TEXT_ALL_SKILL_COOLDOWN",
+                                "args": [
+                                    1
+                                ]
+                            }
+                        }
+                    ]
+                },
+                "enhancements": [
+                    {
+                        "talentCode": "tlnt_ehnc_int_2",
+                        "talentStep": 2,
+                        "effectCode": "SKL_PROB_MUL",
+                        "value": 0.2,
+                        "unit": "PERCENT_FACTOR",
+                        "localizedEffect": {
+                            "templateKey": "CUSTOM:ENHANCE_TALENT_TEXT_SKL_PROB_MUL",
+                            "args": [
+                                20.0
+                            ]
+                        }
+                    },
+                    {
+                        "talentCode": "tlnt_ehnc_int_3",
+                        "talentStep": 3,
+                        "effectCode": "HP_MUL",
+                        "value": 3,
+                        "unit": "PERCENT_FACTOR",
+                        "localizedEffect": {
+                            "templateKey": "CUSTOM:ENHANCE_TALENT_TEXT_HP_MUL",
+                            "args": [
+                                300
+                            ]
+                        }
+                    },
+                    {
+                        "talentCode": "tlnt_ehnc_int_4",
+                        "talentStep": 4,
+                        "effectCode": "SATK_MUL",
+                        "value": 4,
+                        "unit": "PERCENT_FACTOR",
+                        "localizedEffect": {
+                            "templateKey": "CUSTOM:ENHANCE_TALENT_TEXT_SATK_MUL",
+                            "args": [
+                                400
+                            ]
+                        }
+                    }
+                ]
+            },
+            "rankUpStatIncrease": {
+                "hpIncreaseAmount": 18720,
+                "attackIncreaseAmount": 1330,
+                "specialAttackDelta": 8340,
+                "generalDefenceDelta": 0,
+                "specialDefenceDelta": 160
+            },
+            "rankUpStatIncreaseMax": {
+                "hpIncreaseAmount": 24340,
+                "attackIncreaseAmount": 1730,
+                "specialAttackDelta": 10850,
+                "generalDefenceDelta": 0,
+                "specialDefenceDelta": 210
+            },
+            "releaseDateSource": "v2_author_record"
+        },
+        {
+            "rangerCode": "u1664u-beans",
+            "nameKey": "UNIT:u1664u-beans_nm",
+            "descriptionKey": "UNIT:u1664u-beans_desc",
+            "starGrade": 8,
+            "evolutionTargets": [
+                {
+                    "rangerCode": "u1665e-beans",
+                    "kind": "NORMAL"
+                }
+            ],
+            "evolution": "ULTRA",
+            "roleType": "INT",
+            "elementType": "WATER",
+            "releaseDate": "2026-12-28",
+            "stats": {
+                "hp": 150700,
+                "attack": {
+                    "physical": 9210,
+                    "magical": 82900
+                },
+                "defense": {
+                    "physical": 0,
+                    "magical": 1400
+                },
+                "mineralCost": 1400,
+                "respawnSeconds": 9,
+                "attackRange": 320,
+                "splashRange": 150,
+                "moveSpeed": {
+                    "pointsPerSecond": 80,
+                    "rating": "NORMAL"
+                },
+                "attackSpeed": {
+                    "secondsPerAttack": 3.3,
+                    "rating": "SLOW"
+                },
+                "criticalChancePercent": 0,
+                "criticalDamagePercent": 100,
+                "dodgeChancePercent": 0,
+                "skillDodgeChancePercent": 0,
+                "skillResistancePercent": 20.0,
+                "hitChancePercent": 20.0,
+                "skillHitChancePercent": 20.0
+            },
+            "skillSet": [
+                {
+                    "skillCode": "sk1664_beans",
+                    "nameKey": "SKILL:sk1664_beans_nm",
+                    "descriptionKey": "SKILL:sk1664_beans_desc",
+                    "trigger": {
+                        "type": "SELF"
+                    },
+                    "activationRate": 30.0,
+                    "cooldownSeconds": 12.0,
+                    "icon": "skill_icon_sk1664_beans.png",
+                    "effects": [
+                        {
+                            "effectCode": "SKILLEFF_BUFF-SKILL_CHANCE",
+                            "magnitude": {
+                                "kind": "percent",
+                                "direction": "INCREASE",
+                                "value": 30.0
+                            },
+                            "effectTrigger": null,
+                            "targetLimit": null,
+                            "duration": {
+                                "kind": "fixed",
+                                "seconds": 10.0
+                            },
+                            "rangePoints": 370.0,
+                            "availableIn": {
+                                "events": true,
+                                "guardian": true,
+                                "colossus": true
+                            }
+                        },
+                        {
+                            "effectCode": "SKILLEFF_BUFF-SKILL_RESIST",
+                            "magnitude": {
+                                "kind": "percent",
+                                "direction": "INCREASE",
+                                "value": 30.0
+                            },
+                            "effectTrigger": null,
+                            "targetLimit": null,
+                            "duration": {
+                                "kind": "fixed",
+                                "seconds": 10.0
+                            },
+                            "rangePoints": 370.0,
+                            "availableIn": {
+                                "events": true,
+                                "guardian": true,
+                                "colossus": true
+                            }
+                        },
+                        {
+                            "effectCode": "SKILLEFF_DOTHEAL",
+                            "magnitude": {
+                                "kind": "statPercent",
+                                "stat": "HP",
+                                "operator": "MULTIPLY",
+                                "percent": 50.0
+                            },
+                            "effectTrigger": null,
+                            "targetLimit": null,
+                            "duration": {
+                                "kind": "fixed",
+                                "seconds": 10.0
+                            },
+                            "rangePoints": 370.0,
+                            "availableIn": {
+                                "events": true,
+                                "guardian": true,
+                                "colossus": false
+                            }
+                        }
+                    ]
+                },
+                {
+                    "skillCode": "usk1664_beans",
+                    "nameKey": "SKILL:usk1664_beans_nm",
+                    "descriptionKey": "SKILL:usk1664_beans_desc",
+                    "trigger": {
+                        "type": "SEARCH"
+                    },
+                    "activationRate": 30.0,
+                    "cooldownSeconds": 14.0,
+                    "icon": "skill_icon_hsk1664_beans.png",
+                    "effects": [
+                        {
+                            "effectCode": "SKILLEFF_DEBUFF-ATKSPD",
+                            "magnitude": {
+                                "kind": "percent",
+                                "direction": "DECREASE",
+                                "value": 30.0
+                            },
+                            "effectTrigger": null,
+                            "targetLimit": null,
+                            "duration": {
+                                "kind": "fixed",
+                                "seconds": 12.0
+                            },
+                            "rangePoints": 340.0,
+                            "availableIn": {
+                                "events": true,
+                                "guardian": false,
+                                "colossus": true
+                            }
+                        },
+                        {
+                            "effectCode": "SKILLEFF_DOT",
+                            "magnitude": {
+                                "kind": "statPercent",
+                                "stat": "ATK",
+                                "operator": "MULTIPLY",
+                                "percent": 400.0
+                            },
+                            "effectTrigger": null,
+                            "targetLimit": null,
+                            "duration": {
+                                "kind": "fixed",
+                                "seconds": 12.0
+                            },
+                            "rangePoints": 340.0,
+                            "availableIn": {
+                                "events": true,
+                                "guardian": true,
+                                "colossus": true
+                            }
+                        },
+                        {
+                            "effectCode": "SKILLEFF_DMG",
+                            "magnitude": {
+                                "kind": "statPercent",
+                                "stat": "ATK",
+                                "operator": "MULTIPLY",
+                                "percent": 3400.0
+                            },
+                            "effectTrigger": null,
+                            "targetLimit": null,
+                            "duration": null,
+                            "rangePoints": 340.0,
+                            "availableIn": {
+                                "events": true,
+                                "guardian": true,
+                                "colossus": true
+                            }
+                        }
+                    ]
+                }
+            ],
+            "abilityCodes": [
+                "ab104_souleye"
+            ],
+            "tags": {
+                "nft": false,
+                "advent": false
+            },
+            "awakeningAbilities": [],
+            "talents": {
+                "major": {
+                    "talentCode": "tlnt_mjr_1664",
+                    "talentStep": 1,
+                    "abilityCode": "ab_tlt_1664",
+                    "descriptionKey": "ABILITY:ab_tlt_1664_desc",
+                    "activationChancePercent": 100,
+                    "activationConditionCode": "TLT_NO_CONDITION",
+                    "additionalConditions": [],
+                    "activationConditionKey": {
+                        "templateKey": "CUSTOM:TALENT_TEXT_TLT_NO_CONDITION",
+                        "args": []
+                    },
+                    "effects": [
+                        {
+                            "abilityCode": "ab_tlt_1664_a",
+                            "descriptionKey": null,
+                            "effectCode": "ALL_SKILL_COOLDOWN",
+                            "effectType": "BUFF",
+                            "factor": 1,
+                            "durationSeconds": -1,
+                            "activationChancePercent": 100,
+                            "localizedEffect": {
+                                "templateKey": "CUSTOM:TALENT_TEXT_ALL_SKILL_COOLDOWN",
+                                "args": [
+                                    1
+                                ]
+                            }
+                        }
+                    ]
+                },
+                "enhancements": [
+                    {
+                        "talentCode": "tlnt_ehnc_int_2",
+                        "talentStep": 2,
+                        "effectCode": "SKL_PROB_MUL",
+                        "value": 0.2,
+                        "unit": "PERCENT_FACTOR",
+                        "localizedEffect": {
+                            "templateKey": "CUSTOM:ENHANCE_TALENT_TEXT_SKL_PROB_MUL",
+                            "args": [
+                                20.0
+                            ]
+                        }
+                    },
+                    {
+                        "talentCode": "tlnt_ehnc_int_3",
+                        "talentStep": 3,
+                        "effectCode": "HP_MUL",
+                        "value": 3,
+                        "unit": "PERCENT_FACTOR",
+                        "localizedEffect": {
+                            "templateKey": "CUSTOM:ENHANCE_TALENT_TEXT_HP_MUL",
+                            "args": [
+                                300
+                            ]
+                        }
+                    },
+                    {
+                        "talentCode": "tlnt_ehnc_int_4",
+                        "talentStep": 4,
+                        "effectCode": "SATK_MUL",
+                        "value": 4,
+                        "unit": "PERCENT_FACTOR",
+                        "localizedEffect": {
+                            "templateKey": "CUSTOM:ENHANCE_TALENT_TEXT_SATK_MUL",
+                            "args": [
+                                400
+                            ]
+                        }
+                    }
+                ]
+            },
+            "rankUpStatIncrease": {
+                "hpIncreaseAmount": 18840,
+                "attackIncreaseAmount": 1320,
+                "specialAttackDelta": 8290,
+                "generalDefenceDelta": 0,
+                "specialDefenceDelta": 160
+            },
+            "rankUpStatIncreaseMax": {
+                "hpIncreaseAmount": 24500,
+                "attackIncreaseAmount": 1720,
+                "specialAttackDelta": 10780,
+                "generalDefenceDelta": 0,
+                "specialDefenceDelta": 210
+            },
+            "releaseDateSource": "v2_author_record"
+        },
+        {
+            "rangerCode": "u1665e-beans",
+            "nameKey": "UNIT:u1665e-beans_nm",
+            "descriptionKey": "UNIT:u1665e-beans_desc",
+            "starGrade": 9,
+            "evolutionTargets": [],
+            "evolution": "NORMAL",
+            "roleType": "INT",
+            "elementType": "WATER",
+            "releaseDate": "2026-12-28",
+            "stats": {
+                "hp": 255000,
+                "attack": {
+                    "physical": 17520,
+                    "magical": 157700
+                },
+                "defense": {
+                    "physical": 0,
+                    "magical": 2800
+                },
+                "mineralCost": 1510,
+                "respawnSeconds": 7,
+                "attackRange": 320,
+                "splashRange": 150,
+                "moveSpeed": {
+                    "pointsPerSecond": 80,
+                    "rating": "NORMAL"
+                },
+                "attackSpeed": {
+                    "secondsPerAttack": 3.3,
+                    "rating": "SLOW"
+                },
+                "criticalChancePercent": 0,
+                "criticalDamagePercent": 100,
+                "dodgeChancePercent": 0,
+                "skillDodgeChancePercent": 0,
+                "skillResistancePercent": 20.0,
+                "hitChancePercent": 30.0,
+                "skillHitChancePercent": 30.0
+            },
+            "skillSet": [
+                {
+                    "skillCode": "sk1664_beans",
+                    "nameKey": "SKILL:sk1664_beans_nm",
+                    "descriptionKey": "SKILL:sk1664_beans_desc",
+                    "trigger": {
+                        "type": "SELF"
+                    },
+                    "activationRate": 30.0,
+                    "cooldownSeconds": 12.0,
+                    "icon": "skill_icon_sk1664_beans.png",
+                    "effects": [
+                        {
+                            "effectCode": "SKILLEFF_BUFF-SKILL_CHANCE",
+                            "magnitude": {
+                                "kind": "percent",
+                                "direction": "INCREASE",
+                                "value": 30.0
+                            },
+                            "effectTrigger": null,
+                            "targetLimit": null,
+                            "duration": {
+                                "kind": "fixed",
+                                "seconds": 10.0
+                            },
+                            "rangePoints": 370.0,
+                            "availableIn": {
+                                "events": true,
+                                "guardian": true,
+                                "colossus": true
+                            }
+                        },
+                        {
+                            "effectCode": "SKILLEFF_BUFF-SKILL_RESIST",
+                            "magnitude": {
+                                "kind": "percent",
+                                "direction": "INCREASE",
+                                "value": 30.0
+                            },
+                            "effectTrigger": null,
+                            "targetLimit": null,
+                            "duration": {
+                                "kind": "fixed",
+                                "seconds": 10.0
+                            },
+                            "rangePoints": 370.0,
+                            "availableIn": {
+                                "events": true,
+                                "guardian": true,
+                                "colossus": true
+                            }
+                        },
+                        {
+                            "effectCode": "SKILLEFF_DOTHEAL",
+                            "magnitude": {
+                                "kind": "statPercent",
+                                "stat": "HP",
+                                "operator": "MULTIPLY",
+                                "percent": 50.0
+                            },
+                            "effectTrigger": null,
+                            "targetLimit": null,
+                            "duration": {
+                                "kind": "fixed",
+                                "seconds": 10.0
+                            },
+                            "rangePoints": 370.0,
+                            "availableIn": {
+                                "events": true,
+                                "guardian": true,
+                                "colossus": false
+                            }
+                        }
+                    ]
+                },
+                {
+                    "skillCode": "hsk1664_beans",
+                    "nameKey": "SKILL:hsk1664_beans_nm",
+                    "descriptionKey": "SKILL:hsk1664_beans_desc",
+                    "trigger": {
+                        "type": "SEARCH"
+                    },
+                    "activationRate": 30.0,
+                    "cooldownSeconds": 10.0,
+                    "icon": "skill_icon_hsk1664_beans.png",
+                    "effects": [
+                        {
+                            "effectCode": "SKILLEFF_DEBUFF-ATKSPD",
+                            "magnitude": {
+                                "kind": "percent",
+                                "direction": "DECREASE",
+                                "value": 50.0
+                            },
+                            "effectTrigger": null,
+                            "targetLimit": null,
+                            "duration": {
+                                "kind": "fixed",
+                                "seconds": 10.0
+                            },
+                            "rangePoints": 340.0,
+                            "availableIn": {
+                                "events": true,
+                                "guardian": false,
+                                "colossus": true
+                            }
+                        },
+                        {
+                            "effectCode": "SKILLEFF_DOT",
+                            "magnitude": {
+                                "kind": "statPercent",
+                                "stat": "ATK",
+                                "operator": "MULTIPLY",
+                                "percent": 500.0
+                            },
+                            "effectTrigger": null,
+                            "targetLimit": null,
+                            "duration": {
+                                "kind": "fixed",
+                                "seconds": 10.0
+                            },
+                            "rangePoints": 340.0,
+                            "availableIn": {
+                                "events": true,
+                                "guardian": true,
+                                "colossus": true
+                            }
+                        },
+                        {
+                            "effectCode": "SKILLEFF_DMG",
+                            "magnitude": {
+                                "kind": "statPercent",
+                                "stat": "ATK",
+                                "operator": "MULTIPLY",
+                                "percent": 3700.0
+                            },
+                            "effectTrigger": null,
+                            "targetLimit": null,
+                            "duration": null,
+                            "rangePoints": 340.0,
+                            "availableIn": {
+                                "events": true,
+                                "guardian": true,
+                                "colossus": true
+                            }
+                        }
+                    ]
+                }
+            ],
+            "abilityCodes": [
+                "ab104_souleye",
+                "ab220_waterghost2"
+            ],
+            "tags": {
+                "nft": false,
+                "advent": false
+            },
+            "awakeningAbilities": [
+                {
+                    "abilityCode": "aab224_cooltimeadd",
+                    "icon": "ab224_cooltimeadd_icon.png",
+                    "chancePercent": 10
+                },
+                {
+                    "abilityCode": "aab222_aPolymorph",
+                    "icon": "ab222_apolymorph_icon.png",
+                    "chancePercent": 10
+                },
+                {
+                    "abilityCode": "aab601_clone",
+                    "icon": "ab213_2generate_icon.png",
+                    "chancePercent": 10
+                }
+            ],
+            "talents": {
+                "major": {
+                    "talentCode": "tlnt_mjr_1664",
+                    "talentStep": 1,
+                    "abilityCode": "ab_tlt_1664",
+                    "descriptionKey": "ABILITY:ab_tlt_1664_desc",
+                    "activationChancePercent": 100,
+                    "activationConditionCode": "TLT_NO_CONDITION",
+                    "additionalConditions": [],
+                    "activationConditionKey": {
+                        "templateKey": "CUSTOM:TALENT_TEXT_TLT_NO_CONDITION",
+                        "args": []
+                    },
+                    "effects": [
+                        {
+                            "abilityCode": "ab_tlt_1664_a",
+                            "descriptionKey": null,
+                            "effectCode": "ALL_SKILL_COOLDOWN",
+                            "effectType": "BUFF",
+                            "factor": 1,
+                            "durationSeconds": -1,
+                            "activationChancePercent": 100,
+                            "localizedEffect": {
+                                "templateKey": "CUSTOM:TALENT_TEXT_ALL_SKILL_COOLDOWN",
+                                "args": [
+                                    1
+                                ]
+                            }
+                        }
+                    ]
+                },
+                "enhancements": [
+                    {
+                        "talentCode": "tlnt_ehnc_int_2",
+                        "talentStep": 2,
+                        "effectCode": "SKL_PROB_MUL",
+                        "value": 0.2,
+                        "unit": "PERCENT_FACTOR",
+                        "localizedEffect": {
+                            "templateKey": "CUSTOM:ENHANCE_TALENT_TEXT_SKL_PROB_MUL",
+                            "args": [
+                                20.0
+                            ]
+                        }
+                    },
+                    {
+                        "talentCode": "tlnt_ehnc_int_3",
+                        "talentStep": 3,
+                        "effectCode": "HP_MUL",
+                        "value": 3,
+                        "unit": "PERCENT_FACTOR",
+                        "localizedEffect": {
+                            "templateKey": "CUSTOM:ENHANCE_TALENT_TEXT_HP_MUL",
+                            "args": [
+                                300
+                            ]
+                        }
+                    },
+                    {
+                        "talentCode": "tlnt_ehnc_int_4",
+                        "talentStep": 4,
+                        "effectCode": "SATK_MUL",
+                        "value": 4,
+                        "unit": "PERCENT_FACTOR",
+                        "localizedEffect": {
+                            "templateKey": "CUSTOM:ENHANCE_TALENT_TEXT_SATK_MUL",
+                            "args": [
+                                400
+                            ]
+                        }
+                    }
+                ]
+            },
+            "rankUpStatIncrease": {
+                "hpIncreaseAmount": 31880,
+                "attackIncreaseAmount": 2510,
+                "specialAttackDelta": 15770,
+                "generalDefenceDelta": 0,
+                "specialDefenceDelta": 320
+            },
+            "rankUpStatIncreaseMax": {
+                "hpIncreaseAmount": 127520,
+                "attackIncreaseAmount": 10040,
+                "specialAttackDelta": 63080,
+                "generalDefenceDelta": 0,
+                "specialDefenceDelta": 1280
+            },
+            "releaseDateSource": "v2_author_record"
+        },
+        {
+            "rangerCode": "u1666e-sally",
+            "nameKey": "UNIT:u1666e-sally_nm",
+            "descriptionKey": "UNIT:u1666e-sally_desc",
+            "starGrade": 8,
+            "evolutionTargets": [
+                {
+                    "rangerCode": "u1666h-sally",
+                    "kind": "HYPER"
+                }
+            ],
+            "evolution": "NORMAL",
+            "roleType": "AGI",
+            "elementType": "LIGHT",
+            "releaseDate": "2026-12-28",
+            "stats": {
+                "hp": 62700,
+                "attack": {
+                    "physical": 21700,
+                    "magical": 0
+                },
+                "defense": {
+                    "physical": 700,
+                    "magical": 0
+                },
+                "mineralCost": 1230,
+                "respawnSeconds": 18,
+                "attackRange": 350,
+                "splashRange": 0,
+                "moveSpeed": {
+                    "pointsPerSecond": 92,
+                    "rating": "NORMAL"
+                },
+                "attackSpeed": {
+                    "secondsPerAttack": 2.8333,
+                    "rating": "NORMAL"
+                },
+                "criticalChancePercent": 20.0,
+                "criticalDamagePercent": 300,
+                "dodgeChancePercent": 20.0,
+                "skillDodgeChancePercent": 20.0,
+                "skillResistancePercent": 0,
+                "hitChancePercent": 10.0,
+                "skillHitChancePercent": 10.0
+            },
+            "skillSet": [
+                {
+                    "skillCode": "sk1666_sally",
+                    "nameKey": "SKILL:sk1666_sally_nm",
+                    "descriptionKey": "SKILL:sk1666_sally_desc",
+                    "trigger": {
+                        "type": "SELF"
+                    },
+                    "activationRate": 30.0,
+                    "cooldownSeconds": 12.0,
+                    "icon": "skill_icon_sk1666_sally.png",
+                    "effects": [
+                        {
+                            "effectCode": "SKILLEFF_BUFF-CHANGE_SPLASH",
+                            "magnitude": {
+                                "kind": "points",
+                                "value": 120
+                            },
+                            "effectTrigger": null,
+                            "targetLimit": null,
+                            "duration": {
+                                "kind": "fixed",
+                                "seconds": 10.0
+                            },
+                            "rangePoints": 290.0,
+                            "availableIn": {
+                                "events": true,
+                                "guardian": true,
+                                "colossus": true
+                            }
+                        },
+                        {
+                            "effectCode": "SKILLEFF_MIRROR_PHY",
+                            "magnitude": null,
+                            "effectTrigger": null,
+                            "targetLimit": null,
+                            "duration": {
+                                "kind": "fixed",
+                                "seconds": 10.0
+                            },
+                            "rangePoints": 290.0,
+                            "availableIn": {
+                                "events": true,
+                                "guardian": false,
+                                "colossus": true
+                            }
+                        },
+                        {
+                            "effectCode": "SKILLEFF_MIRROR_MAG",
+                            "magnitude": null,
+                            "effectTrigger": null,
+                            "targetLimit": null,
+                            "duration": {
+                                "kind": "fixed",
+                                "seconds": 10.0
+                            },
+                            "rangePoints": 290.0,
+                            "availableIn": {
+                                "events": true,
+                                "guardian": false,
+                                "colossus": true
+                            }
+                        }
+                    ]
+                }
+            ],
+            "abilityCodes": [
+                "ab217_airatk"
+            ],
+            "tags": {
+                "nft": false,
+                "advent": false
+            },
+            "awakeningAbilities": [],
+            "talents": {
+                "major": {
+                    "talentCode": "tlnt_mjr_1666",
+                    "talentStep": 1,
+                    "abilityCode": "ab_tlt_1666",
+                    "descriptionKey": "ABILITY:ab_tlt_1666_desc",
+                    "activationChancePercent": 70.0,
+                    "activationConditionCode": "TLT_SKILLATTACK_HP_OVER",
+                    "additionalConditions": [],
+                    "activationConditionKey": {
+                        "templateKey": "CUSTOM:TALENT_TEXT_TLT_SKILLATTACK_HP_OVER",
+                        "args": [
+                            50.0
+                        ]
+                    },
+                    "effects": [
+                        {
+                            "abilityCode": "ab_tlt_1666_a",
+                            "descriptionKey": null,
+                            "effectCode": "DMG_SKILL",
+                            "effectType": "BUFF",
+                            "factor": 3,
+                            "durationSeconds": 0.1,
+                            "activationChancePercent": 100,
+                            "localizedEffect": {
+                                "templateKey": "CUSTOM:TALENT_TEXT_DMG_SKILL",
+                                "args": [
+                                    300
+                                ]
+                            }
+                        }
+                    ]
+                },
+                "enhancements": [
+                    {
+                        "talentCode": "tlnt_ehnc_agi_2",
+                        "talentStep": 2,
+                        "effectCode": "SKLAVD_PROB_MUL",
+                        "value": 0.2,
+                        "unit": "PERCENT_FACTOR",
+                        "localizedEffect": {
+                            "templateKey": "CUSTOM:ENHANCE_TALENT_TEXT_SKLAVD_PROB_MUL",
+                            "args": [
+                                20.0
+                            ]
+                        }
+                    },
+                    {
+                        "talentCode": "tlnt_ehnc_agi_3",
+                        "talentStep": 3,
+                        "effectCode": "HP_MUL",
+                        "value": 3,
+                        "unit": "PERCENT_FACTOR",
+                        "localizedEffect": {
+                            "templateKey": "CUSTOM:ENHANCE_TALENT_TEXT_HP_MUL",
+                            "args": [
+                                300
+                            ]
+                        }
+                    },
+                    {
+                        "talentCode": "tlnt_ehnc_agi_4",
+                        "talentStep": 4,
+                        "effectCode": "GATK_MUL",
+                        "value": 4,
+                        "unit": "PERCENT_FACTOR",
+                        "localizedEffect": {
+                            "templateKey": "CUSTOM:ENHANCE_TALENT_TEXT_GATK_MUL",
+                            "args": [
+                                400
+                            ]
+                        }
+                    }
+                ]
+            },
+            "rankUpStatIncrease": {
+                "hpIncreaseAmount": 7840,
+                "attackIncreaseAmount": 2720,
+                "specialAttackDelta": 0,
+                "generalDefenceDelta": 90,
+                "specialDefenceDelta": 0
+            },
+            "rankUpStatIncreaseMax": {
+                "hpIncreaseAmount": 10200,
+                "attackIncreaseAmount": 3540,
+                "specialAttackDelta": 0,
+                "generalDefenceDelta": 120,
+                "specialDefenceDelta": 0
+            },
+            "releaseDateSource": "v2_author_record"
+        },
+        {
+            "rangerCode": "u1666h-sally",
+            "nameKey": "UNIT:u1666h-sally_nm",
+            "descriptionKey": "UNIT:u1666h-sally_desc",
+            "starGrade": 8,
+            "evolutionTargets": [
+                {
+                    "rangerCode": "u1667e-sally",
+                    "kind": "NORMAL"
+                }
+            ],
+            "evolution": "HYPER",
+            "roleType": "AGI",
+            "elementType": "LIGHT",
+            "releaseDate": "2026-12-28",
+            "stats": {
+                "hp": 149800,
+                "attack": {
+                    "physical": 45600,
+                    "magical": 0
+                },
+                "defense": {
+                    "physical": 1400,
+                    "magical": 0
+                },
+                "mineralCost": 1360,
+                "respawnSeconds": 13,
+                "attackRange": 350,
+                "splashRange": 0,
+                "moveSpeed": {
+                    "pointsPerSecond": 92,
+                    "rating": "NORMAL"
+                },
+                "attackSpeed": {
+                    "secondsPerAttack": 2.8333,
+                    "rating": "NORMAL"
+                },
+                "criticalChancePercent": 30.0,
+                "criticalDamagePercent": 300,
+                "dodgeChancePercent": 30.0,
+                "skillDodgeChancePercent": 30.0,
+                "skillResistancePercent": 0,
+                "hitChancePercent": 20.0,
+                "skillHitChancePercent": 20.0
+            },
+            "skillSet": [
+                {
+                    "skillCode": "sk1666_sally",
+                    "nameKey": "SKILL:sk1666_sally_nm",
+                    "descriptionKey": "SKILL:sk1666_sally_desc",
+                    "trigger": {
+                        "type": "SELF"
+                    },
+                    "activationRate": 30.0,
+                    "cooldownSeconds": 12.0,
+                    "icon": "skill_icon_sk1666_sally.png",
+                    "effects": [
+                        {
+                            "effectCode": "SKILLEFF_BUFF-CHANGE_SPLASH",
+                            "magnitude": {
+                                "kind": "points",
+                                "value": 120
+                            },
+                            "effectTrigger": null,
+                            "targetLimit": null,
+                            "duration": {
+                                "kind": "fixed",
+                                "seconds": 10.0
+                            },
+                            "rangePoints": 290.0,
+                            "availableIn": {
+                                "events": true,
+                                "guardian": true,
+                                "colossus": true
+                            }
+                        },
+                        {
+                            "effectCode": "SKILLEFF_MIRROR_PHY",
+                            "magnitude": null,
+                            "effectTrigger": null,
+                            "targetLimit": null,
+                            "duration": {
+                                "kind": "fixed",
+                                "seconds": 10.0
+                            },
+                            "rangePoints": 290.0,
+                            "availableIn": {
+                                "events": true,
+                                "guardian": false,
+                                "colossus": true
+                            }
+                        },
+                        {
+                            "effectCode": "SKILLEFF_MIRROR_MAG",
+                            "magnitude": null,
+                            "effectTrigger": null,
+                            "targetLimit": null,
+                            "duration": {
+                                "kind": "fixed",
+                                "seconds": 10.0
+                            },
+                            "rangePoints": 290.0,
+                            "availableIn": {
+                                "events": true,
+                                "guardian": false,
+                                "colossus": true
+                            }
+                        }
+                    ]
+                },
+                {
+                    "skillCode": "hsk1666_sally",
+                    "nameKey": "SKILL:hsk1666_sally_nm",
+                    "descriptionKey": "SKILL:hsk1666_sally_desc",
+                    "trigger": {
+                        "type": "SEARCH"
+                    },
+                    "activationRate": 30.0,
+                    "cooldownSeconds": 6.0,
+                    "icon": "skill_icon_hsk1666_sally.png",
+                    "effects": [
+                        {
+                            "effectCode": "SKILLEFF_CLEANING_UNBEAT",
+                            "magnitude": null,
+                            "effectTrigger": null,
+                            "targetLimit": null,
+                            "duration": {
+                                "kind": "fixed",
+                                "seconds": 3.0
+                            },
+                            "rangePoints": 260.0,
+                            "availableIn": {
+                                "events": false,
+                                "guardian": false,
+                                "colossus": true
+                            }
+                        },
+                        {
+                            "effectCode": "SKILLEFF_MOVE_ENEMY2",
+                            "magnitude": {
+                                "kind": "points",
+                                "value": 480
+                            },
+                            "effectTrigger": null,
+                            "targetLimit": null,
+                            "duration": null,
+                            "rangePoints": 260.0,
+                            "availableIn": {
+                                "events": false,
+                                "guardian": false,
+                                "colossus": false
+                            }
+                        },
+                        {
+                            "effectCode": "SKILLEFF_DMG",
+                            "magnitude": {
+                                "kind": "statPercent",
+                                "stat": "ATK",
+                                "operator": "MULTIPLY",
+                                "percent": 2200.0
+                            },
+                            "effectTrigger": null,
+                            "targetLimit": null,
+                            "duration": null,
+                            "rangePoints": 260.0,
+                            "availableIn": {
+                                "events": true,
+                                "guardian": true,
+                                "colossus": true
+                            }
+                        }
+                    ]
+                }
+            ],
+            "abilityCodes": [
+                "ab217_airatk",
+                "ab234_minthief"
+            ],
+            "tags": {
+                "nft": false,
+                "advent": false
+            },
+            "awakeningAbilities": [],
+            "talents": {
+                "major": {
+                    "talentCode": "tlnt_mjr_1666",
+                    "talentStep": 1,
+                    "abilityCode": "ab_tlt_1666",
+                    "descriptionKey": "ABILITY:ab_tlt_1666_desc",
+                    "activationChancePercent": 70.0,
+                    "activationConditionCode": "TLT_SKILLATTACK_HP_OVER",
+                    "additionalConditions": [],
+                    "activationConditionKey": {
+                        "templateKey": "CUSTOM:TALENT_TEXT_TLT_SKILLATTACK_HP_OVER",
+                        "args": [
+                            50.0
+                        ]
+                    },
+                    "effects": [
+                        {
+                            "abilityCode": "ab_tlt_1666_a",
+                            "descriptionKey": null,
+                            "effectCode": "DMG_SKILL",
+                            "effectType": "BUFF",
+                            "factor": 3,
+                            "durationSeconds": 0.1,
+                            "activationChancePercent": 100,
+                            "localizedEffect": {
+                                "templateKey": "CUSTOM:TALENT_TEXT_DMG_SKILL",
+                                "args": [
+                                    300
+                                ]
+                            }
+                        }
+                    ]
+                },
+                "enhancements": [
+                    {
+                        "talentCode": "tlnt_ehnc_agi_2",
+                        "talentStep": 2,
+                        "effectCode": "SKLAVD_PROB_MUL",
+                        "value": 0.2,
+                        "unit": "PERCENT_FACTOR",
+                        "localizedEffect": {
+                            "templateKey": "CUSTOM:ENHANCE_TALENT_TEXT_SKLAVD_PROB_MUL",
+                            "args": [
+                                20.0
+                            ]
+                        }
+                    },
+                    {
+                        "talentCode": "tlnt_ehnc_agi_3",
+                        "talentStep": 3,
+                        "effectCode": "HP_MUL",
+                        "value": 3,
+                        "unit": "PERCENT_FACTOR",
+                        "localizedEffect": {
+                            "templateKey": "CUSTOM:ENHANCE_TALENT_TEXT_HP_MUL",
+                            "args": [
+                                300
+                            ]
+                        }
+                    },
+                    {
+                        "talentCode": "tlnt_ehnc_agi_4",
+                        "talentStep": 4,
+                        "effectCode": "GATK_MUL",
+                        "value": 4,
+                        "unit": "PERCENT_FACTOR",
+                        "localizedEffect": {
+                            "templateKey": "CUSTOM:ENHANCE_TALENT_TEXT_GATK_MUL",
+                            "args": [
+                                400
+                            ]
+                        }
+                    }
+                ]
+            },
+            "rankUpStatIncrease": {
+                "hpIncreaseAmount": 18730,
+                "attackIncreaseAmount": 5700,
+                "specialAttackDelta": 0,
+                "generalDefenceDelta": 180,
+                "specialDefenceDelta": 0
+            },
+            "rankUpStatIncreaseMax": {
+                "hpIncreaseAmount": 24350,
+                "attackIncreaseAmount": 7410,
+                "specialAttackDelta": 0,
+                "generalDefenceDelta": 240,
+                "specialDefenceDelta": 0
+            },
+            "releaseDateSource": "v2_author_record"
+        },
+        {
+            "rangerCode": "u1667e-sally",
+            "nameKey": "UNIT:u1667e-sally_nm",
+            "descriptionKey": "UNIT:u1667e-sally_desc",
+            "starGrade": 9,
+            "evolutionTargets": [],
+            "evolution": "NORMAL",
+            "roleType": "AGI",
+            "elementType": "LIGHT",
+            "releaseDate": "2026-12-28",
+            "stats": {
+                "hp": 266900,
+                "attack": {
+                    "physical": 81560,
+                    "magical": 0
+                },
+                "defense": {
+                    "physical": 2800,
+                    "magical": 0
+                },
+                "mineralCost": 1600,
+                "respawnSeconds": 8,
+                "attackRange": 350,
+                "splashRange": 0,
+                "moveSpeed": {
+                    "pointsPerSecond": 92,
+                    "rating": "NORMAL"
+                },
+                "attackSpeed": {
+                    "secondsPerAttack": 2.8333,
+                    "rating": "NORMAL"
+                },
+                "criticalChancePercent": 30.0,
+                "criticalDamagePercent": 300,
+                "dodgeChancePercent": 30.0,
+                "skillDodgeChancePercent": 30.0,
+                "skillResistancePercent": 0,
+                "hitChancePercent": 30.0,
+                "skillHitChancePercent": 30.0
+            },
+            "skillSet": [
+                {
+                    "skillCode": "sk1666_sally",
+                    "nameKey": "SKILL:sk1666_sally_nm",
+                    "descriptionKey": "SKILL:sk1666_sally_desc",
+                    "trigger": {
+                        "type": "SELF"
+                    },
+                    "activationRate": 30.0,
+                    "cooldownSeconds": 12.0,
+                    "icon": "skill_icon_sk1666_sally.png",
+                    "effects": [
+                        {
+                            "effectCode": "SKILLEFF_BUFF-CHANGE_SPLASH",
+                            "magnitude": {
+                                "kind": "points",
+                                "value": 120
+                            },
+                            "effectTrigger": null,
+                            "targetLimit": null,
+                            "duration": {
+                                "kind": "fixed",
+                                "seconds": 10.0
+                            },
+                            "rangePoints": 290.0,
+                            "availableIn": {
+                                "events": true,
+                                "guardian": true,
+                                "colossus": true
+                            }
+                        },
+                        {
+                            "effectCode": "SKILLEFF_MIRROR_PHY",
+                            "magnitude": null,
+                            "effectTrigger": null,
+                            "targetLimit": null,
+                            "duration": {
+                                "kind": "fixed",
+                                "seconds": 10.0
+                            },
+                            "rangePoints": 290.0,
+                            "availableIn": {
+                                "events": true,
+                                "guardian": false,
+                                "colossus": true
+                            }
+                        },
+                        {
+                            "effectCode": "SKILLEFF_MIRROR_MAG",
+                            "magnitude": null,
+                            "effectTrigger": null,
+                            "targetLimit": null,
+                            "duration": {
+                                "kind": "fixed",
+                                "seconds": 10.0
+                            },
+                            "rangePoints": 290.0,
+                            "availableIn": {
+                                "events": true,
+                                "guardian": false,
+                                "colossus": true
+                            }
+                        }
+                    ]
+                },
+                {
+                    "skillCode": "hsk1666_sally",
+                    "nameKey": "SKILL:hsk1666_sally_nm",
+                    "descriptionKey": "SKILL:hsk1666_sally_desc",
+                    "trigger": {
+                        "type": "SEARCH"
+                    },
+                    "activationRate": 30.0,
+                    "cooldownSeconds": 6.0,
+                    "icon": "skill_icon_hsk1666_sally.png",
+                    "effects": [
+                        {
+                            "effectCode": "SKILLEFF_CLEANING_UNBEAT",
+                            "magnitude": null,
+                            "effectTrigger": null,
+                            "targetLimit": null,
+                            "duration": {
+                                "kind": "fixed",
+                                "seconds": 3.0
+                            },
+                            "rangePoints": 260.0,
+                            "availableIn": {
+                                "events": false,
+                                "guardian": false,
+                                "colossus": true
+                            }
+                        },
+                        {
+                            "effectCode": "SKILLEFF_MOVE_ENEMY2",
+                            "magnitude": {
+                                "kind": "points",
+                                "value": 480
+                            },
+                            "effectTrigger": null,
+                            "targetLimit": null,
+                            "duration": null,
+                            "rangePoints": 260.0,
+                            "availableIn": {
+                                "events": false,
+                                "guardian": false,
+                                "colossus": false
+                            }
+                        },
+                        {
+                            "effectCode": "SKILLEFF_DMG",
+                            "magnitude": {
+                                "kind": "statPercent",
+                                "stat": "ATK",
+                                "operator": "MULTIPLY",
+                                "percent": 2200.0
+                            },
+                            "effectTrigger": null,
+                            "targetLimit": null,
+                            "duration": null,
+                            "rangePoints": 260.0,
+                            "availableIn": {
+                                "events": true,
+                                "guardian": true,
+                                "colossus": true
+                            }
+                        }
+                    ]
+                }
+            ],
+            "abilityCodes": [
+                "ab217_airatk",
+                "ab234_minthief"
+            ],
+            "tags": {
+                "nft": false,
+                "advent": false
+            },
+            "awakeningAbilities": [
+                {
+                    "abilityCode": "aab233_antifreeze",
+                    "icon": "ab233_antifreeze_icon.png",
+                    "chancePercent": 10
+                },
+                {
+                    "abilityCode": "aab221_aTempt",
+                    "icon": "ab221_atempt_icon.png",
+                    "chancePercent": 10
+                },
+                {
+                    "abilityCode": "aab601_clone",
+                    "icon": "ab213_2generate_icon.png",
+                    "chancePercent": 10
+                },
+                {
+                    "abilityCode": "aab213_lastatk",
+                    "icon": "ab213_lastatk_icon.png",
+                    "chancePercent": 10
+                }
+            ],
+            "talents": {
+                "major": {
+                    "talentCode": "tlnt_mjr_1666",
+                    "talentStep": 1,
+                    "abilityCode": "ab_tlt_1666",
+                    "descriptionKey": "ABILITY:ab_tlt_1666_desc",
+                    "activationChancePercent": 70.0,
+                    "activationConditionCode": "TLT_SKILLATTACK_HP_OVER",
+                    "additionalConditions": [],
+                    "activationConditionKey": {
+                        "templateKey": "CUSTOM:TALENT_TEXT_TLT_SKILLATTACK_HP_OVER",
+                        "args": [
+                            50.0
+                        ]
+                    },
+                    "effects": [
+                        {
+                            "abilityCode": "ab_tlt_1666_a",
+                            "descriptionKey": null,
+                            "effectCode": "DMG_SKILL",
+                            "effectType": "BUFF",
+                            "factor": 3,
+                            "durationSeconds": 0.1,
+                            "activationChancePercent": 100,
+                            "localizedEffect": {
+                                "templateKey": "CUSTOM:TALENT_TEXT_DMG_SKILL",
+                                "args": [
+                                    300
+                                ]
+                            }
+                        }
+                    ]
+                },
+                "enhancements": [
+                    {
+                        "talentCode": "tlnt_ehnc_agi_2",
+                        "talentStep": 2,
+                        "effectCode": "SKLAVD_PROB_MUL",
+                        "value": 0.2,
+                        "unit": "PERCENT_FACTOR",
+                        "localizedEffect": {
+                            "templateKey": "CUSTOM:ENHANCE_TALENT_TEXT_SKLAVD_PROB_MUL",
+                            "args": [
+                                20.0
+                            ]
+                        }
+                    },
+                    {
+                        "talentCode": "tlnt_ehnc_agi_3",
+                        "talentStep": 3,
+                        "effectCode": "HP_MUL",
+                        "value": 3,
+                        "unit": "PERCENT_FACTOR",
+                        "localizedEffect": {
+                            "templateKey": "CUSTOM:ENHANCE_TALENT_TEXT_HP_MUL",
+                            "args": [
+                                300
+                            ]
+                        }
+                    },
+                    {
+                        "talentCode": "tlnt_ehnc_agi_4",
+                        "talentStep": 4,
+                        "effectCode": "GATK_MUL",
+                        "value": 4,
+                        "unit": "PERCENT_FACTOR",
+                        "localizedEffect": {
+                            "templateKey": "CUSTOM:ENHANCE_TALENT_TEXT_GATK_MUL",
+                            "args": [
+                                400
+                            ]
+                        }
+                    }
+                ]
+            },
+            "rankUpStatIncrease": {
+                "hpIncreaseAmount": 33370,
+                "attackIncreaseAmount": 10200,
+                "specialAttackDelta": 0,
+                "generalDefenceDelta": 350,
+                "specialDefenceDelta": 0
+            },
+            "rankUpStatIncreaseMax": {
+                "hpIncreaseAmount": 133480,
+                "attackIncreaseAmount": 40800,
+                "specialAttackDelta": 0,
+                "generalDefenceDelta": 1400,
+                "specialDefenceDelta": 0
+            },
+            "releaseDateSource": "v2_author_record"
+        },
+        {
             "rangerCode": "u166e-jessica",
             "nameKey": "UNIT:u166e-jessica_nm",
             "descriptionKey": "UNIT:u166e-jessica_desc",
