@@ -14,6 +14,7 @@ on:
       - 'tests/ranger-multiselect.cjs'
       - 'tests/ranger-filter-select.cjs'
       - 'tests/ranger-skill-targets.cjs'
+      - 'tests/charm-target-count.cjs'
       - 'assets/js/filter-select.js'
       - 'tests/ranger-level-slider.cjs'
       - 'assets/css/ranger-level-slider.css'
@@ -52,6 +53,7 @@ jobs:
       - run: node tests/ranger-multiselect.cjs
       - run: node tests/ranger-filter-select.cjs
       - run: node tests/ranger-skill-targets.cjs
+      - run: node tests/charm-target-count.cjs
       - run: node tests/detail-page-mobile.cjs
       - run: node tests/page-mobile.cjs
       - run: node tests/select-menu.cjs
