@@ -141,9 +141,9 @@
     const html = [block(ui('gear.normalOptions'),level('basic')+rolls,basic.map(e => line(game(e.optionKey),signed(e.value,e.unit),true)).join(''))];
     if (advanced) html.push(block(ui('gear.highLevelOptions'),
       select('option',ui('table.effect'),model.advancedOptions(gear).map(o => [o.optionKey,game(o.optionKey)]),state.option,slot)+level('advanced')+grade('advanced','effectLevel'),
-      line(game(advanced.optionKey),signed(advanced.value,advanced.unit),advanced.active,advanced.active ? `${ui('gear.condition')}${conditionText(advanced.condition)}` : `${ui('gear.condition')}${conditionText(advanced.condition)}｜${offNote('reasonCondition')}`)));
+      line(game(advanced.optionKey),signed(advanced.value,advanced.unit),advanced.active && !advanced.duplicate,`${ui('gear.condition')}${conditionText(advanced.condition)}${!advanced.active ? `｜${offNote('reasonCondition')}` : advanced.duplicate ? `｜${t('duplicate')}` : ''}`)));
     if (skill.length) html.push(block('Skill+',level('skill')+grade('skill','effectLevel'),
-      skill.map(e => line(`${game('CUSTOM:'+e.effectCode)}（${ui(e.dimension === 'DURATION' ? 'table.effectiveDuration' : 'table.coefficient')}）`,signed(e.value,e.unit),e.active,e.active ? '' : offNote('reasonSkill'))).join('')));
+      skill.map(e => line(`${game('CUSTOM:'+e.effectCode)}（${ui(e.dimension === 'DURATION' ? 'table.effectiveDuration' : 'table.coefficient')}）`,signed(e.value,e.unit),e.active && !e.duplicate,!e.active ? offNote('reasonSkill') : e.duplicate ? t('duplicate') : '')).join('')));
     if (spec) html.push(block('Spec+',level('spec')+grade('specBasic','specBasicLevel')+(spec.rolls ? grade('specSpecial','specSpecialLevel') : ''),
       spec.basic.map(e => line(game(e.optionKey),signed(e.value,e.unit),true)).join('')+specialText(spec).map(text => `<li class="ts-effect ts-effect-text">${escape(text)}</li>`).join('')));
     return `<section class="ts-gear"><header class="ts-gear-head">${gearThumb(unit,slot,effects)}<h4><button type="button" class="ts-fold" data-action="fold-gear" data-gear-slot="${slot}" aria-expanded="${opened.has(slot)}" aria-controls="tsGear-${slot}"><span><small>${escape(label)}</small><strong>${escape(game(gear.nameKey))}</strong></span></button></h4>

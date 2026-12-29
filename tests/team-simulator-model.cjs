@@ -104,6 +104,44 @@ near(team.radar.find(m=>m.id==='resistance').average,Math.min(100,shown.base+sho
 team=model.analyzeTeam([worn,{...unit,talent:0}],[tree,tree],abilities);
 assert.deepEqual(team.overview.distribution.talent.map(t=>[t.key,t.count]),[['0',1],['4',1]]);
 
+{ // Repeated advanced effects and Skill+ effects of one Ranger do not add up: only the highest one counts.
+ const has=(options,code)=>options?.some(o=>o.optionKey===key(code)),slots=['WEAPON','ARMOR','ACC'];
+ const find=(r,test)=>slots.map(slot=>catalogs.equipment.find(g=>g.equipType===slot&&test(g,r))).filter(Boolean).slice(0,2);
+ // Two items that this Ranger can use, with the same advanced effect and without it among their other effects.
+ const wear=(r,code)=>find(r,g=>analysis.conditionMatches(g.highLevelOptions?.targetCondition,r)&&has(model.advancedOptions(g),code)&&!has(g.normalOptions,code)&&!has(g.specPlus?.basicOptions,code))
+  .map(g=>{const own=model.newGear(g.equipCode);own.option=key(code);return own;});
+ const put=(r,items)=>({...model.newUnit(r),talent:0,gear:Object.fromEntries(items.map(g=>[model.gear(g.code).equipType,g]))});
+ const calc=(r,items)=>model.calculate(put(r,items),r),part=(r,id)=>stat(r,id).bonus/stat(r,id).base*100;
+ for(const [code,read] of [['SKL_PROB_MUL',r=>r.skills[0].rate.bonus],['HP_MUL',r=>part(r,'hp')],['PRD_SPE_MUL',r=>part(r,'respawn')],['SKLRE_PROB_MUL',r=>stat(r,'skillResistance').bonus],['EATK_MUL',r=>r.others.find(o=>o.optionKey===key('EATK_MUL')).bonus]]){
+  const items=wear(strong,code),[low,high]=items;assert.equal(items.length,2,code);
+  near(read(calc(strong,items)),read(calc(strong,[high])),code+' equal values');
+  low.grades.advanced=5;
+  assert.ok(Math.abs(read(calc(strong,[high])))>Math.abs(read(calc(strong,[low]))),code);
+  let r=calc(strong,items);near(read(r),read(calc(strong,[high])),code);
+  assert.deepEqual(items.map(g=>r.gear[model.gear(g.code).equipType].advanced.duplicate),[true,false]);
+  // Different advanced effects are no duplicates.
+  low.option=model.advancedOptions(model.gear(low.code)).find(o=>o.optionKey!==high.option).optionKey;r=calc(strong,items);
+  assert.ok(items.every(g=>!r.gear[model.gear(g.code).equipType].advanced.duplicate));
+ }
+ // The team analysis below the team uses the same values.
+ let items=wear(strong,'HP_MUL'),r=calc(strong,items),t=model.analyzeTeam([put(strong,items)],[strong],abilities);
+ near(t.overview.roles[strong.roleType].stats.hp,stat(r,'hp').base+stat(r,'hp').bonus);
+ items=wear(strong,'SKLRE_PROB_MUL');r=stat(calc(strong,items),'skillResistance');t=model.analyzeTeam([put(strong,items)],[strong],abilities);
+ near(t.radar.find(m=>m.id==='resistance').average,Math.min(100,r.base+r.bonus));
+ // A basic effect of the same kind still adds to the advanced one.
+ const mixed=catalogs.equipment.find(g=>has(g.normalOptions,'HP_MUL')&&!g.specPlus&&has(model.advancedOptions(g),'HP_MUL')&&analysis.conditionMatches(g.highLevelOptions?.targetCondition,strong));
+ const one=model.newGear(mixed.equipCode);one.option=key('HP_MUL');r=calc(strong,[one]);const own=r.gear[mixed.equipType];
+ near(part(r,'hp'),own.basic.find(o=>o.optionKey===key('HP_MUL')).value+own.advanced.value);
+ // Skill+: two items for the same effect of a skill, also when one item lists it twice.
+ const code='SKILLEFF_BUFF-SKILL_RESIST',plus=x=>x.skills.flatMap(s=>s.effects).find(e=>e.effect.effectCode===code).magnitude;
+ const pair=find(fire,g=>g.skillPlus?.some(e=>e.effectCode===code)).map(g=>model.newGear(g.equipCode));assert.equal(pair.length,2);pair[0].grades.skill=3;
+ r=calc(fire,pair);near(plus(r),Math.max(...pair.map(g=>plus(calc(fire,[g])))));
+ assert.equal(slots.flatMap(s=>r.gear[s]?.skill||[]).filter(e=>e.effectCode===code&&!e.duplicate).length,1);
+ const twice=catalogs.equipment.find(g=>g.skillPlus?.length===2&&g.skillPlus.every(e=>e.effectCode==='SKILLEFF_STUN'&&e.dimension==='DURATION'));
+ const stunner=catalogs.rangers.find(r=>r.skillSet?.some(s=>s.effects.some(e=>e.effectCode==='SKILLEFF_STUN')));
+ r=calc(stunner,[model.newGear(twice.equipCode)]);
+ near(r.skills.flatMap(s=>s.effects).find(e=>e.effect.effectCode==='SKILLEFF_STUN').duration,r.gear[twice.equipType].skill[0].value);
+}
 const unitRow={unitCode:'x'};
 assert.deepEqual(Model.importableTeams({guildwar:[unitRow],pvpteam:[],team1:[unitRow],team2:{A:[unitRow],B:[unitRow]}}).map(t=>[t.key,t.units.length]),[['team1',1],['team2',2]]);
 // Only nine-star Rangers awaken, and the first ability applies without a known choice.

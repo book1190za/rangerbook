@@ -178,18 +178,32 @@
       });
     }
 
+    /* Active advanced effects of one Ranger do not add up when they repeat, and neither do Skill+ effects:
+       only the highest one of each kind counts. The others are marked as duplicates. */
+    function keepHighest(effects,keyOf) {
+      const best = new Map(), active = effects.filter(e => e?.active);
+      for (const e of active) {
+        const key = keyOf(e), top = best.get(key);
+        // Reductions such as respawn time are negative.
+        if (!top || Math.abs(e.value) > Math.abs(top.value)) best.set(key,e);
+      }
+      for (const e of active) e.duplicate = best.get(keyOf(e)) !== e;
+      return [...best.values()];
+    }
+
     function calculate(unit,ranger) {
       const sums = Object.create(null), add = (code,value) => {sums[code] = (sums[code] || 0)+value;};
       const units = Object.create(null);
-      const gear = {}, skillPlus = [];
+      const gear = {};
+      const addOption = e => {const code = effectCode(e.optionKey);add(code,e.value);units[code] = e.unit;};
       for (const slot of SLOTS) if (unit.gear[slot]) {
         const effects = gear[slot] = gearEffects(unit.gear[slot],ranger);
-        for (const e of [...effects.basic,effects.advanced,...(effects.spec?.basic || [])]) if (e?.active) {
-          const code = effectCode(e.optionKey);add(code,e.value);units[code] = e.unit;
-        }
-        skillPlus.push(...effects.skill.filter(e => e.active));
+        [...effects.basic,...(effects.spec?.basic || [])].forEach(addOption);
         for (const e of effects.spec?.special || []) if (e.permanent && PERMANENT[e.effectCode]) add(PERMANENT[e.effectCode],e.value);
       }
+      const worn = Object.values(gear);
+      keepHighest(worn.map(e => e.advanced),e => e.optionKey).forEach(addOption);
+      const skillPlus = keepHighest(worn.flatMap(e => e.skill),e => `${e.effectCode}|${e.dimension}`);
       const talents = ranger.talents;
       const enhancements = (talents?.enhancements || []).map(e => ({...e,active:unit.talent >= e.talentStep}));
       for (const e of enhancements) if (e.active) {
@@ -215,7 +229,7 @@
         rate:{base:skill.activationRate,bonus:round(sums[SKILL_RATE] || 0)},
         cooldown:{base:skill.cooldownSeconds,seconds:round(cooldownSeconds),percent:round(sums[SKILL_COOLDOWN] || 0)},
         effects:skill.effects.map(effect => {
-          const plus = dimension => round(skillPlus.filter(e => e.effectCode === effect.effectCode && e.dimension === dimension).reduce((n,e) => n+e.value,0));
+          const plus = dimension => skillPlus.find(e => e.effectCode === effect.effectCode && e.dimension === dimension)?.value || 0;
           return {effect,magnitude:plus('MAGNITUDE')*(effect.magnitude?.direction === 'DECREASE' ? -1 : 1),duration:plus('DURATION')};
         })}));
       return {stats,others,skills,gear,majors,enhancements};
@@ -245,7 +259,7 @@
         equipMap:Object.fromEntries(SLOTS.filter(slot => results[i].gear[slot]).map(slot => {
           const {gear,basic,advanced} = results[i].gear[slot];
           return [slot,{itemCode:gear.equipCode,normalOptions:basic.map(({optionKey,value,unit}) => ({optionKey,value,unit})),
-            ...(advanced ? {attr4No:1,attr4OptionKey:advanced.optionKey,attr4Condition:advanced.condition,attr4Value:advanced.value,attr4Unit:advanced.unit} : {})}];
+            ...(advanced ? {attr4No:1,attr4OptionKey:advanced.optionKey,attr4Condition:advanced.condition,attr4Value:advanced.duplicate ? 0 : advanced.value,attr4Unit:advanced.unit} : {})}];
         }))}));
       const team = {rangers:members,equipment:catalogs.equipment,effects:[],abilities};
       const result = analysis.create(team).analyze(sources), summary = overview.create(team).summarize(sources);

@@ -104,6 +104,21 @@ const fits=page=>page.evaluate(()=>document.documentElement.scrollWidth<=innerWi
       const option='EQUIP:GEAR_FILTER_SKL_PROB_MUL_nm';
       await page.locator('[data-field=option][data-gear-slot=WEAPON]').selectOption(option);assert.equal(await rate.textContent(),'30%(+40%)');
       await page.locator('[data-field="grade:advanced"]').selectOption('1');assert.equal(await rate.textContent(),'30%(+31%)');
+      // A repeated advanced effect does not add up. The lower one is dimmed and says why.
+      await page.locator('[data-action=pick-gear][data-gear-slot=ACC]').click();await page.locator('.ts-picker .ts-search').waitFor();
+      await page.locator('.ts-picker [data-filter=star]').selectOption('9');await page.locator('.ts-picker [data-code=eq_2612_acc_19]').click();
+      await page.locator('[data-action=fold-gear][data-gear-slot=ACC]').click();
+      await page.locator('[data-field=option][data-gear-slot=ACC]').selectOption(option);assert.equal(await rate.textContent(),'30%(+40%)');
+      const lower=page.locator('#tsGear-WEAPON .ts-effect.ts-off',{hasText:{'zh-Hant':'效果重複，只取最高值',en:'Duplicate effect: only the highest value counts',th:'เอฟเฟกต์ซ้ำ ใช้เฉพาะค่าสูงสุด',jp:'効果が重複しているため、最も高い値のみ適用'}[locale]});
+      assert.equal(await lower.count(),1);assert.match(await lower.innerText(),/\+31%/);
+      if(shots)for(const width of [1280,390]) {
+        await page.setViewportSize({width,height:900});if(width<900)await page.locator('#tsViews [data-view=settings]').click();
+        await lower.evaluate(e=>e.scrollIntoView({block:'center'}));await page.screenshot({path:path.join(shots,`duplicate-${locale}-${width}.png`)});
+        if(width<900)await page.locator('#tsViews [data-view=data]').click();
+      }
+      await page.setViewportSize({width:1280,height:1000});
+      await page.locator('[data-action=fold-gear][data-gear-slot=ACC]').click();await page.locator('[data-action=remove-gear][data-gear-slot=ACC]').click();
+      assert.equal(await rate.textContent(),'30%(+31%)');assert.equal(await lower.count(),0);
       await page.locator('[data-field="level:advanced"][data-gear-slot=WEAPON]').selectOption('0');assert.equal(await rate.textContent(),'30%(+11%)');
       assert.equal(await page.locator('[data-field="level:spec"][data-gear-slot=WEAPON]').inputValue(),'0');
       await page.locator('[data-field="level:spec"][data-gear-slot=WEAPON]').selectOption('2');assert.equal(await page.locator('[data-field="level:advanced"][data-gear-slot=WEAPON]').inputValue(),'5');

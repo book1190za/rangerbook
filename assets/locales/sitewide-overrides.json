@@ -4543,6 +4543,13 @@
     "jp": "レンジャーのスキルにこの効果がありません"
   },
   {
+    "key": "UI:simulator.duplicate",
+    "zh_TW": "效果重複，只取最高值",
+    "en": "Duplicate effect: only the highest value counts",
+    "th": "เอฟเฟกต์ซ้ำ ใช้เฉพาะค่าสูงสุด",
+    "jp": "効果が重複しているため、最も高い値のみ適用"
+  },
+  {
     "key": "UI:simulator.reasonTalent",
     "zh_TW": "才能階段不足",
     "en": "talent stage too low",
