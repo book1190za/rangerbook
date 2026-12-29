@@ -259,7 +259,7 @@
         equipMap:Object.fromEntries(SLOTS.filter(slot => results[i].gear[slot]).map(slot => {
           const {gear,basic,advanced} = results[i].gear[slot];
           return [slot,{itemCode:gear.equipCode,normalOptions:basic.map(({optionKey,value,unit}) => ({optionKey,value,unit})),
-            ...(advanced ? {attr4No:1,attr4OptionKey:advanced.optionKey,attr4Condition:advanced.condition,attr4Value:advanced.duplicate ? 0 : advanced.value,attr4Unit:advanced.unit} : {})}];
+            ...(advanced ? {attr4No:1,attr4OptionKey:advanced.optionKey,attr4Condition:advanced.condition,attr4Value:advanced.value,attr4Unit:advanced.unit} : {})}];
         }))}));
       const team = {rangers:members,equipment:catalogs.equipment,effects:[],abilities};
       const result = analysis.create(team).analyze(sources), summary = overview.create(team).summarize(sources);

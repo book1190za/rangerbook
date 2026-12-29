@@ -97,6 +97,8 @@
         if (!eligibleFor(unit,ranger,metric.id)) return undefined;
         let total = metric.stat ? Number(ranger.stats?.[metric.stat] ?? 0) : 0;
         let complete = Number.isFinite(total);
+        // The same advanced effect on several items of one Ranger does not add up: only the highest one counts.
+        let highest = 0;
         for (const slot of slots) {
           const {actual,definition} = slotInfo(unit,slot);
           if (actual && !definition) complete = false;
@@ -112,9 +114,10 @@
           if (high.reason === 'pending' && (!high.optionKey || high.optionKey === key(metric.code))) complete = false;
           if (high.ok && high.optionKey === key(metric.code)) {
             if (high.value === null) complete = false;
-            else total += high.value * (metric.direction || 1);
+            else if (Math.abs(high.value) > Math.abs(highest)) highest = high.value;
           }
         }
+        total += highest * (metric.direction || 1);
         // Enhancements unlock at talent stages 2, 3 and 4; stage 1 unlocks the major talent.
         (ranger.talents?.enhancements || []).forEach((enhancement,index) => {
           if (enhancement.effectCode === metric.code && !finite(unit.talentGrade)) complete = false;

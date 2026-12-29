@@ -128,7 +128,19 @@ assert.equal(run([legacy]).radar[0].average,null,'missing actual value never bec
 const both=clone(units[0]);both.equipMap.ACC.attr4Condition={kind:'rangerType',value:'FIRE'};
 both.equipMap.ACC.attr4OptionKey=key('EATK_MUL');both.equipMap.ACC.attr4Value=250;
 const bothCatalog=clone(catalogs);bothCatalog.equipment.find(e=>e.equipCode==='A-c').highLevelOptions.switchOptions.push({optionKey:key('EATK_MUL')});
-r=run([both],bothCatalog);assert.equal(r.radar[5].average,500);assert.equal(r.radar[5].normalized,1);assert.equal(r.tabs.element.find(r=>r.category==='FIRE').numerator,1);
+r=run([both],bothCatalog);assert.equal(r.radar[5].average,250);assert.equal(r.radar[5].normalized,1);assert.equal(r.tabs.element.find(r=>r.category==='FIRE').numerator,1);
+// Repeated advanced effects of one Ranger do not add up: the highest one counts, whichever slot it is in.
+for(const slot of ['ARMOR','ACC']) {
+ const lower=clone(both);lower.equipMap[slot].attr4Value=100;
+ assert.equal(run([lower],bothCatalog).radar[5].average,250,'lower '+slot);
+}
+{ // Reductions are negative, and the basic effects of the same kind still add up: 10+10 basic, 20 advanced.
+ const saving=clone(units[0]),savingCatalog=clone(catalogs);
+ saving.equipMap.ARMOR={...saving.equipMap.ARMOR,attr4OptionKey:key('SUMMON_ENGY_MUL'),attr4Value:-20};
+ savingCatalog.equipment.find(e=>e.equipCode==='A-a').highLevelOptions.switchOptions.push({optionKey:key('SUMMON_ENGY_MUL')});
+ assert.equal(run([saving],savingCatalog).radar[2].average,40);
+ saving.equipMap.ACC.attr4Value=null;assert.equal(run([saving],savingCatalog).radar[2].average,null,'an unknown value stays unknown');
+}
 const fewer=clone(catalogs),fewerUnit=clone(units[0]);
 fewer.equipment.find(g=>g.equipCode==='A-a').starGrade=5;
 fewer.equipment.find(g=>g.equipCode==='A-a').normalOptions=fewer.equipment.find(g=>g.equipCode==='A-a').normalOptions.slice(0,2);

@@ -47,6 +47,14 @@ assert.deepEqual(data.distribution.gearStar.map(x=>[x.key,x.count]),[['7',1],['6
 assert.deepEqual(data.distribution.condition.map(x=>[x.key,x.count]),[['none',1],['always',1]]);
 assert.equal(data.distribution.star[0].key,'9');
 assert.equal(data.distribution.talent[0].key,'4');
+// The same advanced effect on two items does not add up: 15% and 12% count as 15%.
+{
+ const second={...w,equipCode:'c',equipType:'ACC',normalOptions:[]},wearing=value=>({...u,equipMap:{...u.equipMap,
+  ACC:{itemCode:'c',attr4No:101,attr4OptionKey:K('HP_MUL'),attr4Condition:{kind:'always'},attr4Unit:'PERCENT',attr4Value:value,normalOptions:[]}}});
+ const hp=value=>create({rangers:[r],equipment:[w,a,second],effects:[]}).member(wearing(value)).stats.hp;
+ assert.equal(hp(12),3040);assert.equal(hp(15),3040);
+ assert.equal(hp(25),1900*(1+.2+.25+.25));assert.equal(hp(null),null);
+}
 // Skill effects and abilities: a Ranger counts once per key; a self skill that deals damage is an attack skill.
 {
  const skill=(type,...codes)=>({trigger:{type},effects:codes.map(effectCode=>({effectCode}))});
