@@ -70,6 +70,8 @@
         if(value===null)missing.add(code);
         else sums[code]=(sums[code]||0)+value;
       };
+      // The same advanced effect on several items does not add up: only the highest one counts.
+      const highest=new Map();
       const effectCode=key=>String(key||'').replace(/^EQUIP:GEAR_FILTER_/,'').replace(/_nm$/,'');
       for(const slot of SLOTS){
         const {actual,definition}=item(u,slot);
@@ -89,8 +91,11 @@
         const eligible=c?.kind==='always'||(c?.kind==='rangerType'&&
           (c.value===r.roleType||c.value===r.elementType));
         if(!allowed||!eligible)continue;
-        add(effectCode(selected),actual.attr4Unit==='PERCENT'?num(actual.attr4Value):null);
+        const code=effectCode(selected),value=actual.attr4Unit==='PERCENT'?num(actual.attr4Value):null;
+        if(value===null)add(code,null);
+        else if(!highest.has(code)||Math.abs(value)>Math.abs(highest.get(code)))highest.set(code,value);
       }
+      highest.forEach((value,code)=>add(code,value));
       (r.talents?.enhancements||[]).forEach((effect,i)=>{
         if(num(u.talentGrade)===null)return;
         if(Number(u.talentGrade)<i+2)return;
