@@ -219,6 +219,9 @@
     if (e.magnitude?.kind === "summonLevel" && e.targetLimit)
       return text({templateKey:e.targetLimit.kind === "unlimited" ? "UI:skill.summonUnlimited" : "UI:skill.summonLimited",
         args:e.targetLimit.kind === "unlimited" ? [e.magnitude.level] : [e.targetLimit.maxTargets,e.magnitude.level]});
+    // Charm has no strength of its own; its coefficient is how many enemies it affects.
+    if (e.effectCode === "SKILLEFF_TEMPT" && !e.magnitude && e.targetLimit?.kind === "limited")
+      return text({templateKey:"UI:units.count",args:[e.targetLimit.maxTargets]});
     return magnitude(e.magnitude);
   }
   function effectDuration(e) {
