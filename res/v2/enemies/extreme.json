@@ -1212,7 +1212,10 @@
                             "effectCode": "SKILLEFF_TEMPT",
                             "magnitude": null,
                             "effectTrigger": null,
-                            "targetLimit": null,
+                            "targetLimit": {
+                                "kind": "limited",
+                                "maxTargets": 1
+                            },
                             "duration": {
                                 "kind": "gradeCalculated",
                                 "seconds": 10.0
@@ -1436,7 +1439,10 @@
                             "effectCode": "SKILLEFF_TEMPT",
                             "magnitude": null,
                             "effectTrigger": null,
-                            "targetLimit": null,
+                            "targetLimit": {
+                                "kind": "limited",
+                                "maxTargets": 1
+                            },
                             "duration": {
                                 "kind": "fixed",
                                 "seconds": 10.0
@@ -2622,7 +2628,10 @@
                             "effectCode": "SKILLEFF_TEMPT",
                             "magnitude": null,
                             "effectTrigger": null,
-                            "targetLimit": null,
+                            "targetLimit": {
+                                "kind": "limited",
+                                "maxTargets": 1
+                            },
                             "duration": {
                                 "kind": "gradeCalculated",
                                 "seconds": 10.0
@@ -4278,7 +4287,10 @@
                             "effectCode": "SKILLEFF_TEMPT",
                             "magnitude": null,
                             "effectTrigger": null,
-                            "targetLimit": null,
+                            "targetLimit": {
+                                "kind": "limited",
+                                "maxTargets": 1
+                            },
                             "duration": {
                                 "kind": "gradeCalculated",
                                 "seconds": 7.0
@@ -4710,7 +4722,10 @@
                             "effectCode": "SKILLEFF_TEMPT",
                             "magnitude": null,
                             "effectTrigger": null,
-                            "targetLimit": null,
+                            "targetLimit": {
+                                "kind": "limited",
+                                "maxTargets": 1
+                            },
                             "duration": {
                                 "kind": "fixed",
                                 "seconds": 10.0
@@ -5699,7 +5714,10 @@
                             "effectCode": "SKILLEFF_TEMPT",
                             "magnitude": null,
                             "effectTrigger": null,
-                            "targetLimit": null,
+                            "targetLimit": {
+                                "kind": "limited",
+                                "maxTargets": 1
+                            },
                             "duration": {
                                 "kind": "gradeCalculated",
                                 "seconds": 10.0
@@ -7628,7 +7646,10 @@
                             "effectCode": "SKILLEFF_TEMPT",
                             "magnitude": null,
                             "effectTrigger": null,
-                            "targetLimit": null,
+                            "targetLimit": {
+                                "kind": "limited",
+                                "maxTargets": 1
+                            },
                             "duration": {
                                 "kind": "gradeCalculated",
                                 "seconds": 10.0
@@ -9569,7 +9590,10 @@
                             "effectCode": "SKILLEFF_TEMPT",
                             "magnitude": null,
                             "effectTrigger": null,
-                            "targetLimit": null,
+                            "targetLimit": {
+                                "kind": "limited",
+                                "maxTargets": 1
+                            },
                             "duration": {
                                 "kind": "fixed",
                                 "seconds": 10.0
@@ -10268,7 +10292,10 @@
                             "effectCode": "SKILLEFF_TEMPT",
                             "magnitude": null,
                             "effectTrigger": null,
-                            "targetLimit": null,
+                            "targetLimit": {
+                                "kind": "limited",
+                                "maxTargets": 1
+                            },
                             "duration": {
                                 "kind": "gradeCalculated",
                                 "seconds": 10.0
@@ -11929,7 +11956,10 @@
                             "effectCode": "SKILLEFF_TEMPT",
                             "magnitude": null,
                             "effectTrigger": null,
-                            "targetLimit": null,
+                            "targetLimit": {
+                                "kind": "limited",
+                                "maxTargets": 1
+                            },
                             "duration": {
                                 "kind": "gradeCalculated",
                                 "seconds": 10.0

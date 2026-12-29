@@ -3618,7 +3618,10 @@
                             "effectCode": "SKILLEFF_TEMPT",
                             "magnitude": null,
                             "effectTrigger": null,
-                            "targetLimit": null,
+                            "targetLimit": {
+                                "kind": "limited",
+                                "maxTargets": 2
+                            },
                             "duration": {
                                 "kind": "fixed",
                                 "seconds": 10.0
