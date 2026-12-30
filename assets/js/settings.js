@@ -22,10 +22,6 @@
     const selected = input.value === "dark" ? "dark" : "light";
     try { localStorage.setItem("rangerbook-theme", selected); } catch (_) {}
     document.documentElement.dataset.theme = selected;
-    document.querySelectorAll(".site-settings-icon").forEach(icon => {
-      const root = location.pathname.startsWith("/rangerbook/") ? "/rangerbook/" : "/";
-      icon.src = root + "assets/setting_icon/setting_" + selected + ".png";
-    });
     announce();
   }));
   languageOptions.forEach(input => input.addEventListener("change", () => {

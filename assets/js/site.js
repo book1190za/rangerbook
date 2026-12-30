@@ -287,8 +287,8 @@ window.RangerbookPortraitReady.catch(error => console.warn('Portrait export unav
   const THEME_KEY = "rangerbook-theme";
   const basePrefix = window.location.pathname.includes("/rangerbook/") ? "/rangerbook/" : "/";
   const rootPrefix = basePrefix;
-  const SETTING_ICON_LIGHT = `${rootPrefix}assets/setting_icon/setting_light.png`;
-  const SETTING_ICON_DARK = `${rootPrefix}assets/setting_icon/setting_dark.png`;
+  // Inline so the colour follows the theme through CSS.
+  const SETTINGS_ICON = `<svg class="site-settings-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9.74 4.66Q10.48 4.35 10.53 3.55L10.59 2.69Q10.64 1.89 11.44 1.89L12.56 1.89Q13.36 1.89 13.41 2.69L13.47 3.55Q13.52 4.35 14.26 4.66L15.59 5.21Q16.33 5.51 16.94 4.99L17.59 4.42Q18.19 3.89 18.75 4.46L19.54 5.25Q20.11 5.81 19.58 6.41L19.01 7.06Q18.49 7.67 18.79 8.41L19.34 9.74Q19.65 10.48 20.45 10.53L21.31 10.59Q22.11 10.64 22.11 11.44L22.11 12.56Q22.11 13.36 21.31 13.41L20.45 13.47Q19.65 13.52 19.34 14.26L18.79 15.59Q18.49 16.33 19.01 16.94L19.58 17.59Q20.11 18.19 19.54 18.75L18.75 19.54Q18.19 20.11 17.59 19.58L16.94 19.01Q16.33 18.49 15.59 18.79L14.26 19.34Q13.52 19.65 13.47 20.45L13.41 21.31Q13.36 22.11 12.56 22.11L11.44 22.11Q10.64 22.11 10.59 21.31L10.53 20.45Q10.48 19.65 9.74 19.34L8.41 18.79Q7.67 18.49 7.06 19.01L6.41 19.58Q5.81 20.11 5.25 19.54L4.46 18.75Q3.89 18.19 4.42 17.59L4.99 16.94Q5.51 16.33 5.21 15.59L4.66 14.26Q4.35 13.52 3.55 13.47L2.69 13.41Q1.89 13.36 1.89 12.56L1.89 11.44Q1.89 10.64 2.69 10.59L3.55 10.53Q4.35 10.48 4.66 9.74L5.21 8.41Q5.51 7.67 4.99 7.06L4.42 6.41Q3.89 5.81 4.46 5.25L5.25 4.46Q5.81 3.89 6.41 4.42L7.06 4.99Q7.67 5.51 8.41 5.21Z"/><circle cx="12" cy="12" r="3"/></svg>`;
 
   function ensureSiteIcon() {
     const iconHref = `${rootPrefix}assets/main_icon/icon.png`;
@@ -322,9 +322,6 @@ window.RangerbookPortraitReady.catch(error => console.warn('Portrait export unav
     try { localStorage.setItem(THEME_KEY, theme); } catch (_) {}
     const text = theme === "dark" ? "深色模式" : "淺色模式";
     document.querySelectorAll(".theme-current-mode").forEach((el) => { el.textContent = text; });
-    document.querySelectorAll(".site-settings-icon").forEach((img) => {
-      img.src = theme === "dark" ? SETTING_ICON_DARK : SETTING_ICON_LIGHT;
-    });
   }
 
   ensureSiteIcon();
@@ -332,7 +329,7 @@ window.RangerbookPortraitReady.catch(error => console.warn('Portrait export unav
 
   loadStylesheet("header-responsive.css", "20261225-hover1");
   loadStylesheet("mobile-interaction-fix.css", "20261225-modal1");
-  loadStylesheet("theme-toggle.css", "20261225-modal1");
+  loadStylesheet("theme-toggle.css", "20261230-gear1");
   loadStylesheet("game-tech.css", "20261225-modal1");
   loadStylesheet("game-tech-controls.css", "20261225-modal1");
   loadStylesheet("sidebar-drawer.css", "20261225-hover1");
@@ -360,7 +357,7 @@ window.RangerbookPortraitReady.catch(error => console.warn('Portrait export unav
         </nav>
         <div class="site-actions">
           <a class="site-settings site-settings-toggle" href="${rootPrefix}settings/" aria-label="開啟設定" data-i18n-aria-label="settings.open" title="設定">
-            <img class="site-settings-icon" src="${getStoredTheme() === "dark" ? SETTING_ICON_DARK : SETTING_ICON_LIGHT}" alt="" aria-hidden="true" loading="eager">
+            ${SETTINGS_ICON}
           </a>
         </div>
       </div>

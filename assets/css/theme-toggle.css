@@ -26,7 +26,7 @@
   width: 1.38rem;
   height: 1.38rem;
   display: block;
-  object-fit: contain;
+  color: var(--primary-dark);
   pointer-events: none;
 }
 
