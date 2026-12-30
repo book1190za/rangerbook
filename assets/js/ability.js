@@ -323,7 +323,9 @@
 
   [searchInput, categoryFilter, timingFilter, conditionFilter].forEach(el => {
     el.addEventListener("input", applyFilters);
-    el.addEventListener("change", applyFilters);
+    // The search field already filters on input. Its change event fires while the first click after typing is still
+    // pressed; redrawing the list there removes the pressed item, so that click is lost.
+    if (el !== searchInput) el.addEventListener("change", applyFilters);
   });
 
   resetBtn.addEventListener("click", () => {

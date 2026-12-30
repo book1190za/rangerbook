@@ -251,7 +251,9 @@
     }
   }
 
-  [els.search,els.type,els.element].forEach(e=>{e?.addEventListener("input",render);e?.addEventListener("change",render)});
+  // The search field already filters on input. Its change event fires while the first click after typing is still
+  // pressed; redrawing the list there removes the pressed item, so that click is lost.
+  [els.search,els.type,els.element].forEach(e=>{e?.addEventListener("input",render);if(e!==els.search)e?.addEventListener("change",render)});
   els.tier?.addEventListener("change",load);
   els.body?.addEventListener("click",e=>{const b=e.target.closest("[data-ranger-id]");if(b)openModal(rows.find(r=>r.rangerId===b.dataset.rangerId))});
   els.modalContent?.addEventListener("click",e=>{const p=e.target.closest("[data-page-slot]");if(p&&!p.disabled){const row=rows.find(r=>r.rangerId===modalState.id),d=row?buildDetail(row.rangerId):null,slot=p.dataset.pageSlot;if(d&&SLOT_LABELS[slot]){modalState.gearPages[slot]=Number(p.dataset.page)||0;const card=els.modalContent.querySelector(`[data-slot="${slot}"]`);if(card)card.outerHTML=gearCard(d,slot)}return}const c=e.target.closest("[data-combo-page]");if(c&&!c.disabled){const row=rows.find(r=>r.rangerId===modalState.id),d=row?buildDetail(row.rangerId):null;if(d){modalState.comboPage=Number(c.dataset.comboPage)||0;const section=els.modalContent.querySelector("[data-combo-section]");if(section)section.outerHTML=comboSection(d)}}});

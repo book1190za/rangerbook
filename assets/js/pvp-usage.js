@@ -520,7 +520,9 @@
 
   [elements.search, elements.type, elements.element].forEach((element) => {
     element?.addEventListener("input", renderRows);
-    element?.addEventListener("change", renderRows);
+    // The search field already filters on input. Its change event fires while the first click after typing is still
+    // pressed; redrawing the list there removes the pressed item, so that click is lost.
+    if (element !== elements.search) element?.addEventListener("change", renderRows);
   });
 
   elements.topN?.addEventListener("change", applyScope);
