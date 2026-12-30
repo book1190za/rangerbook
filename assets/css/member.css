@@ -20,6 +20,7 @@
 .member-steps { padding-left:1.4rem; line-height:1.8; }
 #memberQr { display:block; max-width:100%; height:auto; margin:20px auto; background:#fff; border:12px solid #fff; box-sizing:border-box; border-radius:12px; }
 #memberManualKey { display:block; padding:14px; background:var(--soft); overflow-wrap:anywhere; margin-bottom:20px; user-select:all; }
+#memberDiscordIntro a { color:inherit; font-weight:700; text-decoration:underline; text-underline-offset:3px; }
 #memberDiscordCode { display:block; padding:14px; margin-bottom:12px; background:var(--soft); overflow-wrap:anywhere; user-select:all; }
 #memberDiscordExpires { font-variant-numeric:tabular-nums; }
 .member-profile-head { display:flex; align-items:center; gap:16px; margin:16px 0 20px; }
