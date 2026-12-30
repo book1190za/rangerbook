@@ -5033,20 +5033,6 @@
     "th": "โปรไฟล์ชุมชน"
   },
   {
-    "key": "UI:member.profileIntro",
-    "zh_TW": "設定日後留言時對其他玩家顯示的頭像與暱稱。",
-    "en": "Set the avatar and nickname that other players will see when you comment in the future.",
-    "jp": "今後コメントするときに他のプレイヤーへ表示されるアイコンとニックネームを設定します。",
-    "th": "ตั้งรูปโปรไฟล์และชื่อเล่นที่ผู้เล่นอื่นจะเห็นเมื่อคุณแสดงความคิดเห็นในอนาคต"
-  },
-  {
-    "key": "UI:member.profileTrial",
-    "zh_TW": "測試中，目前只開放管理員使用。",
-    "en": "In testing. Currently available to administrators only.",
-    "jp": "テスト中のため、現在は管理者のみ利用できます。",
-    "th": "อยู่ระหว่างการทดสอบ ขณะนี้ใช้ได้เฉพาะผู้ดูแลระบบ"
-  },
-  {
     "key": "UI:member.nickname",
     "zh_TW": "暱稱",
     "en": "Nickname",

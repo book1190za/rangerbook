@@ -23,7 +23,7 @@ const resources=process.env.QA_RESOURCES;
     const headers={'Access-Control-Allow-Origin':base,'Access-Control-Allow-Credentials':'true','Access-Control-Allow-Headers':'Content-Type'};
     if(req.method()==='OPTIONS')return route.fulfill({status:204,headers});
     let json={ok:true};
-    if(url.pathname==='/auth/me')json={logged_in:true,account:'fixture-user',role:'admin'};
+    if(url.pathname==='/auth/me')json={logged_in:true,account:'fixture-user',role:'user'};
     if(url.pathname==='/auth/security')json={totp_enabled:false,reauth_valid_for:0};
     if(url.pathname==='/auth/features')json={google:true};
     if(url.pathname==='/member/discord')json={available:false,linked:false};
