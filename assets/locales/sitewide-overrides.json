@@ -4912,5 +4912,110 @@
     "en": "Effect trigger chance",
     "th": "โอกาสเกิดเอฟเฟกต์",
     "jp": "効果の発動確率"
+  },
+  {
+    "key": "UI:member.discordTitle",
+    "zh_TW": "Discord 帳號連結",
+    "en": "Discord Account Link",
+    "jp": "Discord アカウント連携",
+    "th": "การเชื่อมต่อบัญชี Discord"
+  },
+  {
+    "key": "UI:member.discordIntro",
+    "zh_TW": "連結後，可以在 Discord 用 /team 指令展示自己匯入的隊伍。",
+    "en": "After linking, use the /team command in Discord to show the teams you imported.",
+    "jp": "連携すると、Discord の /team コマンドで取り込んだチームを表示できます。",
+    "th": "เมื่อเชื่อมต่อแล้ว คุณสามารถใช้คำสั่ง /team ใน Discord เพื่อแสดงทีมที่นำเข้าไว้"
+  },
+  {
+    "key": "UI:member.discordTrial",
+    "zh_TW": "測試中，目前只開放管理員使用。",
+    "en": "In testing. Currently available to administrators only.",
+    "jp": "テスト中のため、現在は管理者のみ利用できます。",
+    "th": "อยู่ระหว่างการทดสอบ ขณะนี้ใช้ได้เฉพาะผู้ดูแลระบบ"
+  },
+  {
+    "key": "UI:member.discordLinked",
+    "zh_TW": "已連結：%N1",
+    "en": "Linked: %N1",
+    "jp": "連携済み：%N1",
+    "th": "เชื่อมต่อแล้ว: %N1"
+  },
+  {
+    "key": "UI:member.discordNotLinked",
+    "zh_TW": "尚未連結",
+    "en": "Not linked",
+    "jp": "未連携",
+    "th": "ยังไม่ได้เชื่อมต่อ"
+  },
+  {
+    "key": "UI:member.discordCreate",
+    "zh_TW": "產生連結碼",
+    "en": "Get Link Code",
+    "jp": "連携コードを発行",
+    "th": "สร้างรหัสเชื่อมต่อ"
+  },
+  {
+    "key": "UI:member.discordRelink",
+    "zh_TW": "更換 Discord 帳號",
+    "en": "Change Discord Account",
+    "jp": "Discord アカウントを変更",
+    "th": "เปลี่ยนบัญชี Discord"
+  },
+  {
+    "key": "UI:member.discordUnlink",
+    "zh_TW": "解除 Discord 連結",
+    "en": "Unlink Discord",
+    "jp": "Discord 連携を解除",
+    "th": "ยกเลิกการเชื่อมต่อ Discord"
+  },
+  {
+    "key": "UI:member.discordStep",
+    "zh_TW": "在 Discord 輸入 /link，再貼上這組連結碼。連結碼只能使用一次，請勿提供給他人。",
+    "en": "Type /link in Discord, then paste this code. It works only once. Do not share it with anyone.",
+    "jp": "Discord で /link と入力し、このコードを貼り付けてください。コードは一度だけ使用できます。他の人に教えないでください。",
+    "th": "พิมพ์ /link ใน Discord แล้ววางรหัสนี้ รหัสใช้ได้เพียงครั้งเดียว โปรดอย่าให้ผู้อื่น"
+  },
+  {
+    "key": "UI:member.discordExpires",
+    "zh_TW": "連結碼剩餘時間：%N1",
+    "en": "Code expires in: %N1",
+    "jp": "コードの残り時間：%N1",
+    "th": "รหัสหมดอายุใน: %N1"
+  },
+  {
+    "key": "UI:member.discordExpired",
+    "zh_TW": "連結碼已過期，請重新產生。",
+    "en": "The code has expired. Get a new one.",
+    "jp": "コードの有効期限が切れました。もう一度発行してください。",
+    "th": "รหัสหมดอายุแล้ว โปรดสร้างใหม่"
+  },
+  {
+    "key": "UI:member.discordCopy",
+    "zh_TW": "複製連結碼",
+    "en": "Copy Code",
+    "jp": "コードをコピー",
+    "th": "คัดลอกรหัส"
+  },
+  {
+    "key": "UI:member.discordCopied",
+    "zh_TW": "連結碼已複製。",
+    "en": "Code copied.",
+    "jp": "コードをコピーしました。",
+    "th": "คัดลอกรหัสแล้ว"
+  },
+  {
+    "key": "UI:member.discordUnlinked",
+    "zh_TW": "已解除 Discord 連結。",
+    "en": "Discord has been unlinked.",
+    "jp": "Discord の連携を解除しました。",
+    "th": "ยกเลิกการเชื่อมต่อ Discord แล้ว"
+  },
+  {
+    "key": "UI:member.discordUnavailable",
+    "zh_TW": "這個帳號目前無法使用 Discord 連結。",
+    "en": "Discord linking is not available for this account yet.",
+    "jp": "このアカウントでは現在 Discord 連携を利用できません。",
+    "th": "บัญชีนี้ยังไม่สามารถเชื่อมต่อ Discord ได้"
   }
 ]
