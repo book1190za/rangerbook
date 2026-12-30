@@ -4921,18 +4921,25 @@
     "th": "การเชื่อมต่อบัญชี Discord"
   },
   {
-    "key": "UI:member.discordIntro",
-    "zh_TW": "連結後，可以在 Discord 用 /team 指令展示自己匯入的隊伍。",
-    "en": "After linking, use the /team command in Discord to show the teams you imported.",
-    "jp": "連携すると、Discord の /team コマンドで取り込んだチームを表示できます。",
-    "th": "เมื่อเชื่อมต่อแล้ว คุณสามารถใช้คำสั่ง /team ใน Discord เพื่อแสดงทีมที่นำเข้าไว้"
+    "key": "UI:member.discordIntroBefore",
+    "zh_TW": "連結Discord帳號後，可以在",
+    "en": "After linking your Discord account, you can show your teams in ",
+    "jp": "Discord アカウントを連携すると、",
+    "th": "เมื่อเชื่อมต่อบัญชี Discord แล้ว คุณสามารถแสดงทีมได้ใน"
   },
   {
-    "key": "UI:member.discordTrial",
-    "zh_TW": "測試中，目前只開放管理員使用。",
-    "en": "In testing. Currently available to administrators only.",
-    "jp": "テスト中のため、現在は管理者のみ利用できます。",
-    "th": "อยู่ระหว่างการทดสอบ ขณะนี้ใช้ได้เฉพาะผู้ดูแลระบบ"
+    "key": "UI:member.discordServer",
+    "zh_TW": "蚯蚓貓喵喵的天地",
+    "en": "WarmyCat's Discord server",
+    "jp": "WarmyCat の Discord サーバー",
+    "th": "เซิร์ฟเวอร์ Discord ของ WarmyCat"
+  },
+  {
+    "key": "UI:member.discordIntroAfter",
+    "zh_TW": "透過LINE Rangers 機器人的/team指令來展示隊伍。請到Discord伺服器內，使用/link並貼上連結碼來連結帳號",
+    "en": " using the LINE Rangers bot's /team command. To link your account, go to the Discord server, use /link, and paste your link code.",
+    "jp": "で LINE Rangers ボットの /team コマンドを使ってチームを表示できます。アカウントを連携するには、Discord サーバーで /link を使い、連携コードを貼り付けてください。",
+    "th": " ด้วยคำสั่ง /team ของบอท LINE Rangers หากต้องการเชื่อมต่อบัญชี โปรดไปที่เซิร์ฟเวอร์ Discord ใช้คำสั่ง /link แล้ววางรหัสเชื่อมต่อ"
   },
   {
     "key": "UI:member.discordLinked",
@@ -4971,10 +4978,10 @@
   },
   {
     "key": "UI:member.discordStep",
-    "zh_TW": "在 Discord 輸入 /link，再貼上這組連結碼。連結碼只能使用一次，請勿提供給他人。",
-    "en": "Type /link in Discord, then paste this code. It works only once. Do not share it with anyone.",
-    "jp": "Discord で /link と入力し、このコードを貼り付けてください。コードは一度だけ使用できます。他の人に教えないでください。",
-    "th": "พิมพ์ /link ใน Discord แล้ววางรหัสนี้ รหัสใช้ได้เพียงครั้งเดียว โปรดอย่าให้ผู้อื่น"
+    "zh_TW": "連結碼只能使用一次，請勿提供給他人。",
+    "en": "The code works only once. Do not share it with anyone.",
+    "jp": "コードは一度だけ使用できます。他の人に教えないでください。",
+    "th": "รหัสใช้ได้เพียงครั้งเดียว โปรดอย่าให้ผู้อื่น"
   },
   {
     "key": "UI:member.discordExpires",

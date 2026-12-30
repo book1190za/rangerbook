@@ -19,7 +19,7 @@ const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.jso
     if(req.method()==='OPTIONS')return route.fulfill({status:204,headers});
     if(req.method()==='POST')posts.push(url.pathname);
     let json={ok:true};
-    if(url.pathname==='/auth/me')json={logged_in:true,account:'fixture-user',role:'admin'};
+    if(url.pathname==='/auth/me')json={logged_in:true,account:'fixture-user',role:'user'};
     if(url.pathname==='/auth/security')json={totp_enabled:false,reauth_valid_for:0};
     if(url.pathname==='/auth/features')json={google:true};
     if(url.pathname==='/member/discord'){if(missing)return route.fulfill({status:404,json:{detail:'Not Found'},headers});json=link;}
@@ -39,6 +39,8 @@ const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.jso
   const card=page.locator('#memberDiscord');await card.waitFor();
   assert.equal(await card.locator('h2').innerText(),copy('discordTitle',locale));
   assert.equal(await page.locator('#memberDiscordStatus').innerText(),copy('discordNotLinked',locale));
+  assert.equal(await page.locator('#memberDiscordIntro').textContent(),['discordIntroBefore','discordServer','discordIntroAfter'].map(key=>copy(key,locale)).join(''));
+  assert.equal(await page.locator('#memberDiscordIntro a').getAttribute('href'),'https://discord.gg/H8YcgdJtc7');
   // No password proof is needed: a link only lets Discord show the member's own teams.
   await page.locator('#memberDiscordCreate').click();
   await page.locator('#memberDiscordCodePanel').waitFor();
@@ -62,7 +64,7 @@ const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.jso
   assert.equal(await page.locator('#memberDiscord .error').innerText(),copy('discordExpired',locale));
   assert.equal(await page.locator('#memberDiscordCodePanel').isVisible(),false);
   assert.deepEqual(posts,['/member/discord/code','/member/discord/unlink','/member/discord/code']);
-  // Members outside the trial, and an older API, see no card at all.
+  // An account the API does not allow, and an older API, see no card at all.
   link={available:false,linked:false,name:null,linkedAt:null};await open();await page.waitForTimeout(300);
   assert.equal(await card.isVisible(),false);
   missing=true;await open();await page.waitForTimeout(300);assert.equal(await card.isVisible(),false);
