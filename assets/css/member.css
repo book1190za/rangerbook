@@ -23,6 +23,25 @@
 #memberDiscordIntro a { color:inherit; font-weight:700; text-decoration:underline; text-underline-offset:3px; }
 #memberDiscordCode { display:block; padding:14px; margin-bottom:12px; background:var(--soft); overflow-wrap:anywhere; user-select:all; }
 #memberDiscordExpires { font-variant-numeric:tabular-nums; }
+.member-profile-head { display:flex; align-items:center; gap:16px; margin:16px 0 20px; }
+.member-profile-head > div { display:grid; gap:10px; min-width:0; }
+.member-profile-head strong { font-size:1.1rem; overflow-wrap:anywhere; }
+.member-avatar { display:grid; place-items:center; flex:none; width:80px; height:80px; box-sizing:border-box; border:1px solid var(--line); border-radius:14px; background:var(--soft); color:var(--muted); font-size:2rem; overflow:hidden; }
+.member-avatar img { width:100%; height:100%; object-fit:contain; }
+.member-page .member-note { margin:0; color:var(--muted); line-height:1.6; }
+dialog.avatar-picker { width:46rem; height:calc(100dvh - 2rem); }
+.avatar-picker .admin-tabs { margin:0 0 12px; }
+.avatar-search { width:100%; box-sizing:border-box; min-height:44px; padding:10px 12px; border:1px solid var(--line); border-radius:12px; background:var(--bg); color:var(--text); font:inherit; font-size:1rem; }
+.avatar-count { margin:12px 0; color:var(--muted); font-size:.85rem; }
+.avatar-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(6.4rem,1fr)); gap:10px; }
+body.gt-app .avatar-choice { display:flex; flex-direction:column; align-items:center; gap:6px; min-width:0; padding:10px 6px; border:1px solid var(--line); border-radius:12px; background:var(--bg); color:var(--text); font:inherit; font-size:.78rem; line-height:1.35; text-align:center; overflow-wrap:anywhere; cursor:pointer; }
+body.gt-app .avatar-choice[hidden], .avatar-picker [hidden] { display:none; }
+body.gt-app .avatar-choice[aria-pressed="true"] { border-color:var(--primary); background:var(--gt-control-selected); }
+@media (hover: hover) and (pointer: fine) { body.gt-app .avatar-choice:hover { background:var(--gt-control-hover); } }
+.avatar-picker :is(.avatar-choice,.avatar-search):focus-visible { outline:3px solid var(--primary); outline-offset:2px; }
+.avatar-choice img { width:64px; height:64px; object-fit:contain; }
+.avatar-more { width:100%; min-height:44px; margin-top:12px; }
+@media(max-width:640px) { .avatar-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
 #memberProofStatus { font-variant-numeric:tabular-nums; }
 .member-page :is(.admin-message,.member-proof-status) { overflow-wrap:anywhere; }
 .member-page [hidden] { display:none!important; }

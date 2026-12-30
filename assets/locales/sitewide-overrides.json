@@ -5024,5 +5024,173 @@
     "en": "Discord linking is not available for this account yet.",
     "jp": "このアカウントでは現在 Discord 連携を利用できません。",
     "th": "บัญชีนี้ยังไม่สามารถเชื่อมต่อ Discord ได้"
+  },
+  {
+    "key": "UI:member.profileTitle",
+    "zh_TW": "交流設定",
+    "en": "Community Profile",
+    "jp": "コミュニティ設定",
+    "th": "โปรไฟล์ชุมชน"
+  },
+  {
+    "key": "UI:member.profileIntro",
+    "zh_TW": "設定日後留言時對其他玩家顯示的頭像與暱稱。",
+    "en": "Set the avatar and nickname that other players will see when you comment in the future.",
+    "jp": "今後コメントするときに他のプレイヤーへ表示されるアイコンとニックネームを設定します。",
+    "th": "ตั้งรูปโปรไฟล์และชื่อเล่นที่ผู้เล่นอื่นจะเห็นเมื่อคุณแสดงความคิดเห็นในอนาคต"
+  },
+  {
+    "key": "UI:member.profileTrial",
+    "zh_TW": "測試中，目前只開放管理員使用。",
+    "en": "In testing. Currently available to administrators only.",
+    "jp": "テスト中のため、現在は管理者のみ利用できます。",
+    "th": "อยู่ระหว่างการทดสอบ ขณะนี้ใช้ได้เฉพาะผู้ดูแลระบบ"
+  },
+  {
+    "key": "UI:member.nickname",
+    "zh_TW": "暱稱",
+    "en": "Nickname",
+    "jp": "ニックネーム",
+    "th": "ชื่อเล่น"
+  },
+  {
+    "key": "UI:member.nicknameNone",
+    "zh_TW": "尚未設定暱稱",
+    "en": "No nickname yet",
+    "jp": "ニックネーム未設定",
+    "th": "ยังไม่ได้ตั้งชื่อเล่น"
+  },
+  {
+    "key": "UI:member.nicknameRule",
+    "zh_TW": "2 至 16 個字，不可與他人重複，30 天可更改一次。暱稱會公開顯示，建議不要使用登入帳號。",
+    "en": "2 to 16 characters, not used by anyone else. You can change it once every 30 days. It is shown publicly, so avoid using your login account name.",
+    "jp": "2～16文字で、他の人と同じ名前は使えません。変更は30日に1回です。公開されるため、ログイン用アカウント名は避けてください。",
+    "th": "ยาว 2 ถึง 16 ตัวอักษรและต้องไม่ซ้ำกับผู้อื่น เปลี่ยนได้หนึ่งครั้งทุก 30 วัน ชื่อนี้จะแสดงต่อสาธารณะ จึงไม่ควรใช้ชื่อบัญชีที่ใช้เข้าสู่ระบบ"
+  },
+  {
+    "key": "UI:member.nicknameNext",
+    "zh_TW": "暱稱 30 天可更改一次，下次可更改日期：%N1",
+    "en": "You can change your nickname once every 30 days. Next change: %N1",
+    "jp": "ニックネームの変更は30日に1回です。次に変更できる日：%N1",
+    "th": "เปลี่ยนชื่อเล่นได้หนึ่งครั้งทุก 30 วัน เปลี่ยนได้อีกครั้งวันที่ %N1"
+  },
+  {
+    "key": "UI:member.nicknameSave",
+    "zh_TW": "儲存暱稱",
+    "en": "Save Nickname",
+    "jp": "ニックネームを保存",
+    "th": "บันทึกชื่อเล่น"
+  },
+  {
+    "key": "UI:member.nicknameSaved",
+    "zh_TW": "暱稱已儲存。",
+    "en": "Nickname saved.",
+    "jp": "ニックネームを保存しました。",
+    "th": "บันทึกชื่อเล่นแล้ว"
+  },
+  {
+    "key": "UI:member.nicknameInvalid",
+    "zh_TW": "暱稱須為 2 至 16 個字，只能使用文字、數字、空格與 _ - . ・ ' 符號。",
+    "en": "Use 2 to 16 characters: letters, numbers, spaces and _ - . ・ ' only.",
+    "jp": "2～16文字で、文字、数字、スペース、_ - . ・ ' のみ使用できます。",
+    "th": "ใช้ได้ 2 ถึง 16 ตัวอักษร เฉพาะตัวอักษร ตัวเลข ช่องว่าง และ _ - . ・ '"
+  },
+  {
+    "key": "UI:member.nicknameReserved",
+    "zh_TW": "這個暱稱容易被誤認為網站人員，請換一個。",
+    "en": "This nickname could be mistaken for site staff. Please choose another.",
+    "jp": "サイト関係者と誤解されるおそれがあるため、別のニックネームにしてください。",
+    "th": "ชื่อเล่นนี้อาจทำให้เข้าใจผิดว่าเป็นทีมงานเว็บไซต์ โปรดเลือกชื่ออื่น"
+  },
+  {
+    "key": "UI:member.nicknameTaken",
+    "zh_TW": "這個暱稱已有人使用。",
+    "en": "This nickname is already taken.",
+    "jp": "このニックネームはすでに使われています。",
+    "th": "ชื่อเล่นนี้มีผู้ใช้แล้ว"
+  },
+  {
+    "key": "UI:member.nicknameLocked",
+    "zh_TW": "距離上次更改暱稱未滿 30 天。",
+    "en": "It has been less than 30 days since your last nickname change.",
+    "jp": "前回の変更から30日経過していません。",
+    "th": "ยังไม่ครบ 30 วันนับจากการเปลี่ยนชื่อเล่นครั้งล่าสุด"
+  },
+  {
+    "key": "UI:member.avatarChange",
+    "zh_TW": "更換頭像",
+    "en": "Change Avatar",
+    "jp": "アイコンを変更",
+    "th": "เปลี่ยนรูปโปรไฟล์"
+  },
+  {
+    "key": "UI:member.avatarChoose",
+    "zh_TW": "選擇頭像",
+    "en": "Choose an Avatar",
+    "jp": "アイコンを選択",
+    "th": "เลือกรูปโปรไฟล์"
+  },
+  {
+    "key": "UI:member.avatarRangers",
+    "zh_TW": "角色",
+    "en": "Rangers",
+    "jp": "レンジャー",
+    "th": "เรนเจอร์"
+  },
+  {
+    "key": "UI:member.avatarEnemies",
+    "zh_TW": "敵人",
+    "en": "Enemies",
+    "jp": "敵",
+    "th": "ศัตรู"
+  },
+  {
+    "key": "UI:member.avatarSearch",
+    "zh_TW": "輸入名稱搜尋",
+    "en": "Search by name",
+    "jp": "名前で検索",
+    "th": "ค้นหาด้วยชื่อ"
+  },
+  {
+    "key": "UI:member.avatarResults",
+    "zh_TW": "共 %N1 個",
+    "en": "%N1 results",
+    "jp": "%N1件",
+    "th": "ทั้งหมด %N1 รายการ"
+  },
+  {
+    "key": "UI:member.avatarNoResults",
+    "zh_TW": "沒有符合的結果",
+    "en": "No matching results",
+    "jp": "該当する結果がありません",
+    "th": "ไม่พบผลลัพธ์ที่ตรงกัน"
+  },
+  {
+    "key": "UI:member.avatarMore",
+    "zh_TW": "顯示更多",
+    "en": "Show More",
+    "jp": "もっと見る",
+    "th": "แสดงเพิ่มเติม"
+  },
+  {
+    "key": "UI:member.avatarSaved",
+    "zh_TW": "頭像已更換。",
+    "en": "Avatar changed.",
+    "jp": "アイコンを変更しました。",
+    "th": "เปลี่ยนรูปโปรไฟล์แล้ว"
+  },
+  {
+    "key": "UI:member.avatarInvalid",
+    "zh_TW": "無法使用這個頭像，請選擇其他圖片。",
+    "en": "This avatar is not available. Please choose another picture.",
+    "jp": "このアイコンは使用できません。別の画像を選んでください。",
+    "th": "ใช้รูปนี้ไม่ได้ โปรดเลือกรูปอื่น"
+  },
+  {
+    "key": "UI:member.communityUnavailable",
+    "zh_TW": "此帳號目前尚未開放交流設定。",
+    "en": "The community profile is not available for this account yet.",
+    "jp": "このアカウントでは現在コミュニティ設定を利用できません。",
+    "th": "บัญชีนี้ยังไม่สามารถใช้โปรไฟล์ชุมชนได้"
   }
 ]

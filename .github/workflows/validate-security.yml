@@ -58,6 +58,7 @@ jobs:
           node tests/admin-account-directory.cjs
           node tests/personal-pvp-history.cjs
           node tests/member-discord.cjs
+          node tests/member-profile.cjs
           QA_SCREENSHOTS="$RUNNER_TEMP/member-ui" node tests/member-browser.cjs
       - uses: actions/upload-artifact@v4
         if: always()

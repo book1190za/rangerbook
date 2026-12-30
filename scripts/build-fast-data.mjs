@@ -1,5 +1,5 @@
 /* Build small read projections from the authoritative V2 release at packaging time. */
-import {readFile,mkdir,writeFile,rm} from 'node:fs/promises';
+import {readFile,readdir,mkdir,writeFile,rm} from 'node:fs/promises';
 import path from 'node:path';
 export async function buildFastData(root) {
   const read = async name => JSON.parse(await readFile(path.join(root,'res/v2',name+'.json'),'utf8'));
@@ -51,6 +51,15 @@ export async function buildFastData(root) {
     // Gear popup on the usage pages: every item plus only the terms it refers to.
     const equipment=(await read('equipment')).equipment, gearTerms=references(equipment);
     await write('gear',{schemaVersion:2,equipment,locales:official.filter(r=>gearTerms.has(r.key))});
+    // Avatar picker of the account page: code plus its names, newest Rangers first.
+    const named=(code,key)=>{const row=byKey.get(key)||{};return [code,...['zh_TW','en','th','jp'].map(x=>(row[x]||'').replace(/\\+n|\s+/g,' ').trim())];};
+    // The game has no enemy names, so those are chosen by picture. g998/g999 are placeholders without one.
+    const enemies=new Set();
+    for(const file of (await readdir(path.join(root,'res/v2/enemies'))).filter(x=>x.endsWith('.json')).sort())
+      for(const row of (await read('enemies/'+file.slice(0,-5))).enemies)if(!/^g99\d-/.test(row.enemyCode))enemies.add(row.enemyCode);
+    await write('avatars',{schemaVersion:2,
+      rangers:[...rangers.rangers].sort((a,b)=>String(b.releaseDate||'').localeCompare(String(a.releaseDate||''))||b.starGrade-a.starGrade).map(row=>named(row.rangerCode,row.nameKey)),
+      enemies:[...enemies].sort()});
     const {buildSearch}=await import('./build-search.mjs');
     await buildSearch(root,write);
     const maze=await read('stages/labyrinth');
