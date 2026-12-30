@@ -11,6 +11,7 @@ on:
       - "scripts/build-pwa.mjs"
       - "tests/pwa-*.cjs"
       - "tests/filter-persistence.cjs"
+      - "tests/search-first-click.cjs"
       - "tests/team-analysis-browser.cjs"
       - ".github/workflows/*pwa*.yml"
       - ".github/workflows/deploy-pages.yml"
@@ -47,6 +48,8 @@ jobs:
         run: node tests/pwa-browser.cjs
       - name: Filters survive reloads and updates
         run: node tests/filter-persistence.cjs
+      - name: First click after a search opens the result
+        run: node tests/search-first-click.cjs
       - name: Team analysis regression on desktop and touch
         run: |
           node tests/team-analysis-browser.cjs

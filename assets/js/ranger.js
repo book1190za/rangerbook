@@ -1194,7 +1194,9 @@
       [els.search, els.special, els.skillEffect, els.skillTrigger, els.abilityEffect, els.talentCondition, els.talentEffect]
         .forEach((element) => {
           element?.addEventListener("input", applyFilters);
-          element?.addEventListener("change", applyFilters);
+          // The search field already filters on input. Its change event fires while the first click after typing is still
+          // pressed; redrawing the list there removes the pressed item, so that click is lost.
+          if (element !== els.search) element?.addEventListener("change", applyFilters);
         });
       [els.star,els.type,els.element].forEach(group=>group?.addEventListener('change',()=>applyFilters()));
       els.list?.addEventListener("click", (event) => {
