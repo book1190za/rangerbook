@@ -2318,10 +2318,10 @@
   },
   {
     "key": "UI:site.admin.directory1",
-    "zh_TW": "輸入帳號名稱",
-    "en": "Enter an account name",
-    "jp": "アカウント名を入力",
-    "th": "ป้อนชื่อบัญชี"
+    "zh_TW": "輸入帳號名稱或暱稱",
+    "en": "Enter an account name or nickname",
+    "jp": "アカウント名またはニックネームを入力",
+    "th": "ป้อนชื่อบัญชีหรือชื่อเล่น"
   },
   {
     "key": "UI:site.admin.directory2",
@@ -2380,34 +2380,6 @@
     "th": "เรียงตาม"
   },
   {
-    "key": "UI:site.admin.directory10",
-    "zh_TW": "依權限排序",
-    "en": "Role",
-    "jp": "権限順",
-    "th": "สิทธิ์"
-  },
-  {
-    "key": "UI:site.admin.directory11",
-    "zh_TW": "依帳號名稱",
-    "en": "Account name",
-    "jp": "アカウント名順",
-    "th": "ชื่อบัญชี"
-  },
-  {
-    "key": "UI:site.admin.directory12",
-    "zh_TW": "最新建立優先",
-    "en": "Newest first",
-    "jp": "新しい順",
-    "th": "ใหม่ที่สุดก่อน"
-  },
-  {
-    "key": "UI:site.admin.directory13",
-    "zh_TW": "最早建立優先",
-    "en": "Oldest first",
-    "jp": "古い順",
-    "th": "เก่าที่สุดก่อน"
-  },
-  {
     "key": "UI:site.admin.directory14",
     "zh_TW": "帳號清單",
     "en": "Accounts",
@@ -2458,10 +2430,10 @@
   },
   {
     "key": "UI:site.admin.directory21",
-    "zh_TW": "搜尋帳號、調整權限及管理密碼。註冊完成電子郵件驗證即可啟用，不需人工審核。",
-    "en": "Search accounts, update roles and manage passwords. Registration is activated through email verification without manual review.",
-    "jp": "アカウントの検索、権限の変更、パスワードの管理ができます。登録はメール認証で有効になり、手動承認は不要です。",
-    "th": "ค้นหาบัญชี ปรับสิทธิ์ และจัดการรหัสผ่าน บัญชีจะเปิดใช้งานหลังยืนยันอีเมลโดยไม่ต้องรอการอนุมัติ"
+    "zh_TW": "搜尋帳號、調整權限，以及管理密碼與暱稱。註冊完成電子郵件驗證即可啟用，不需人工審核。",
+    "en": "Search accounts, update roles, and manage passwords and nicknames. Registration is activated through email verification without manual review.",
+    "jp": "アカウントの検索、権限の変更、パスワードとニックネームの管理ができます。登録はメール認証で有効になり、手動承認は不要です。",
+    "th": "ค้นหาบัญชี ปรับสิทธิ์ และจัดการรหัสผ่านกับชื่อเล่น บัญชีจะเปิดใช้งานหลังยืนยันอีเมลโดยไม่ต้องรอการอนุมัติ"
   },
   {
     "key": "UI:site.admin.accountResults",
@@ -2560,6 +2532,125 @@
     "en": "Account management, scroll horizontally",
     "jp": "アカウント管理、横にスクロールできます",
     "th": "จัดการบัญชี เลื่อนในแนวนอนได้"
+  },
+  {
+    "key": "UI:site.admin.sort.role.desc",
+    "zh_TW": "權限：高到低",
+    "en": "Role: highest first",
+    "jp": "権限：高い順",
+    "th": "สิทธิ์: สูงไปต่ำ"
+  },
+  {
+    "key": "UI:site.admin.sort.role.asc",
+    "zh_TW": "權限：低到高",
+    "en": "Role: lowest first",
+    "jp": "権限：低い順",
+    "th": "สิทธิ์: ต่ำไปสูง"
+  },
+  {
+    "key": "UI:site.admin.sort.name.asc",
+    "zh_TW": "帳號名稱：A 到 Z",
+    "en": "Account name: A to Z",
+    "jp": "アカウント名：A～Z",
+    "th": "ชื่อบัญชี: A ถึง Z"
+  },
+  {
+    "key": "UI:site.admin.sort.name.desc",
+    "zh_TW": "帳號名稱：Z 到 A",
+    "en": "Account name: Z to A",
+    "jp": "アカウント名：Z～A",
+    "th": "ชื่อบัญชี: Z ถึง A"
+  },
+  {
+    "key": "UI:site.admin.sort.nickname.asc",
+    "zh_TW": "暱稱：A 到 Z",
+    "en": "Nickname: A to Z",
+    "jp": "ニックネーム：A～Z",
+    "th": "ชื่อเล่น: A ถึง Z"
+  },
+  {
+    "key": "UI:site.admin.sort.nickname.desc",
+    "zh_TW": "暱稱：Z 到 A",
+    "en": "Nickname: Z to A",
+    "jp": "ニックネーム：Z～A",
+    "th": "ชื่อเล่น: Z ถึง A"
+  },
+  {
+    "key": "UI:site.admin.sort.created.desc",
+    "zh_TW": "建立時間：新到舊",
+    "en": "Created: newest first",
+    "jp": "作成日時：新しい順",
+    "th": "วันที่สร้าง: ใหม่ไปเก่า"
+  },
+  {
+    "key": "UI:site.admin.sort.created.asc",
+    "zh_TW": "建立時間：舊到新",
+    "en": "Created: oldest first",
+    "jp": "作成日時：古い順",
+    "th": "วันที่สร้าง: เก่าไปใหม่"
+  },
+  {
+    "key": "UI:site.admin.sort.login.desc",
+    "zh_TW": "上次登入：新到舊",
+    "en": "Last login: newest first",
+    "jp": "前回のログイン：新しい順",
+    "th": "เข้าสู่ระบบล่าสุด: ใหม่ไปเก่า"
+  },
+  {
+    "key": "UI:site.admin.sort.login.asc",
+    "zh_TW": "上次登入：舊到新",
+    "en": "Last login: oldest first",
+    "jp": "前回のログイン：古い順",
+    "th": "เข้าสู่ระบบล่าสุด: เก่าไปใหม่"
+  },
+  {
+    "key": "UI:site.admin.sort.password.desc",
+    "zh_TW": "密碼狀態：須更改優先",
+    "en": "Password status: change required first",
+    "jp": "パスワードの状態：変更が必要な順",
+    "th": "สถานะรหัสผ่าน: ต้องเปลี่ยนก่อน"
+  },
+  {
+    "key": "UI:site.admin.sort.password.asc",
+    "zh_TW": "密碼狀態：無須更改優先",
+    "en": "Password status: no change required first",
+    "jp": "パスワードの状態：変更不要な順",
+    "th": "สถานะรหัสผ่าน: ไม่ต้องเปลี่ยนก่อน"
+  },
+  {
+    "key": "UI:site.admin.sort.google.desc",
+    "zh_TW": "Google 綁定：已綁定優先",
+    "en": "Google linking: linked first",
+    "jp": "Google 連携：連携済みから",
+    "th": "การเชื่อมโยง Google: เชื่อมโยงแล้วก่อน"
+  },
+  {
+    "key": "UI:site.admin.sort.google.asc",
+    "zh_TW": "Google 綁定：未綁定優先",
+    "en": "Google linking: not linked first",
+    "jp": "Google 連携：未連携から",
+    "th": "การเชื่อมโยง Google: ยังไม่เชื่อมโยงก่อน"
+  },
+  {
+    "key": "UI:site.admin.nicknameReset",
+    "zh_TW": "重設暱稱",
+    "en": "Reset nickname",
+    "jp": "ニックネームをリセット",
+    "th": "รีเซ็ตชื่อเล่น"
+  },
+  {
+    "key": "UI:site.admin.nicknameConfirm",
+    "zh_TW": "確定要重設「%N1」的暱稱「%N2」？ 暱稱會被清空，對方可以立即設定新的暱稱。",
+    "en": "Reset the nickname “%N2” of “%N1”? It will be cleared, and the member can set a new one right away.",
+    "jp": "「%N1」のニックネーム「%N2」をリセットしますか？ ニックネームは消去され、本人はすぐに新しいものを設定できます。",
+    "th": "รีเซ็ตชื่อเล่น “%N2” ของ “%N1” หรือไม่? ชื่อเล่นจะถูกล้าง และสมาชิกตั้งชื่อใหม่ได้ทันที"
+  },
+  {
+    "key": "UI:site.admin.nicknameDone",
+    "zh_TW": "已重設「%N1」的暱稱。",
+    "en": "The nickname of “%N1” was reset.",
+    "jp": "「%N1」のニックネームをリセットしました。",
+    "th": "รีเซ็ตชื่อเล่นของ “%N1” แล้ว"
   },
   {
     "key": "UI:site.traffic.countries",
@@ -5087,6 +5178,13 @@
     "en": "This nickname could be mistaken for site staff. Please choose another.",
     "jp": "サイト関係者と誤解されるおそれがあるため、別のニックネームにしてください。",
     "th": "ชื่อเล่นนี้อาจทำให้เข้าใจผิดว่าเป็นทีมงานเว็บไซต์ โปรดเลือกชื่ออื่น"
+  },
+  {
+    "key": "UI:member.nicknameBlocked",
+    "zh_TW": "這個暱稱含有不當字詞，請換一個。",
+    "en": "This nickname contains inappropriate words. Please choose another.",
+    "jp": "不適切な言葉が含まれているため、別のニックネームにしてください。",
+    "th": "ชื่อเล่นนี้มีคำไม่เหมาะสม โปรดเลือกชื่ออื่น"
   },
   {
     "key": "UI:member.nicknameTaken",

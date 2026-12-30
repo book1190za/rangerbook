@@ -282,7 +282,7 @@
     }
   }
 
-  let accountItems = [], accountPage = 1, accountsRequestId = 0, accountsBusy = false;
+  let accountItems = [], accountPage = 1, accountsRequestId = 0, accountsBusy = false, nicknamesKnown = false;
   const accountPageSize = 12;
   let filteredAccountCount = 0;
   const accountControls = ["adminAccountSearch", "adminAccountRole", "adminAccountPassword", "adminAccountSort", "adminAccountClear", "adminAccountPrevious", "adminAccountNext"];
@@ -305,9 +305,13 @@
     refreshBtn.disabled = true;
     $("adminAccountResults").textContent = ui("載入中…");
     try {
-      const users = await auth.api("/admin/users");
+      const [users, nicknames] = await Promise.all([
+        auth.api("/admin/users"),
+        auth.api("/admin/community/nicknames").catch(() => null) // The list still works without them.
+      ]);
       if (requestId !== accountsRequestId || !auth.isSuperAdmin()) return;
-      accountItems = Array.isArray(users?.items) ? users.items : [];
+      nicknamesKnown = Boolean(nicknames?.items);
+      accountItems = (Array.isArray(users?.items) ? users.items : []).map(item => ({ ...item, nickname: nicknames?.items?.[item.id] || "" }));
       renderUsers();
     } catch (error) {
       if (requestId !== accountsRequestId || !auth.isSuperAdmin()) return;
@@ -359,23 +363,40 @@
   window.addEventListener("resize", repositionMenus);
   document.addEventListener("scroll", repositionMenus, true);
 
+  // null means that the account has no value for the column.
+  const accountSortValues = {
+    name: item => String(item.account || ""),
+    nickname: item => item.nickname || null,
+    role: item => ({user:0,admin:1,super_admin:2})[item.role] ?? -1,
+    created: item => Date.parse(item.created_at) || null,
+    login: item => Date.parse(item.last_login_at) || null,
+    password: item => Number(Boolean(item.must_change_password)),
+    google: item => typeof item.google_linked === "boolean" ? Number(item.google_linked) : null
+  };
+
+  function sortAccounts(key) {
+    const select = $("adminAccountSort"), [current, order] = select.value.split("-");
+    const first = key === "name" || key === "nickname" ? "asc" : "desc";
+    select.value = `${key}-${key !== current ? first : order === "asc" ? "desc" : "asc"}`;
+    select.dispatchEvent(new Event("change"));
+    usersList.querySelector(`[data-sort="${key}"]`)?.focus({ preventScroll: true });
+  }
+
   function renderUsers() {
     if (!auth.isSuperAdmin()) return;
     const total = accountItems.length;
     $("adminAccountSummary").innerHTML = [["所有帳號",total], ["一般會員",accountItems.filter(x=>x.role==="user").length], ["管理員",accountItems.filter(x=>x.role==="admin").length], ["最大管理者",accountItems.filter(x=>x.role==="super_admin").length]].map(([title,count])=>`<div><span>${escapeHtml(ui(title))}</span><strong>${count}</strong></div>`).join("");
     const query = $("adminAccountSearch").value.trim().toLocaleLowerCase();
     const role = $("adminAccountRole").value, password = $("adminAccountPassword").value;
-    const rank = {super_admin:0,admin:1,user:2};
-    const items = accountItems.filter(item => String(item.account || "").toLocaleLowerCase().includes(query) && (role === "all" || item.role === role) && (password === "all" || Boolean(item.must_change_password) === (password === "required")));
-    const byName = (a,b) => String(a.account).localeCompare(String(b.account), undefined, {numeric:true,sensitivity:"base"});
-    const dateValue = item => Date.parse(item.created_at) || 0;
+    const items = accountItems.filter(item => [item.account, item.nickname].some(text => String(text || "").toLocaleLowerCase().includes(query)) && (role === "all" || item.role === role) && (password === "all" || Boolean(item.must_change_password) === (password === "required")));
+    const [sortKey, sortOrder] = $("adminAccountSort").value.split("-");
+    const compareText = (a,b) => String(a).localeCompare(String(b), undefined, {numeric:true,sensitivity:"base"});
+    const sortValue = accountSortValues[sortKey], direction = sortOrder === "desc" ? -1 : 1;
     items.sort((a,b) => {
-      switch ($("adminAccountSort").value) {
-        case "name": return byName(a,b);
-        case "newest": return dateValue(b)-dateValue(a) || byName(a,b);
-        case "oldest": return dateValue(a)-dateValue(b) || byName(a,b);
-        default: return (rank[a.role] ?? 3)-(rank[b.role] ?? 3) || byName(a,b);
-      }
+      const x = sortValue(a), y = sortValue(b);
+      // Accounts without a value stay at the end in both directions.
+      if (x === null || y === null) return (x === null)-(y === null) || compareText(a.account,b.account);
+      return direction*(typeof x === "string" ? compareText(x,y) : x-y) || compareText(a.account,b.account);
     });
     filteredAccountCount = items.length;
     const pages = Math.max(1, Math.ceil(items.length/accountPageSize));
@@ -384,7 +405,10 @@
     $("adminAccountPage").textContent = formatUi("site.admin.accountPage",[accountPage,pages],`第 ${accountPage} / ${pages} 頁`);
     $("adminAccountPrevious").disabled = accountsBusy || accountPage === 1;
     $("adminAccountNext").disabled = accountsBusy || accountPage === pages;
-    const headers = ["名稱", "帳號權限", "建立時間", "上次登入時間", "密碼狀態", "Google 綁定", "操作"];
+    const headers = [["name","名稱"], ["nickname","暱稱"], ["role","帳號權限"], ["created","建立時間"], ["login","上次登入時間"], ["password","密碼狀態"], ["google","Google 綁定"]].map(([key,title]) => {
+      const active = key === sortKey, state = active ? sortOrder === "desc" ? "descending" : "ascending" : "none";
+      return `<th scope="col" aria-sort="${state}"><button type="button" class="admin-sort" data-sort="${key}">${escapeHtml(ui(title))}<span aria-hidden="true">${active ? sortOrder === "desc" ? "▼" : "▲" : "↕"}</span></button></th>`;
+    }).join("") + `<th scope="col">${escapeHtml(ui("操作"))}</th>`;
     const rows = items.slice((accountPage-1)*accountPageSize,accountPage*accountPageSize).map(item => {
       const isSuperAdmin = item.role === "super_admin";
       const controls = isSuperAdmin ? `<span class="admin-locked-note" title="${escapeHtml(ui("此帳號只能由伺服器端管理"))}" aria-label="${escapeHtml(ui("此帳號只能由伺服器端管理"))}">—</span>` : `
@@ -398,12 +422,14 @@
               </select>
             </label>
             <button class="approve" type="button" data-action="change-role" disabled>${escapeHtml(ui("套用權限"))}</button>
+            ${item.nickname ? `<button class="warning" type="button" data-action="reset-nickname">${escapeHtml(ui("重設暱稱"))}</button>` : ""}
             <button class="warning" type="button" data-action="reset-password">${escapeHtml(ui("重置密碼"))}</button>
             <button class="danger" type="button" data-action="delete-user">${escapeHtml(ui("刪除帳號"))}</button>
           </div>
         </details>`;
-      return `<tr class="admin-user-row" data-user-id="${escapeHtml(item.id)}" data-user-account="${escapeHtml(item.account)}" data-user-role="${escapeHtml(item.role)}">
+      return `<tr class="admin-user-row" data-user-id="${escapeHtml(item.id)}" data-user-account="${escapeHtml(item.account)}" data-user-role="${escapeHtml(item.role)}" data-user-nickname="${escapeHtml(item.nickname)}">
         <th scope="row" data-i18n-ignore>${escapeHtml(item.account)}</th>
+        <td data-i18n-ignore><bdi>${escapeHtml(item.nickname || (nicknamesKnown ? "—" : ui("無紀錄")))}</bdi></td>
         <td><span class="admin-role-badge ${isSuperAdmin ? "super-admin" : item.role === "admin" ? "admin" : ""}">${escapeHtml(ui(ROLE_LABELS[item.role] || item.role))}</span></td>
         <td class="admin-account-date" data-i18n-ignore>${escapeHtml(formatAccountDate(item.created_at))}</td>
         <td class="admin-account-date" data-i18n-ignore>${escapeHtml(formatAccountDate(item.last_login_at))}</td>
@@ -412,7 +438,7 @@
         <td class="admin-account-actions">${controls}</td>
       </tr>`;
     }).join("");
-    usersList.innerHTML = `<table class="admin-account-table"><thead><tr>${headers.map(title=>`<th scope="col">${escapeHtml(ui(title))}</th>`).join("")}</tr></thead><tbody>${rows || `<tr><td colspan="7" class="admin-empty">${escapeHtml(ui(total ? "沒有符合條件的帳號。" : "目前沒有使用者。"))}</td></tr>`}</tbody></table>`;
+    usersList.innerHTML = `<table class="admin-account-table"><thead><tr>${headers}</tr></thead><tbody>${rows || `<tr><td colspan="8" class="admin-empty">${escapeHtml(ui(total ? "沒有符合條件的帳號。" : "目前沒有使用者。"))}</td></tr>`}</tbody></table>`;
   }
 
   for (const id of ["adminAccountSearch", "adminAccountRole", "adminAccountPassword", "adminAccountSort"]) {
@@ -421,7 +447,8 @@
   $("adminAccountClear")?.addEventListener("click", () => {
     $("adminAccountSearch").value = "";
     $("adminAccountRole").value = $("adminAccountPassword").value = "all";
-    $("adminAccountSort").value = "role"; accountPage = 1; renderUsers();
+    $("adminAccountSort").value = "role-desc"; accountPage = 1;
+    for (const id of ["adminAccountRole", "adminAccountPassword", "adminAccountSort"]) $(id).dispatchEvent(new Event("change"));
   });
   $("adminAccountPrevious")?.addEventListener("click", () => { --accountPage; renderUsers(); });
   $("adminAccountNext")?.addEventListener("click", () => { ++accountPage; renderUsers(); });
@@ -458,6 +485,11 @@
       endpoint = `/admin/users/${encodeURIComponent(userId)}/role`;
       options.body = JSON.stringify({ role });
       successMessage = formatUi("site.admin.roleDone",[account,roleLabel],`已將「${account}」權限更改為「${roleLabel}」。`);
+    } else if (action === "reset-nickname") {
+      const nickname = row.dataset.userNickname;
+      if (!window.confirm(formatUi("site.admin.nicknameConfirm",[account,nickname],`確定要重設「${account}」的暱稱「${nickname}」？ 暱稱會被清空，對方可以立即設定新的暱稱。`))) return;
+      endpoint = `/admin/users/${encodeURIComponent(userId)}/reset-nickname`;
+      successMessage = formatUi("site.admin.nicknameDone",[account],`已重設「${account}」的暱稱。`);
     } else if (action === "reset-password") {
       if (!window.confirm(formatUi("site.admin.resetConfirm",[account],`確定要重置「${account}」的密碼？`))) return;
       if (!window.confirm(formatUi("site.admin.resetFinal",[account],`再次確認：為「${account}」產生新的臨時密碼？ 重置後該帳號目前所有登入狀態會立即失效。`))) return;
@@ -585,6 +617,8 @@
       }
       return;
     }
+    const sort = event.target.closest("button[data-sort]");
+    if (sort) { if (!accountsBusy) sortAccounts(sort.dataset.sort); return; }
     const button = event.target.closest("button[data-action]");
     if (button) runUserAction(button.closest(".admin-user-row"), button.dataset.action);
   });
