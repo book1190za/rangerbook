@@ -65,7 +65,7 @@ async function gearPopup(page,ranger,id) {
    assert.ok(!/NaN|Infinity|%(?:N\d*|d)/.test(await page.locator('#pvpUsageModalContent').innerText()));
    await gearPopup(page,'#pvpUsageModal','eq_2507_wpn_08');
    await usage.click();
-   await page.locator('#pvpUsageModal [data-pvp-section="effects"] .pvp-equipment-card').first().waitFor();
+   await page.locator('#pvpUsageModal [data-pvp-section="effects"] .pvp-option-row').first().waitFor();
    assert.equal(await page.locator('#pvpUsageModal .pvp-gear-star').count(),3,'Each item shows its star');
    await gearPopup(page,'#pvpUsageModal','eq_2612_acc_59');
    await page.goto(base+'/pvp/gear-usage/',{waitUntil:'domcontentloaded'});
