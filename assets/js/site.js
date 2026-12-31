@@ -1,5 +1,5 @@
 // PNG exports share the pre-rendered portraits used by ordinary image tags.
-window.RangerbookPortraitReady = import(new URL('ranger-portrait.js?v=static-20261104', document.currentScript.src).href);
+window.RangerbookPortraitReady = import(new URL('ranger-portrait.js?v=20261231-res1', document.currentScript.src).href);
 window.RangerbookPortraitReady.catch(error => console.warn('Portrait export unavailable', error));
 
 (() => {
@@ -23,7 +23,7 @@ window.RangerbookPortraitReady.catch(error => console.warn('Portrait export unav
   const LEGACY_RES_BASE = "https://rangers.lerico.net/res/";
   const PRIMARY_RES_BASE = "https://res.warmycat.com/";
   const OLD_PRIMARY_RES_BASE = "https://rangerbook.warmycat.com/res_from_emulator/";
-  const PORTRAIT_BASE = new URL('../portraits/', document.currentScript.src).href;
+  const ASSET_BASE = new URL('../', document.currentScript.src).href;
 
   function portraitCode(value) {
     try {
@@ -33,9 +33,15 @@ window.RangerbookPortraitReady.catch(error => console.warn('Portrait export unav
     } catch { return ''; }
   }
 
-  function localPortraitCode(value) {
-    return String(value || '').startsWith(PORTRAIT_BASE)
-      ? String(value).slice(PORTRAIT_BASE.length).replace(/^stars\//, '').match(/^(u\d+[a-z]*(?:-[a-z0-9_-]+)?)\.png$/i)?.[1] || '' : '';
+  // The pre-rendered portrait in the folder of each Ranger, with or without the star badge.
+  function cropUrl(code, star) {
+    return PRIMARY_RES_BASE + encodeURIComponent(code) + '/' + encodeURIComponent(code) + (star ? '-portrait-star.png' : '-portrait.png');
+  }
+
+  function cropCode(value) {
+    const url = String(value || '');
+    return url.startsWith(PRIMARY_RES_BASE)
+      ? url.slice(PRIMARY_RES_BASE.length).match(/^(u\d+[a-z]*(?:-[a-z0-9_-]+)?)\/\1-portrait(?:-star)?\.png$/i)?.[1] || '' : '';
   }
 
   function stripLegacyPrefix(absoluteUrl) {
@@ -57,8 +63,7 @@ window.RangerbookPortraitReady.catch(error => console.warn('Portrait export unav
       if (!resourcePath) return value;
       const code = portraitCode(absoluteUrl);
       if (code) {
-        const hasStar = img?.parentElement?.querySelector('.pvp-player-unit-star');
-        return PORTRAIT_BASE + (hasStar ? '' : 'stars/') + encodeURIComponent(code) + '.png';
+        return cropUrl(code, !hasOwnStar(img));
       }
       return PRIMARY_RES_BASE + normalizeResourcePath(resourcePath);
     } catch {
@@ -66,8 +71,104 @@ window.RangerbookPortraitReady.catch(error => console.warn('Portrait export unav
     }
   }
 
+  // Show the original picture, framed like the pre-rendered portrait: object-view-box crops it
+  // around the face, a mask rounds the corners and an SVG filter draws the star badge. The <img>
+  // itself keeps the original file, so copying or saving it gives the uncropped picture.
+  // Browsers without object-view-box, and pictures that fail to load, use the pre-rendered PNG.
+  const FRAME_WIDTH = 114, FRAME_HEIGHT = 118, BADGE_HEIGHT = 20, BADGE_BOTTOM = 2;
+  const canFrame = Boolean(window.CSS?.supports?.("object-view-box", "inset(calc(10% - 1px))") && window.navigator?.userAgentData);
+  let frames = null, badgeLayer = null;
+
+  function badgeFilter(name) {
+    const id = "rb-portrait-" + name, ns = "http://www.w3.org/2000/svg";
+    if (!badgeLayer) {
+      badgeLayer = document.createElementNS(ns, "svg");
+      badgeLayer.setAttribute("width", "0"); badgeLayer.setAttribute("height", "0");
+      badgeLayer.setAttribute("aria-hidden", "true");
+      badgeLayer.style.cssText = "position:absolute;width:0;height:0;pointer-events:none";
+    }
+    if (!badgeLayer.isConnected) (document.body || document.documentElement).append(badgeLayer);
+    if (!badgeLayer.querySelector("#" + id)) {
+      const node = (tag, attributes) => {
+        const element = document.createElementNS(ns, tag);
+        for (const key in attributes) element.setAttribute(key, attributes[key]);
+        return element;
+      };
+      const filter = node("filter", {id, filterUnits: "objectBoundingBox", primitiveUnits: "objectBoundingBox", x: 0, y: 0, width: 1, height: 1, "color-interpolation-filters": "sRGB"});
+      const merge = node("feMerge", {});
+      merge.append(node("feMergeNode", {in: "SourceGraphic"}), node("feMergeNode", {in: "badge"}));
+      filter.append(node("feImage", {
+        href: ASSET_BASE + "star_layer/" + name + ".png", result: "badge", preserveAspectRatio: "xMidYMid meet",
+        x: 0, width: 1, y: (FRAME_HEIGHT - BADGE_HEIGHT - BADGE_BOTTOM) / FRAME_HEIGHT, height: BADGE_HEIGHT / FRAME_HEIGHT
+      }), merge);
+      badgeLayer.append(filter);
+    }
+    return `url("#${id}")`;
+  }
+
+  function clearFrame(img) {
+    if (!img.dataset.portraitFramed) return;
+    delete img.dataset.portraitFramed;
+    for (const name of ["object-view-box", "mask", "filter"]) img.style.removeProperty(name);
+  }
+
+  // Style the image as a framed portrait, or undo that for any other picture.
+  function frame(img, code, badge) {
+    const meta = frames?.[code];
+    clearFrame(img);
+    if (!meta) return false;
+    const x = meta.faceCenter.x * 100, y = meta.faceCenter.y * 100, w = FRAME_WIDTH / 2 / meta.sizeRatio, h = FRAME_HEIGHT / 2 / meta.sizeRatio;
+    img.style.setProperty("object-view-box", `inset(calc(${100 - y}% - ${h}px) calc(${100 - x}% - ${w}px) calc(${y}% - ${h}px) calc(${x}% - ${w}px))`);
+    // The last two layers keep the padding and border of the image itself.
+    img.style.setProperty("mask", `url("${ASSET_BASE}main_icon/portrait-frame.png") center / contain no-repeat content-box, linear-gradient(#000 0 0) border-box exclude, linear-gradient(#000 0 0) content-box`);
+    if (badge && meta.star) img.style.setProperty("filter", badgeFilter(meta.star));
+    img.dataset.portraitFramed = code;
+    return true;
+  }
+
+  function hasOwnStar(img) {
+    return Boolean(img?.parentElement?.querySelector(".pvp-player-unit-star"));
+  }
+
+  function originalPortraitUrl(code) {
+    return PRIMARY_RES_BASE + encodeURIComponent(code) + "/" + encodeURIComponent(code) + "-thum.png";
+  }
+
+  // The address to load for an image, after framing it when it is a Ranger portrait.
+  function routeImage(img, value) {
+    const code = portraitCode(value);
+    if (code && frame(img, code, !hasOwnStar(img))) return originalPortraitUrl(code);
+    clearFrame(img);
+    return normalizeResourceUrl(value, img);
+  }
+
+  // Portraits set before the frame data arrived show the pre-rendered PNG until the original is ready.
+  function upgradePortrait(img) {
+    const src = img.getAttribute("src"), code = img.dataset.resourcePrimarySrc === src ? cropCode(src) : "";
+    if (!code || !frames[code] || img.dataset.portraitFallbackCode) return;
+    const show = () => {
+      if (img.getAttribute("src") !== src || !frame(img, code, !hasOwnStar(img))) return;
+      img.dataset.resourcePrimarySrc = originalPortraitUrl(code);
+      setImageSrcRaw(img, originalPortraitUrl(code));
+    };
+    if (!img.complete || !img.naturalWidth) return show();
+    const loader = new Image();
+    loader.onload = show;
+    setImageSrcRaw(loader, originalPortraitUrl(code));
+  }
+
+  if (canFrame) {
+    fetch(new URL("../res/v2/fast/ranger-portraits.json", ASSET_BASE)).then(response => {
+      if (!response.ok) throw new Error("HTTP " + response.status);
+      return response.json();
+    }).then(data => {
+      frames = data.units;
+      document.querySelectorAll("img").forEach(upgradePortrait);
+    }).catch(error => console.warn("Portrait frames unavailable", error));
+  }
+
   function legacyResourceUrl(value) {
-    if (!value || typeof value !== "string") return "";
+    if (!value || typeof value !== "string" || cropCode(value)) return "";
     try {
       const absoluteUrl = new URL(value, window.location.href).href;
       if (absoluteUrl.startsWith(LEGACY_RES_BASE)) return absoluteUrl;
@@ -97,7 +198,7 @@ window.RangerbookPortraitReady.catch(error => console.warn('Portrait export unav
     if (portraitCode(currentSrc) === img.dataset.portraitFallbackCode) return;
     const fallbackSrc = legacyResourceUrl(currentSrc || img.src);
     if (!fallbackSrc) return;
-    const primarySrc = normalizeResourceUrl(currentSrc || img.src, img);
+    const primarySrc = routeImage(img, currentSrc || img.src);
     if (!primarySrc || primarySrc === currentSrc) return;
     img.dataset.resourceFallbackSrc = fallbackSrc;
     img.dataset.resourcePrimarySrc = primarySrc;
@@ -114,6 +215,7 @@ window.RangerbookPortraitReady.catch(error => console.warn('Portrait export unav
       set(value) {
         if (this.dataset.resourceUseRawSrc === "true") {
           delete this.dataset.resourceUseRawSrc;
+          clearFrame(this);
           return srcDescriptor.set.call(this, value);
         }
         delete this.dataset.portraitFallbackCode;
@@ -121,9 +223,10 @@ window.RangerbookPortraitReady.catch(error => console.warn('Portrait export unav
         const fallbackSrc = legacyResourceUrl(value);
         if (fallbackSrc) {
           this.dataset.resourceFallbackSrc = fallbackSrc;
-          this.dataset.resourcePrimarySrc = normalizeResourceUrl(value, this);
+          this.dataset.resourcePrimarySrc = routeImage(this, value);
           return srcDescriptor.set.call(this, this.dataset.resourcePrimarySrc);
         }
+        clearFrame(this);
         return srcDescriptor.set.call(this, value);
       }
     });
@@ -140,9 +243,10 @@ window.RangerbookPortraitReady.catch(error => console.warn('Portrait export unav
       const fallbackSrc = legacyResourceUrl(String(value));
       if (fallbackSrc) {
         this.dataset.resourceFallbackSrc = fallbackSrc;
-        this.dataset.resourcePrimarySrc = normalizeResourceUrl(String(value), this);
+        this.dataset.resourcePrimarySrc = routeImage(this, String(value));
         return nativeSetAttribute.call(this, name, this.dataset.resourcePrimarySrc);
       }
+      clearFrame(this);
     }
     return nativeSetAttribute.call(this, name, value);
   };
@@ -150,9 +254,17 @@ window.RangerbookPortraitReady.catch(error => console.warn('Portrait export unav
   document.addEventListener("error", (event) => {
     const img = event.target;
     if (!(img instanceof HTMLImageElement)) return;
+    // An original that cannot load is replaced by the pre-rendered portrait.
+    const framed = img.dataset.portraitFramed;
+    if (framed) {
+      clearFrame(img);
+      setImageSrcRaw(img, cropUrl(framed, !hasOwnStar(img)));
+      event.preventDefault(); event.stopPropagation(); event.stopImmediatePropagation();
+      return;
+    }
     // A missing pre-rendered asset must never remove the page's original IMG.
     // Try the original primary image first, then the existing legacy fallback.
-    const code = localPortraitCode(img.src);
+    const code = cropCode(img.src);
     if (code) {
       img.dataset.portraitFallbackCode = code;
       delete img.dataset.resourceFallbackTried;

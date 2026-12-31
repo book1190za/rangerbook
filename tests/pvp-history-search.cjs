@@ -31,7 +31,8 @@ const fixtures={'index.json':{files:['2026-12.json'],latestDate:'2026-12-21'},
   const field=page.locator('.pvp-history-search'),search=page.locator('#pvpHistorySearch'),select=page.locator('#pvpHistoryRanger');
   const button=field.locator('.filter-select-button'),panel=field.locator('.filter-select-panel'),options=field.locator('.filter-select-option:visible');
   const add=page.locator('#pvpHistoryAdd'),chips=page.locator('.pvp-history-chip');
-  const portrait=id=>'/assets/portraits/stars/'+id+'.png';
+  // The framed original picture, or the pre-rendered portrait until the frame data is loaded.
+  const isPortrait=(src,id)=>src==='/'+id+'/'+id+'-thum.png'||src==='/'+id+'/'+id+'-portrait-star.png';
 
   // The full list opens with one cropped portrait per character, and no raw IDs.
   assert.equal(await select.isVisible(),false);
@@ -39,7 +40,7 @@ const fixtures={'index.json':{files:['2026-12.json'],latestDate:'2026-12-21'},
   const rows=await options.evaluateAll(items=>items.map(el=>[el.dataset.value,new URL(el.querySelector('img').src).pathname,el.textContent]));
   assert.deepEqual(rows.map(row=>row[0]).sort(),ids.slice(3).sort(),where+': characters already compared are left out');
   for(const [id,src,name] of rows) {
-   assert.equal(src,portrait(id),where);
+   assert.ok(isPortrait(src,id),where+': '+src);
    assert.ok(name.trim() && !name.includes(id),where+': '+id+' shows its name, got '+name);
   }
   assert.equal(await field.locator('input').count(),1,where+': there is one search field');
@@ -68,7 +69,7 @@ const fixtures={'index.json':{files:['2026-12.json'],latestDate:'2026-12-21'},
   assert.equal(await panel.isVisible(),false,where+': choosing closes the list');
   assert.equal(await select.inputValue(),'u1181u-sally');
   assert.equal(await button.innerText(),name);
-  assert.equal(await button.locator('img').evaluate(el=>new URL(el.src).pathname),portrait('u1181u-sally'));
+  assert.ok(isPortrait(await button.locator('img').evaluate(el=>new URL(el.src).pathname),'u1181u-sally'));
   await search.fill('zzz');
   assert.equal(await options.count(),0);
   const empty=await field.locator('.filter-select-empty').innerText();

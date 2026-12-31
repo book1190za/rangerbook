@@ -41,8 +41,8 @@ const resources=process.env.QA_RESOURCES;
    }
    if(req.resourceType()==='image'){
     const code=url.pathname.match(/([^/]+?)(?:-thum)?\.png$/)?.[1];
-    if(url.hostname==='res.warmycat.com'||url.hostname==='rangers.lerico.net'||url.pathname.includes('/portraits/')){
-     images.push(url.href);assert.ok(!url.pathname.includes('/portraits/stars/'),'Avatars have no star badge');
+    if(url.hostname==='res.warmycat.com'||url.hostname==='rangers.lerico.net'){
+     images.push(url.href);assert.ok(!url.pathname.includes('-portrait-star'),'Avatars have no star badge');
      if(code===broken)return route.fulfill({status:404,body:''});
      const file=resources&&path.join(resources,code,code+'-thum.png');
      return route.fulfill({contentType:'image/png',body:file&&fs.existsSync(file)?fs.readFileSync(file):pixel});
@@ -80,7 +80,7 @@ const resources=process.env.QA_RESOURCES;
   await dialog.locator('input').fill('zzzz-none');assert.equal(await dialog.locator('.avatar-count').innerText(),copy('avatarNoResults',locale));
   await dialog.locator('input').fill(ranger[2]);await choice.click();
   await page.locator('#memberProfile .success').waitFor();
-  assert.equal(await page.locator('#memberAvatarImage').getAttribute('src'),'/assets/portraits/'+ranger[0]+'.png');
+  assert.equal(await page.locator('#memberAvatarImage').getAttribute('src'),'https://res.warmycat.com/'+ranger[0]+'/'+ranger[0]+'-portrait.png');
   assert.equal(await page.locator('[name=nickname]').inputValue(),'typed first','Choosing an avatar keeps the unsaved nickname');
   await page.waitForFunction(()=>!document.body.classList.contains('modal-open')&&!document.querySelector('.avatar-picker'));
 
@@ -92,7 +92,7 @@ const resources=process.env.QA_RESOURCES;
   await dialog.locator('.avatar-more').click();assert.equal(await dialog.locator('.avatar-choice').count(),120);
   await dialog.locator(`[data-code="${enemy}"]`).click();
   await page.waitForFunction(code=>document.getElementById('memberAvatarImage').src.includes(code),enemy);
-  assert.equal(images.some(x=>x.includes('/portraits/')&&x.includes(enemy)),false,'No portrait lookup for enemies');
+  assert.equal(images.some(x=>x.includes('-portrait')&&x.includes(enemy)),false,'No portrait lookup for enemies');
   await change.click();await dialog.waitFor();
   assert.equal(await dialog.locator('[aria-pressed=true]').getAttribute('data-code'),enemy);
   await page.keyboard.press('Escape');await dialog.waitFor({state:'detached'});

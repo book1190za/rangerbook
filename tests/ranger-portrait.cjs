@@ -25,9 +25,10 @@ test('every released Ranger preserves its authoritative native geometry', async 
   assert.equal(projected.schemaVersion, 2);
   assert.equal(Object.keys(projected.units).length, rangers.length);
   for (const {rangerCode:code} of rangers) {
-    assert.ok((await portraitUrl(code))?.endsWith('/assets/portraits/stars/' + code + '.png'), code);
-    const visual = source[code].visual, meta = projected.units[code];
+    assert.equal(await portraitUrl(code), `https://res.warmycat.com/${code}/${code}-portrait-star.png`);
+    const visual = source[code].visual, {star, ...meta} = projected.units[code];
     assert.deepEqual(meta, {faceCenter:visual.faceCenter,sizeRatio:visual.scale}, code);
+    assert.ok(fs.existsSync(path.join(root, 'assets/star_layer', star + '.png')), code + ' ' + star);
     const img = {naturalWidth:317,naturalHeight:283};
     const g = portraitGeometry(img, meta);
     // LRpvprank's original composition uses the intrinsic sprite size, never
@@ -45,4 +46,11 @@ test('only thumbnail URLs qualify; animations, skills and rendered PNGs do not',
   for (const src of ['data:image/png;base64,abc', 'https://res.warmycat.com/u1/u1.png',
     'https://res.warmycat.com/u1/u2-thum.png', 'https://res.warmycat.com/skill/icon.png'])
     assert.equal(rangerCodeFromUrl(src), null, src);
+});
+
+test('each star grade and evolution keeps its original badge', async () => {
+  const {starBadge} = await import(pathToFileURL(path.join(root, 'scripts/build-fast-data.mjs')));
+  for (let grade = 1; grade < 10; grade++) assert.equal(starBadge({starGrade:grade,evolution:'NORMAL'}), 'com_level01_star0' + grade);
+  for (let grade = 4; grade < 9; grade++) assert.equal(starBadge({starGrade:grade,evolution:'ULTRA'}), 'com_level02_star0' + grade);
+  assert.equal(starBadge({starGrade:8,evolution:'HYPER'}), 'com_level04_star08');
 });

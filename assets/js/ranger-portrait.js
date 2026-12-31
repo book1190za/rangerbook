@@ -22,9 +22,9 @@ export function rangerCodeFromUrl(src) {
   } catch { return null; }
 }
 
-// Portrait PNGs are composed during publication. Page display performs no
-// Canvas readback, cross-origin image loading, or asynchronous DOM replacement.
+// The composed portraits are stored beside each original picture. They are used by
+// PNG exports, and by pages whose browser cannot frame the original picture itself.
 export async function portraitUrl(code) {
   if (!/^u\d+[a-z]*(?:-[a-z0-9_-]+)?$/i.test(String(code))) return null;
-  return new URL('../portraits/stars/' + encodeURIComponent(code) + '.png', import.meta.url).href;
+  return `https://res.warmycat.com/${encodeURIComponent(code)}/${encodeURIComponent(code)}-portrait-star.png`;
 }
