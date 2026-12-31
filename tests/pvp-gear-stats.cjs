@@ -18,6 +18,8 @@ assert.deepEqual(detail.upgrades.map(x=>x.code).sort(),['skillplus_3','skillplus
 // Only effects whose trigger names this Ranger's element or type count; the rate is per appearance.
 const items={sword:{trigger:'FIRE'},hat:{trigger:'STR'}},effects={11:'HP',12:'ATK'},units=players.flatMap(x=>x.units);
 assert.deepEqual(stats.activeEffects(units,{rangerCode:'r1',elementType:'FIRE',roleType:'STR'},items,effects),
-  {WEAPON:[{code:'HP',count:2,rate:100}],ARMOR:[],ACC:[{code:'ATK',count:1,rate:50}]});
-assert.deepEqual(stats.activeEffects(units,{rangerCode:'r2',elementType:'WATER',roleType:'AGI'},items,effects).WEAPON,[]);
+  [{code:'HP',count:2,rate:100},{code:'ATK',count:1,rate:50}]);
+assert.deepEqual(stats.activeEffects(units,{rangerCode:'r2',elementType:'WATER',roleType:'AGI'},items,effects),[]);
+// The same effect on two items of one Ranger counts once.
+assert.deepEqual(stats.activeEffects(units,{rangerCode:'r1',elementType:'FIRE',roleType:'STR'},items,{11:'HP',12:'HP'}),[{code:'HP',count:2,rate:100}]);
 console.log('PVP_GEAR_STATS_OK');

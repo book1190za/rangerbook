@@ -55,21 +55,24 @@
     return { count, rangers: ranking(rangers, count), upgrades: ranking(upgrades, known) };
   }
 
-  /* Advanced effects that work on this Ranger, per slot. An item only gives its advanced
-     effect to the element or type named in its trigger condition. */
+  /* Advanced effects that work on this Ranger, all slots together. An item only gives its advanced
+     effect to the element or type named in its trigger condition. The same effect on two items of
+     one Ranger counts once, so a rate is the share of appearances that have the effect. */
   function activeEffects(units, ranger, items, effects) {
-    const found = Object.fromEntries(SLOTS.map(slot => [slot, new Map()]));
+    const found = new Map();
     let count = 0;
     for (const unit of units) {
+      const active = new Set();
       if (unit.unitCode !== ranger?.rangerCode) continue;
       count += 1;
       for (const slot of SLOTS) {
         const item = unit.equipMap?.[slot], effect = effects[item?.attr4No];
         const trigger = items[itemCode(item)]?.trigger;
-        if (effect && trigger && [ranger.elementType, ranger.roleType].includes(trigger)) add(found[slot], effect);
+        if (effect && trigger && [ranger.elementType, ranger.roleType].includes(trigger)) active.add(effect);
       }
+      active.forEach(effect => add(found, effect));
     }
-    return Object.fromEntries(SLOTS.map(slot => [slot, ranking(found[slot], count)]));
+    return ranking(found, count);
   }
 
   const api = { SLOTS, decode, inScope, gearRows, gearDetail, activeEffects };
@@ -78,7 +81,6 @@
   const base = new URL('../', document.currentScript.src).href;
   const escape = value => String(value ?? '').replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
   const number = value => Number(value).toLocaleString('zh-Hant', { maximumFractionDigits: 2 });
-  const SLOT_LABELS = { WEAPON: '武器', ARMOR: '防具', ACC: '飾品' };
   const EFFECT_PAGE = 5; // The equipment lists above it use the same page size.
   let labels = { items: {}, effects: {} };
 
@@ -102,22 +104,20 @@
       const pages = Math.ceil(rows.length / EFFECT_PAGE);
       return `<div class="pvp-option-list">${rows.map(line).join('')}</div>${pages > 1 ? `<div class="pvp-option-pagination"><button type="button" data-effect-step="-1" aria-label="上一頁" disabled>‹</button><span>1 / ${pages}</span><button type="button" data-effect-step="1" aria-label="下一頁">›</button></div>` : ''}`;
     };
-    const body = usage
-      ? `<div class="pvp-equipment-grid">${SLOTS.map(slot => `<section class="pvp-equipment-card"><h4>${SLOT_LABELS[slot]}</h4>${list(usage[slot])}</section>`).join('')}</div>`
-      : empty(failed ? '資料載入失敗' : '資料載入中…');
+    const body = usage ? list(usage) : empty(failed ? '資料載入失敗' : '資料載入中…');
     return `<section class="pvp-modal-section pvp-modal-section--plain" data-pvp-section="effects"><div class="pvp-modal-section-heading"><h3>已觸發的高級效果</h3></div>${body}</section>`;
   }
 
   document.addEventListener('click', event => {
     const button = event.target.closest('[data-effect-step]');
     if (!button) return;
-    const card = button.closest('.pvp-equipment-card'), rows = [...card.querySelectorAll('.pvp-option-row')];
-    const [previous, next] = card.querySelectorAll('[data-effect-step]'), pages = Math.ceil(rows.length / EFFECT_PAGE);
+    const section = button.closest('[data-pvp-section]'), rows = [...section.querySelectorAll('.pvp-option-row')];
+    const [previous, next] = section.querySelectorAll('[data-effect-step]'), pages = Math.ceil(rows.length / EFFECT_PAGE);
     const page = Math.floor(rows.findIndex(row => !row.hidden) / EFFECT_PAGE) + Number(button.dataset.effectStep);
     rows.forEach((row, i) => { row.hidden = Math.floor(i / EFFECT_PAGE) !== page; });
     previous.disabled = page === 0;
     next.disabled = page === pages - 1;
-    card.querySelector('.pvp-option-pagination span').textContent = `${page + 1} / ${pages}`;
+    section.querySelector('.pvp-option-pagination span').textContent = `${page + 1} / ${pages}`;
   });
 
   const DATA_URL = 'https://pvp-data.warmycat.com/gear_usage.json';

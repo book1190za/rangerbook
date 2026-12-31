@@ -259,6 +259,7 @@
   border-top: 0 !important;
 }
 
+.pvp-modal-section--plain > .pvp-option-list,
 .pvp-modal-section--no-divider > .pvp-option-list,
 .pvp-modal-section--no-divider + .pvp-modal-section > .pvp-option-list,
 .pvp-modal-section--no-divider > .pvp-modal-empty,
