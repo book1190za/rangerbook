@@ -45,8 +45,8 @@ for (const readyState of ['loading', 'complete']) {
 }
 
 for (const src of [
-  'https://example.com/assets/portraits/stars/u1642e-crush.png',
-  '/rangerbook/assets/portraits/u1642e-crush.png?v=1',
+  'https://res.warmycat.com/u1642e-crush/u1642e-crush-portrait-star.png',
+  'https://res.warmycat.com/u1642e-crush/u1642e-crush-portrait.png?v=1',
   'https://res.warmycat.com/u1642e-crush/u1642e-crush-thum.png',
   'https://rangers.lerico.net/res/u1642e-crush/u1642e-crush-thum.png',
   '/res_from_emulator/u1642e-crush/u1642e-crush-thum.png'

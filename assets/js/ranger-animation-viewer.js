@@ -258,9 +258,8 @@
     // Older detail/ranking pages do not yet publish the explicit ID.
     const sources = [image?.getAttribute("src"), image?.dataset.resourceFallbackSrc];
     for (const src of sources) {
-      const match = String(src || "").match(/\/portraits\/(?:stars\/)?([^/?#]+)\.png(?:[?#]|$)/i)
-        || String(src || "").match(/res(?:_from_emulator)?\/([^/]+)\//)
-        || String(src || "").match(/\/([^/]+)\/[^/]+-thum/i);
+      const match = String(src || "").match(/res(?:_from_emulator)?\/([^/]+)\//)
+        || String(src || "").match(/\/([^/]+)\/[^/]+-(?:thum|portrait)/i);
       if (match) return decodeURIComponent(match[1]);
     }
     return "";

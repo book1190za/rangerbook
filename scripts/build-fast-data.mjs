@@ -1,6 +1,13 @@
 /* Build small read projections from the authoritative V2 release at packaging time. */
 import {readFile,readdir,mkdir,writeFile,rm} from 'node:fs/promises';
 import path from 'node:path';
+// Badge image of a Ranger. The host uses the same rule for the portraits in rangerbook_res.
+export function starBadge({starGrade,evolution}) {
+  const grade=Number(starGrade);
+  const level=grade===8 && evolution==='HYPER' ? '04' : grade>=4 && grade<=8 && evolution==='ULTRA' ? '02' : '01';
+  return `com_level${level}_star${String(grade).padStart(2,'0')}`;
+}
+
 export async function buildFastData(root) {
   const read = async name => JSON.parse(await readFile(path.join(root,'res/v2',name+'.json'),'utf8'));
   const [rangers,abilities,official,projectiles] = await Promise.all([read('rangers'),read('abilities'),read('locales/official'),read('projectiles')]);
@@ -25,7 +32,7 @@ export async function buildFastData(root) {
       console.warn('Missing native portrait geometry: '+row.rangerCode);
       return [];
     }
-    return [[row.rangerCode,{faceCenter:visual.faceCenter,sizeRatio:visual.scale}]];
+    return [[row.rangerCode,{faceCenter:visual.faceCenter,sizeRatio:visual.scale,star:starBadge(row)}]];
   }))});
   const byAbility=new Map(abilities.abilities.map(row=>[row.abilityCode,row]));
   const byKey=new Map(official.map(row=>[row.key,row]));
