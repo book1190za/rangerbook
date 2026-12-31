@@ -18,6 +18,7 @@
     'labyrinth/artifact/':{text:['artifactSearchInput'],select:['artifactCategoryFilter','artifactGradeFilter'],ready:'#artifactCategoryFilter option:nth-child(2)'},
     'pvp/leaderboard/':{early:['pvpLeaderboardSearch']},
     'pvp/usage/':{text:['pvpUsageSearch'],select:['pvpUsageTopN','pvpUsageType','pvpUsageElement','pvpUsageDeltaMode'],ready:'#pvpUsageElement option:nth-child(2)'},
+    'pvp/gear-usage/':{text:['pvpUsageSearch'],select:['pvpUsageTopN','pvpGearSlot'],ready:'#pvpUsageBody tr'},
     'pvp/usage-history/':{early:['pvpHistoryScope','pvpHistoryRange']},
     'guildwar/ranking/':{early:['guildRankingTier','guildRankingSearch']},
     'guildwar/usage/':{early:['guildUsageTier'],text:['guildUsageSearch'],select:['guildUsageType','guildUsageElement'],ready:'#guildUsageElement option:nth-child(2)'}

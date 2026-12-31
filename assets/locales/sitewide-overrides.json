@@ -5290,5 +5290,110 @@
     "en": "The community profile is not available for this account yet.",
     "jp": "このアカウントでは現在コミュニティ設定を利用できません。",
     "th": "บัญชีนี้ยังไม่สามารถใช้โปรไฟล์ชุมชนได้"
+  },
+  {
+    "key": "UI:nav.gearUsage",
+    "zh_TW": "裝備使用率",
+    "en": "Equipment Usage",
+    "th": "การใช้อุปกรณ์",
+    "jp": "装備使用率"
+  },
+  {
+    "key": "UI:site.pvpGear.popular",
+    "zh_TW": "PvP 裝備使用率",
+    "en": "PvP equipment usage",
+    "th": "อัตราการใช้อุปกรณ์ PvP",
+    "jp": "PvP 装備使用率"
+  },
+  {
+    "key": "UI:site.pvpGear.document",
+    "zh_TW": "PvP 裝備使用率｜LINE Rangers Database",
+    "en": "PvP Equipment Usage｜LINE Rangers Database",
+    "th": "อัตราการใช้อุปกรณ์ PvP｜LINE Rangers Database",
+    "jp": "PvP装備使用率｜LINE Rangers Database"
+  },
+  {
+    "key": "UI:site.pvpGear.intro",
+    "zh_TW": "統計排行榜玩家 PvP 防守隊伍中的裝備使用比例。點擊裝備可查看使用角色與強化狀態的排名。",
+    "en": "Equipment usage in the PvP defense teams of ranked players. Select an item to see which Rangers use it and how far it is enhanced.",
+    "th": "อัตราการใช้อุปกรณ์ในทีมป้องกัน PvP ของผู้เล่นในตารางอันดับ เลือกอุปกรณ์เพื่อดูอันดับเรนเจอร์ที่ใช้และสถานะการเสริมพลัง",
+    "jp": "ランキング上位プレイヤーのPvP防衛チームにおける装備の使用率です。装備を選択すると、使用レンジャーと強化状況の順位を確認できます。"
+  },
+  {
+    "key": "UI:site.pvpGear.hub",
+    "zh_TW": "查看 PvP 防守隊伍的裝備使用率、使用角色與強化狀態。",
+    "en": "View equipment usage in PvP defense teams, with the Rangers and enhancement stages.",
+    "th": "ดูอัตราการใช้อุปกรณ์ในทีมป้องกัน PvP พร้อมเรนเจอร์ที่ใช้และสถานะการเสริมพลัง",
+    "jp": "PvP防衛チームの装備使用率、使用レンジャー、強化状況を確認できます。"
+  },
+  {
+    "key": "UI:site.pvpGear.summary",
+    "zh_TW": "裝備使用率資料摘要",
+    "en": "Equipment usage summary",
+    "th": "สรุปข้อมูลการใช้อุปกรณ์",
+    "jp": "装備使用率の概要"
+  },
+  {
+    "key": "UI:site.pvpGear.filters",
+    "zh_TW": "裝備使用率篩選",
+    "en": "Equipment usage filters",
+    "th": "ตัวกรองการใช้อุปกรณ์",
+    "jp": "装備使用率フィルター"
+  },
+  {
+    "key": "UI:site.pvpGear.searchHint",
+    "zh_TW": "裝備名稱或 ID",
+    "en": "Equipment name or ID",
+    "th": "ชื่ออุปกรณ์หรือ ID",
+    "jp": "装備名またはID"
+  },
+  {
+    "key": "UI:site.pvpGear.loading",
+    "zh_TW": "裝備使用率資料載入中…",
+    "en": "Loading equipment usage…",
+    "th": "กำลังโหลดข้อมูลการใช้อุปกรณ์…",
+    "jp": "装備使用率を読み込み中…"
+  },
+  {
+    "key": "UI:site.pvpGear.unavailable",
+    "zh_TW": "裝備使用率資料尚未產生或目前無法載入。",
+    "en": "Equipment usage data is not available yet or could not be loaded.",
+    "th": "ยังไม่มีข้อมูลการใช้อุปกรณ์ หรือโหลดไม่ได้ในขณะนี้",
+    "jp": "装備使用率データがまだないか、現在読み込めません。"
+  },
+  {
+    "key": "UI:site.pvpGear.useCount",
+    "zh_TW": "使用次數",
+    "en": "Uses",
+    "th": "จำนวนครั้งที่ใช้",
+    "jp": "使用回数"
+  },
+  {
+    "key": "UI:site.pvpGear.rangers",
+    "zh_TW": "角色使用排名",
+    "en": "Rangers Using It",
+    "th": "อันดับเรนเจอร์ที่ใช้",
+    "jp": "使用レンジャー順位"
+  },
+  {
+    "key": "UI:site.pvpGear.upgrades",
+    "zh_TW": "強化排名",
+    "en": "Enhancement Ranking",
+    "th": "อันดับการเสริมพลัง",
+    "jp": "強化順位"
+  },
+  {
+    "key": "UI:site.pvpGear.details",
+    "zh_TW": "查看裝備詳細資料",
+    "en": "View equipment details",
+    "th": "ดูรายละเอียดอุปกรณ์",
+    "jp": "装備の詳細を見る"
+  },
+  {
+    "key": "UI:site.pvpGear.effects",
+    "zh_TW": "已觸發的高級效果",
+    "en": "Triggered High-Level Options",
+    "th": "ตัวเลือกขั้นสูงที่ทำงาน",
+    "jp": "発動中の上級オプション"
   }
 ]

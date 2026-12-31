@@ -1682,6 +1682,19 @@
     grid-template-columns: 28px minmax(0,1fr) auto !important;
     gap: 9px !important;
   }
+  html body.gt-app:not(.ranger-detail-page,.gear-detail-page) .modal-frame-body .pvp-option-row--text {
+    grid-template-columns: minmax(0,1fr) auto !important;
+  }
+  html body.gt-app:not(.ranger-detail-page,.gear-detail-page) .modal-frame-body .pvp-option-row--ranked {
+    grid-template-columns: 20px 36px minmax(0,1fr) auto !important;
+  }
+  html body.gt-app:not(.ranger-detail-page,.gear-detail-page) .modal-frame-body .pvp-option-row--ranked .pvp-option-stats {
+    display: grid !important;
+    min-width: 0;
+  }
+  html body.gt-app:not(.ranger-detail-page,.gear-detail-page) .modal-frame-body .pvp-combo-gear > .pvp-gear-icon {
+    display: inline-block !important;
+  }
   html body.gt-app:not(.ranger-detail-page,.gear-detail-page) .modal-frame-body .pvp-option-pagination {
     margin-top: 6px !important;
   }

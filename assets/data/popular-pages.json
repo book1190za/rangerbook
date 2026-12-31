@@ -24,6 +24,11 @@
     "label": "PvP 角色使用率",
     "icon": "pvpicon.png"
   },
+  "/pvp/gear-usage/": {
+    "titleKey": "site.pvpGear.popular",
+    "label": "PvP 裝備使用率",
+    "icon": "pvpicon.png"
+  },
   "/pvp/leaderboard/": {
     "titleKey": "home.popular.pvpLeaderboard",
     "label": "PvP 排行榜",

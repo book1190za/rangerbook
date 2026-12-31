@@ -14,7 +14,7 @@ const ui = JSON.parse(fs.readFileSync(path.join(__dirname, "../res/v2/locales/ui
     ]) {
       browser = await chromium.launch({headless:true,executablePath:process.env.QA_CHROME,
         args:process.env.QA_CHROME ? ['--single-process','--no-zygote'] : []});
-      const context = await browser.newContext({ viewport: { width, height: 900 } });
+      const context = await browser.newContext({ viewport: { width, height: 900 }, serviceWorkers: "block" });
       await context.addInitScript(({ theme, language }) => {
         localStorage.setItem("rangerbook-theme", theme);
         localStorage.setItem("rangerbook-language", language);
@@ -98,6 +98,7 @@ const ui = JSON.parse(fs.readFileSync(path.join(__dirname, "../res/v2/locales/ui
       assert.equal(new URL(page.url()).pathname, "/mainstage/hard/");
       assert.equal(await main.getAttribute("aria-expanded"), "false");
       // Repeated clicks and keyboard activation only toggle, never navigate.
+      const signInCheck = page.waitForResponse(/\/auth\/me$/);
       await page.goto(base + "/sponsor/");
       if (width <= 1120) await toggle.click();
       if (!(await main.isVisible())) await more.click();
@@ -131,6 +132,10 @@ const ui = JSON.parse(fs.readFileSync(path.join(__dirname, "../res/v2/locales/ui
       for (const destination of destinations) {
         assert.ok(fs.existsSync(path.join(__dirname, "..", destination, "index.html")), destination);
       }
+      // The page's own sign-in check must finish first, or its late answer replaces a simulated role.
+      // Service workers are blocked because they would send it to the real server instead of the mock.
+      await (await signInCheck).finished();
+      await page.waitForTimeout(100);
       for (const role of ["user", "admin", "super_admin", null]) {
         await page.evaluate(role => window.dispatchEvent(new CustomEvent("rangerbook:auth-changed", {
           detail: { logged_in: Boolean(role), role }

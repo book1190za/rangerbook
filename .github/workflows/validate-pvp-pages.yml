@@ -7,6 +7,8 @@ on:
       - "pvp/search/**"
       - "pvp/usage/**"
       - "pvp/usage-history/**"
+      - "pvp/gear-usage/**"
+      - "tests/pvp-gear-stats.cjs"
       - "assets/js/filter-select.js"
       - "assets/css/pvp-usage-history.css"
       - "tests/pvp-history-search.cjs"
@@ -51,6 +53,8 @@ jobs:
         run: |
           node --check assets/js/pvp-leaderboard.js
           node --check assets/js/pvp-usage.js
+          node --check assets/js/pvp-gear-usage.js
+          node tests/pvp-gear-stats.cjs
           node --check assets/js/guildwar-ranking.js
           node --check assets/js/guildwar-usage.js
           node --check assets/js/player-equipment-effects.js

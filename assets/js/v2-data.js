@@ -11,7 +11,7 @@
     ? pageUrl.searchParams.get('detail') || pageUrl.pathname.match(/\/ranger\/ranger\/([^/]+)\/?$/)?.[1] : null;
   const listPage=/\/ranger\/(?:ranger|ranking)\/(?:index\.html)?$/.test(pageUrl.pathname) && !detailId;
   const mazeGrid=/\/labyrinth\/stage\/(?:index\.html)?$/.test(pageUrl.pathname) && !pageUrl.searchParams.get('stage') && !pageUrl.hash;
-  const unitPage=/\/(?:pvp\/(?:usage|usage-history)|ranger\/compare|guildwar\/usage|team-simulator)\/(?:index\.html)?$/.test(pageUrl.pathname);
+  const unitPage=/\/(?:pvp\/(?:usage|usage-history|gear-usage)|ranger\/compare|guildwar\/usage|team-simulator)\/(?:index\.html)?$/.test(pageUrl.pathname);
   let unitsPromise;
   function unitIndex() {
     return unitsPromise ||= nativeFetch(root+'res/v2/fast/units.json').then(async r=>{
@@ -378,7 +378,9 @@
     const gear=Object.fromEntries(labels.gear.map(r=>[r.equipCode,render(r.nameKey,locale)]));
     const abilities=Object.fromEntries(labels.abilities.map(r=>[r.abilityCode,
       {icon:r.icon,'名稱':text(r.nameKey),__v2:{nameKey:r.nameKey}}]));
-    return {gear,abilities};
+    const items=Object.fromEntries(labels.gear.map(r=>[r.equipCode,{star:r.starGrade,trigger:r.trigger,nameKey:r.nameKey}]));
+    const effects=Object.fromEntries((labels.effects||[]).map(r=>[r.attributeId,r.optionKey]));
+    return {gear,abilities,items,effects};
   }
   const specConditionOperators = {
     AND: {zh_TW:"且", en:"and", th:"และ", jp:"かつ"},

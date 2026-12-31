@@ -43,7 +43,7 @@
   function rewritePvpUrl(raw) {
     if (!raw || !suffix) return raw;
     let rewritten = raw;
-    for (const base of ["leaderboard", "usage", "player_teams"]) {
+    for (const base of ["leaderboard", "usage", "player_teams", "gear_usage"]) {
       const marker = `/${base}.json`;
       if (rewritten.includes(marker)) rewritten = rewritten.replace(marker, `/${base}${suffix}.json`);
     }
@@ -146,7 +146,7 @@
       if (node.textContent !== displayed) node.textContent = displayed;
     });
 
-    const usageEyebrow = document.querySelector("body[data-pvp-page='usage'] .page-title .eyebrow");
+    const usageEyebrow = document.querySelector("body:is([data-pvp-page='usage'],[data-pvp-page='gear-usage']) .page-title .eyebrow");
     if (usageEyebrow) usageEyebrow.textContent = `PvP · ${displayLeague()}`;
     const rankingEyebrow = document.querySelector("body[data-pvp-page='leaderboard'] .page-title .eyebrow");
     if (rankingEyebrow) rankingEyebrow.textContent = `PvP · ${displayLeague()}`;

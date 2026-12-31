@@ -48,12 +48,12 @@ test("all 41 HTML entrypoints continue to load shared site.js",()=>{
     "mainstage/extreme/stage/index.html","mainstage/hard/enemy/index.html",
     "mainstage/hard/index.html","mainstage/hard/stage/index.html","mainstage/index.html",
     "pvp/index.html","pvp/leaderboard/index.html","pvp/search/index.html",
-    "pvp/usage-history/index.html","pvp/usage/index.html",
+    "pvp/usage-history/index.html","pvp/usage/index.html","pvp/gear-usage/index.html",
     "ranger/compare/index.html","ranger/index.html","ranger/ranger/index.html",
     "ranger/ranking/index.html","ranger/stats/index.html",
     "ranger/stats/marks/index.html","update/index.html"
   ];
-  assert.equal(paths.length,41);
+  assert.equal(paths.length,42);
   paths.forEach((file)=>assert.match(read(file),/assets\/js\/site\.js/,file));
 });
 
@@ -133,11 +133,11 @@ test("all routes bootstrap theme and blocking Game-Tech CSS before first paint",
     "mainstage/extreme/stage/index.html","mainstage/hard/enemy/index.html",
     "mainstage/hard/index.html","mainstage/hard/stage/index.html","mainstage/index.html",
     "pvp/index.html","pvp/leaderboard/index.html","pvp/search/index.html",
-    "pvp/usage-history/index.html","pvp/usage/index.html","ranger/compare/index.html",
+    "pvp/usage-history/index.html","pvp/usage/index.html","pvp/gear-usage/index.html","ranger/compare/index.html",
     "ranger/index.html","ranger/ranger/index.html","ranger/ranking/index.html",
     "ranger/stats/index.html","ranger/stats/marks/index.html","update/index.html"
   ];
-  assert.equal(pages.length,41);
+  assert.equal(pages.length,42);
   for(const route of pages){
     const html=read(route);
     assert.match(html,/<body\b[^>]*\bclass="[^"]*\bgt-app\b[^"]*"[^>]*>/,route);

@@ -541,6 +541,7 @@ window.RangerbookPortraitReady.catch(error => console.warn('Portrait export unav
     pvp: [
       ["pvp/leaderboard/", "copy.leaderboard", "排行榜"],
       ["pvp/usage/", "copy.ranger.usage", "角色使用率"],
+      ["pvp/gear-usage/", "nav.gearUsage", "裝備使用率"],
       ["pvp/usage-history/", "copy.ranger.usage.history", "角色使用率變化"],
       ["pvp/search/", "copy.player.team.search", "查詢玩家隊伍", ["super_admin"]]
     ],

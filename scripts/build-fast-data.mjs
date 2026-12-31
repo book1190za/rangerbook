@@ -53,10 +53,17 @@ export async function buildFastData(root) {
     await write('units',{schemaVersion:2,rangers:index,locales:official.filter(row=>nameKeys.has(row.key))});
     const gear=(await read('equipment-name-index')).equipment;
     const abilityLabels=abilities.abilities.map(({abilityCode,icon,nameKey})=>({abilityCode,icon,nameKey}));
-    const labels=new Set([...gear,...abilityLabels].map(r=>r.nameKey));
-    await write('usage-labels',{schemaVersion:2,gear,abilities:abilityLabels,locales:official.filter(r=>labels.has(r.key))});
-    // Gear popup on the usage pages: every item plus only the terms it refers to.
     const equipment=(await read('equipment')).equipment, gearTerms=references(equipment);
+    // Usage pages also show the star of each item and which advanced effects work on a Ranger.
+    const items=new Map(equipment.map(row=>[row.equipCode,row]));
+    const {effects}=await read('equipment-effects');
+    const gearLabels=gear.map(row=>{
+      const item=items.get(row.equipCode), condition=item?.highLevelOptions?.targetCondition;
+      return {...row,starGrade:item?.starGrade,trigger:condition?.kind==='rangerType' ? condition.value : undefined};
+    });
+    const labels=new Set([...gear.map(r=>r.nameKey),...abilityLabels.map(r=>r.nameKey),...effects.map(r=>r.optionKey)]);
+    await write('usage-labels',{schemaVersion:2,gear:gearLabels,abilities:abilityLabels,effects,locales:official.filter(r=>labels.has(r.key))});
+    // Gear popup on the usage pages: every item plus only the terms it refers to.
     await write('gear',{schemaVersion:2,equipment,locales:official.filter(r=>gearTerms.has(r.key))});
     // Avatar picker of the account page: code plus its names, newest Rangers first.
     const named=(code,key)=>{const row=byKey.get(key)||{};return [code,...['zh_TW','en','th','jp'].map(x=>(row[x]||'').replace(/\\+n|\s+/g,' ').trim())];};

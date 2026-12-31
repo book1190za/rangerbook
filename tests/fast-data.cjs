@@ -29,7 +29,12 @@ console.log(`FAST_DATA_OK ${rangers.length} faithful details; max ${max} formatt
 
 const fast=n=>read('res/v2/fast/'+n+'.json');
 assert.deepEqual(fast('units').rangers,read('res/v2/ranger-index.json').rangers);
-assert.deepEqual(fast('usage-labels').gear,read('res/v2/equipment-name-index.json').equipment);
+const usageLabels=fast('usage-labels'),equipmentByCode=new Map(read('res/v2/equipment.json').equipment.map(row=>[row.equipCode,row]));
+assert.deepEqual(usageLabels.gear.map(({equipCode,nameKey})=>({equipCode,nameKey})),read('res/v2/equipment-name-index.json').equipment);
+for(const row of usageLabels.gear) {
+  const item=equipmentByCode.get(row.equipCode);
+  assert.equal(row.starGrade,item?.starGrade);assert.equal(row.trigger,item?.highLevelOptions?.targetCondition?.value);
+}
 const gear=fast('gear'),gearTerms=new Set(gear.locales.map(row=>row.key));
 assert.deepEqual(gear.equipment,read('res/v2/equipment.json').equipment);
 const officialKeys=new Set(read('res/v2/locales/official.json').map(row=>row.key));
