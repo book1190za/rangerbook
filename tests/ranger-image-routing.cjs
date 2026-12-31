@@ -33,8 +33,8 @@ function fixture(base = 'https://test.invalid/', hasStar = false, frames = null)
     querySelectorAll:()=>[img],addEventListener:(type, listener)=>{if(type==='error')onerror=listener;}};
   const location = {href:base}, window = {location, console};
   if (frames) Object.assign(window, {CSS:{supports:()=>true}, navigator:{userAgentData:{}}});
-  const fetch = async () => ({ok:true, json:async () => ({units:frames})});
-  vm.runInNewContext(routing, {document,location,window,fetch,console,Element,HTMLImageElement:Image,URL,
+  window.fetch = async () => ({ok:true, json:async () => ({units:frames})});
+  vm.runInNewContext(routing, {document,location,window,console,Element,HTMLImageElement:Image,URL,
     MutationObserver:class {constructor(fn){observer=fn;} observe(){}}});
   return {img, change:()=>observer([{type:'attributes',target:img,addedNodes:[]}]),
     error:()=>{

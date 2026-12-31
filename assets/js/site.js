@@ -77,7 +77,8 @@ window.RangerbookPortraitReady.catch(error => console.warn('Portrait export unav
   // Browsers without object-view-box, and pictures that fail to load, use the pre-rendered PNG.
   const FRAME_WIDTH = 114, FRAME_HEIGHT = 118, BADGE_HEIGHT = 20, BADGE_BOTTOM = 2;
   const canFrame = Boolean(window.CSS?.supports?.("object-view-box", "inset(calc(10% - 1px))") && window.navigator?.userAgentData);
-  let frames = null, badgeLayer = null;
+  const siteFetch = window.fetch; // Some pages replace fetch later for their own data files.
+  let frames = null, framesRequested = false, badgeLayer = null;
 
   function badgeFilter(name) {
     const id = "rb-portrait-" + name, ns = "http://www.w3.org/2000/svg";
@@ -137,6 +138,7 @@ window.RangerbookPortraitReady.catch(error => console.warn('Portrait export unav
   // The address to load for an image, after framing it when it is a Ranger portrait.
   function routeImage(img, value) {
     const code = portraitCode(value);
+    if (code) loadFrames();
     if (code && frame(img, code, !hasOwnStar(img))) return originalPortraitUrl(code);
     clearFrame(img);
     return normalizeResourceUrl(value, img);
@@ -157,8 +159,11 @@ window.RangerbookPortraitReady.catch(error => console.warn('Portrait export unav
     setImageSrcRaw(loader, originalPortraitUrl(code));
   }
 
-  if (canFrame) {
-    fetch(new URL("../res/v2/fast/ranger-portraits.json", ASSET_BASE)).then(response => {
+  // Pages about Rangers and teams download the frame data at once, other pages when they first show a Ranger.
+  function loadFrames() {
+    if (!canFrame || framesRequested) return;
+    framesRequested = true;
+    siteFetch(new URL("../res/v2/fast/ranger-portraits.json", ASSET_BASE)).then(response => {
       if (!response.ok) throw new Error("HTTP " + response.status);
       return response.json();
     }).then(data => {
@@ -166,6 +171,8 @@ window.RangerbookPortraitReady.catch(error => console.warn('Portrait export unav
       document.querySelectorAll("img").forEach(upgradePortrait);
     }).catch(error => console.warn("Portrait frames unavailable", error));
   }
+
+  if (/\/(?:ranger|gear|pvp|guildwar|personal-teams|team-simulator)\//.test(window.location.pathname || "")) loadFrames();
 
   function legacyResourceUrl(value) {
     if (!value || typeof value !== "string" || cropCode(value)) return "";
