@@ -16,7 +16,7 @@
       img.dataset.resourceFallbackSrc='https://rangers.lerico.net/res/'+file+'/'+file+'-thum.png';
       img.dataset.resourceUseRawSrc='true';
       img.src='https://res.warmycat.com/'+file+'/'+file+'-thum.png';
-    }else img.src=root+'assets/portraits/stars/'+file+'.png';
+    }else img.src=root+'assets/portraits/'+file+'.png'; // Without the star badge other pages show.
   }
   function render(){
     $('memberProfileName').textContent=profile.nickname||t('nicknameNone');
