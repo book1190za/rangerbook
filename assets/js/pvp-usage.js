@@ -9,7 +9,6 @@
   const UNKNOWN_CODE = "__UNKNOWN__";
   const RANGER_IMAGE = (id) => `https://rangers.lerico.net/res/${encodeURIComponent(id)}/${encodeURIComponent(id)}-thum.png`;
   const RANGER_DETAIL = (id) => `../../ranger/ranger/${encodeURIComponent(id)}`;
-  const GEAR_ICON = (id) => `https://rangers.lerico.net/res/gear_icon/${encodeURIComponent(id)}_icon.png`;
   const ABILITY_ICON = (icon) => `https://rangers.lerico.net/res/ability_icon/${encodeURIComponent(icon)}`;
   const NO_AWAKE_ICON = "../../assets/main_icon/skill_icon_unawake.png";
   const TALENT_ICON = (grade) => `../../assets/tlt_icon/tlt${encodeURIComponent(grade)}.png${Number(grade) === 0 ? '?v=20261222-icons1' : ''}`;
@@ -55,9 +54,11 @@
       labelsPromise=null;
       const [ids,abilities]=await Promise.all([optionalJson(ID_DICT_URL),optionalJson(ABILITY_DATA_URL)]);
       return {gear:Object.fromEntries(Object.entries(ids).map(([name,code])=>[code,name])),abilities};
-    }).then(({gear,abilities})=>{
+    }).then(labels=>{
+      const {gear,abilities}=labels;
       gearNameByCode=gear;
       abilityMap=abilities;
+      window.RangerbookGearStats.useLabels(labels);
       window.dispatchEvent(new CustomEvent("rangerbook:usage-gear",{detail:gear}));
     });
   }
@@ -353,10 +354,9 @@
         badge = info.badge;
       } else {
         name = gearName(code);
-        if (!isNone) icon = GEAR_ICON(code);
       }
 
-      const iconHtml = icon
+      const iconHtml = kind === "gear" && !isNone ? window.RangerbookGearStats.icon(code, "pvp-option-icon") : icon
         ? `<img class="pvp-option-icon" src="${icon}" alt="" loading="lazy" onerror="this.remove();">`
         : `<span class="pvp-option-icon pvp-option-icon-empty${kind === "talent" ? " pvp-option-icon-talent" : ""}" aria-hidden="true">${escapeHtml(badge || "—")}</span>`;
 
@@ -440,6 +440,7 @@
         </div>
         ${renderEquipment(row)}
       </section>
+      ${window.RangerbookGearStats.effectSection(null)}
 
       <section class="pvp-modal-section pvp-modal-section--no-divider">
         <div class="pvp-modal-section-heading">
@@ -460,6 +461,16 @@
     elements.modal.hidden = false;
     document.body.classList.add("modal-open");
     elements.modalClose?.focus();
+    loadEffects(row);
+  }
+
+  // Not part of usage.json, so the rest of the popup does not wait for it.
+  async function loadEffects(row) {
+    const request = modalRequest, stats = window.RangerbookGearStats;
+    const units = await stats.load().then(({ players }) => stats.inScope(players, elements.topN?.value || "all").flatMap((player) => player.units))
+      .catch((error) => { console.error("PvP gear usage load failed", error); return null; });
+    const section = elements.modalContent.querySelector('[data-pvp-section="effects"]');
+    if (request === modalRequest && section) section.outerHTML = stats.effectSection(units, rangerByCode[row.rangerId], !units);
   }
 
   function closeModal() {
@@ -483,6 +494,7 @@
     setStatus("角色使用率資料載入中…");
     try {
       const request=fetch(DATA_URL);
+      window.RangerbookGearStats.reset();
       // The league switcher shares this exact fetch with the combination panel.
       const shared=window.RANGERBOOK_PVP_USAGE_DATA_PROMISE;
       const [response,rangerCatalog]=await Promise.all([

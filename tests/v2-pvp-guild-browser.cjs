@@ -5,6 +5,7 @@ const base=process.env.AUDIT_BASE_URL||'http://127.0.0.1:4187';
 const metadata={generatedAtUtc:'2026-10-12T14:04:22Z',league:'LEGEND',rankingCount:2,sampleCount:2,guildCount:2};
 const fixtures={
  'usage.json':{metadata,rangers:[{rank:1,rangerId:'u1535e-brown',name:'Obsolete fixture name',star:'9星',type:'力量型',element:'光',playerCount:2,appearanceCount:2,usageRate:100,equipmentUsage:{WEAPON:[{code:'eq_2507_wpn_08',count:2,rate:100}],ARMOR:[{code:'__NONE__',count:2,rate:100}],ACC:[]},awakeningUsage:[{code:'aab601_clone2',count:2,rate:100}],talentUsage:[],equipmentCombinationUsage:[{WEAPON:'eq_2507_wpn_08',ARMOR:'__NONE__',ACC:'eq_2612_acc_59',count:2,rate:100}]}]},
+ 'gear_usage.json':{metadata,rangers:['u1535e-brown'],equipment:['eq_2507_wpn_08'],players:[[1,[[0,[0,110001,5,5,5,5],0,0]]],[2,[[0,[0,110001,5,5,2,0],0,0]]]]},
  'leaderboard.json':{metadata,players:[{rank:1,detailKey:'qa-player',displayName:'QA Player',score:100,level:300},{rank:2,detailKey:'qa-missing',displayName:'QA No Team',score:90,level:300}]},
  'player_teams.json':{metadata,players:[{rank:2,detailKey:'qa-player',teams:{pvpteam:['u1535e-brown','u1550e-moon','u1535e-brown','u1550e-moon','u1535e-brown','u1550e-moon','u1535e-brown'].map((unitCode,i)=>i===6?{unitCode}:{unitCode,level:240,talentGrade:i})}}]},
  'guildwar_ranking.json':{metadata,guilds:[{rank:1,uid:'qa-a',guildName:'QA Guild A',score:100,curMemberCount:1,maxMemberCount:50,tier:'LEGEND'},{rank:2,uid:'qa-b',guildName:'QA Guild B',score:99,curMemberCount:1,maxMemberCount:50,tier:'LEGEND'}]},
@@ -63,7 +64,15 @@ async function gearPopup(page,ranger,id) {
    await usage.click();await page.locator('#pvpUsageModal:not([hidden]) .pvp-equipment-card').first().waitFor();
    assert.ok(!/NaN|Infinity|%(?:N\d*|d)/.test(await page.locator('#pvpUsageModalContent').innerText()));
    await gearPopup(page,'#pvpUsageModal','eq_2507_wpn_08');
-   await usage.click();await gearPopup(page,'#pvpUsageModal','eq_2612_acc_59');
+   await usage.click();
+   await page.locator('#pvpUsageModal [data-pvp-section="effects"] .pvp-equipment-card').first().waitFor();
+   assert.equal(await page.locator('#pvpUsageModal .pvp-gear-star').count(),3,'Each item shows its star');
+   await gearPopup(page,'#pvpUsageModal','eq_2612_acc_59');
+   await page.goto(base+'/pvp/gear-usage/',{waitUntil:'domcontentloaded'});
+   await page.locator('#pvpUsageBody [data-gear-id="eq_2507_wpn_08"]').click();
+   assert.equal((await page.locator('[data-gear-rangers] .pvp-option-title').innerText()).trim(),expected,'The Ranger ranking uses the shared names');
+   assert.deepEqual(await page.locator('.pvp-upgrade-icon').evaluateAll(x=>x.map(i=>i.src.split('/').pop()).sort()),['gear_skillplus_upgrade_2.png','gear_specialized_upgrade_max.png']);
+   assert.ok(!/undefined|NaN|Infinity|%(?:N\d*|d)/.test(await page.locator('main').innerText()+await page.locator('#pvpUsageModalContent').innerText()));
    await page.goto(base+'/pvp/leaderboard/',{waitUntil:'domcontentloaded'});
    await page.locator('.pvp-defense-unit').first().waitFor();
    const defense=await page.evaluate(()=>[...document.querySelectorAll('.pvp-player-row')].map(row=>[row.querySelectorAll('.pvp-defense-unit').length,row.querySelector('.pvp-defense-empty')?.textContent||'']));
