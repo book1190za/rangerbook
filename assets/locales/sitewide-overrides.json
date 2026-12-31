@@ -4410,6 +4410,20 @@
     "jp": "「チームシミュレーター」ページを追加しました。自由にチームを編成して強さを確認できるほか、自分のチームを読み込んで調整することもできます。"
   },
   {
+    "key": "UI:update.log.2026-12-31.1",
+    "zh_TW": "個人資料新增暱稱與頭貼功能",
+    "en": "Added nickname and avatar settings to your account profile.",
+    "th": "เพิ่มฟังก์ชันตั้งชื่อเล่นและรูปโปรไฟล์ในข้อมูลส่วนตัว",
+    "jp": "プロフィールにニックネームとアイコンの設定機能を追加しました。"
+  },
+  {
+    "key": "UI:update.log.2026-12-31.2",
+    "zh_TW": "新增與Discord帳號連結的功能",
+    "en": "Added the ability to link your Discord account.",
+    "th": "เพิ่มฟังก์ชันเชื่อมต่อกับบัญชี Discord",
+    "jp": "Discordアカウントとの連携機能を追加しました。"
+  },
+  {
     "key": "UI:nav.teamSimulator",
     "zh_TW": "隊伍模擬",
     "en": "Team simulator",
